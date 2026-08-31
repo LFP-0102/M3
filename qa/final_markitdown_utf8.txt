@@ -1,0 +1,984 @@
+<!-- Slide number: 1 -->
+
+01
+M3  MARKET MICROSTRUCTURE
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/template-inspect/assets/ppt/media/image6.png](Image0.jpg)
+
+组会汇报  ·  2026.08
+
+STATE  →  EVENT  →  STATE
+M3：让市场微观结构
+学会生成未来轨迹
+卖方  Ask
+买方  Bid
+10.06
+
+10.05
+
+10.04
+
+10.03
+
+10.02
+
+mid-price
+从订单、盘口到可采样的市场世界模型
+
+cₜ
+
+可生成的订单 token
+
+刘赋平
+让撮合规则推动价格与流动性变化
+
+### Notes:
+开场先讲一句话：M3 不是直接猜价格，而是生成订单，让撮合规则推动价格和流动性变化。后面沿着‘问题—表示—证据—定位’四步走。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 2 -->
+02
+00  STORY
+
+一场组会，沿着一个问题走完四步
+先理解市场，再判断模型到底解决了什么。
+
+01
+02
+03
+04
+问题
+表示
+证据
+定位
+
+市场到底要
+模拟什么？
+为什么要把
+状态与事件合起来？
+生成、预测、
+反事实是否有效？
+它离可靠的
+市场模型还有多远？
+WHY
+HOW
+SO WHAT
+THEN WHAT
+
+核心问题：为什么生成订单并用撮合更新状态，比直接预测价格更有价值？
+
+### Notes:
+目录按学习曲线安排：先解决‘看不懂术语’，再解释‘模型为何这样设计’，最后讨论‘实验是否支持结论’。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 3 -->
+03
+01  PROBLEM
+
+市场不是价格曲线，而是订单驱动的反馈系统
+模拟的对象不是一条已发生的路径，而是许多条合理的未来路径。
+
+A market simulator must preserve the loop
+WHY IT MATTERS
+
+限价单
+市价单
+
+订单事件持续到达
+
+新增、撤回、成交，不断改变市场。
+LOB 状态
+
+LOB 决定成交与冲击
+
+深度 · 价差 · 位置
+当前深度决定一笔订单能走多远。
+
+成交反过来更新状态
+
+下一笔订单看到的是更新后的盘口。
+
+成交
+撤单
+
+建模对象 = 状态 → 事件 → 状态
+每个事件都改变下一时刻的状态
+
+### Notes:
+市场数据通常只展示一条已经发生的路径，而模拟器要生成许多条合理的未来路径。M3 试图保留订单、盘口和价格之间的反馈。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 4 -->
+04
+01  PROBLEM
+
+LOB 是每一笔交易发生前的即时状态
+把它想成交易所当前挂单的‘排队表’。
+
+Bid
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/assets_v2/lob_book.png](Image0.jpg)
+买方愿意支付的最高价
+
+Ask
+卖方愿意接受的最低价
+
+Depth
+每个价位排队的数量
+示意：最靠近中间的两档决定 best bid / best ask
+
+买卖各 10 档  →  20 个盘口位置
+
+### Notes:
+第一次读论文时，把 LOB 想成一张实时更新的买卖排队表即可。图中数字是数量，横向色块表示深度。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 5 -->
+05
+01  PROBLEM
+
+订单的主动性，决定流动性是否被立即消耗
+限价单‘等价格’，市价单‘等成交’。
+
+限价单  Limit Order
+市价单  Market Order
+
+等待
+立即
+给出价格上限/下限
+先进入订单簿等待对手方
+强调立即成交
+主动吃掉对手方深度
+进入订单簿，等待对手方
+穿透盘口，减少对手方深度
+撮合引擎把订单变成状态变化
+
+订单到达
+价格—时间优先匹配
+成交 / 继续挂单
+LOB 更新
+
+### Notes:
+用一句话区分：限价单‘等价格’，市价单‘等成交’。新增、撤单是订单事件；成交由撮合引擎根据价格—时间优先规则产生。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 6 -->
+06
+01  PROBLEM
+
+M3 的核心闭环：模型生成订单，规则引擎更新状态
+四个节点足以看懂后面所有实验。
+
+初始 LOB
+历史 token
+
+1
+2
+盘口快照 + 全局状态
+已经发生的订单序列
+
+M3
+
+撮合更新
+下一笔订单
+
+4
+3
+规则引擎 → 新 LOB
+模型采样 → 解码
+
+state-event loop
+
+输入状态 → 生成事件 → 确定性更新 → 继续生成
+
+### Notes:
+这一页是全篇主线：初始 LOB 与历史订单进入模型，模型生成下一笔订单，撮合引擎更新状态，然后继续循环。后面所有实验都建立在这个闭环上。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 7 -->
+07
+02  MODEL
+
+只预测价格丢过程；只生成订单丢约束
+M3 把结果、动作和状态放进同一个可执行闭环。
+
+M3 联合闭环
+✓
+
+只预测价格
+只生成订单
+?
+?
+得到什么
+得到什么
+得到什么
+订单 + LOB + 价格
+得到一个点或一条曲线
+有动作，但脱离撮合
+缺少什么
+缺少什么
+缺少什么
+保留机制，可采样、可干预
+回答不了：哪类订单造成变化？
+订单未必形成一致的盘口
+
+可解释  ·  可执行  ·  可干预
+价格是结果，订单和盘口是过程。
+
+### Notes:
+价格是结果，订单和盘口是过程。M3 的贡献不是多加一个预测头，而是把过程闭环化。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 8 -->
+08
+02  MODEL
+
+把一笔订单压缩成一个可生成 token
+连续变量先归一化，再和离散动作一起进入词元空间。
+
+5 FEATURES
+为什么要离散化？
+
+价格
+数量
+时间
+
+把复杂订单变成可预测的词
+
+相对开盘价
+log(1 + size)
+事件间隔
+让 Transformer 学习事件序列
+
+动作
+方向
+
+新增 / 撤单
+买 / 卖
+生成后仍可还原为可执行订单
+cₜ
+
+价格 · 数量 · 时间 · 动作 · 方向
+离散 token
+
+### Notes:
+把一笔订单想成一个短句：价格、数量、时间、动作、方向。VQ Tokenizer 的任务是把这些连续和离散特征压缩成一个 token，方便 Transformer 建模。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 9 -->
+09
+02  MODEL
+
+VQ 用 32,768 个原型，把订单离散化
+从连续向量到最近代码，再解码回订单。
+
+1
+2
+3
+4
+
+订单
+编码器
+最近代码
+解码还原
+连续 + 离散特征
+映射到向量空间
+从 K 个原型中选 1 个
+重构为可执行订单
+
+K = 32,768
+订单模式词汇表
+重构越准  →  生成订单越接近真实事件
+
+### Notes:
+用语言模型类比：自然语言模型有词表，M3 有订单模式词表。注意：token 不是订单 ID，而是某一类订单特征的离散表示。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 10 -->
+10
+02  MODEL
+
+订单 VQ Tokenizer：从五维事件到可重构 token
+训练阶段先学会压缩与还原，生成阶段只需预测离散代码。
+
+A · TRAINING
+VQ TOKENIZER
+同一条订单序列经过编码、量化、解码；输出端分别重构连续与类别属性。
+
+输入事件
+Transformer
+Encoder
+Linear → VQ
+Transformer
+Decoder
+输出
+
+1
+2
+3
+4
+5
+xₜ ∈ R⁵
+r_open · log1p(v)
+Δτ · action · side
+self-attn → FFN 1536
+3 layers · 6 heads
+d_model = 384
+384 → latent 128
+nearest ‖z − e_k‖₂
+K = 32,768
+self-attn → FFN 1536
+3 layers · 6 heads
+d_model = 384
+x̂ₜ
+重构订单
+
+clip p0.5–p99.5
+Pre-LN · GELU
+code cₜ
+Pre-LN · GELU
+重构头
+
+序列建模
+learned absolute position · T ≤ 1024
+量化细节
+EMA = 0.99 · β = 0.25
+L_total
+MSE + CE + VQ + λ_tick · Huber
+
+连续 3 项：Linear（无激活）
+动作 / 方向：Linear → Softmax
+重构越准 → 生成订单越接近真实事件
+输出头
+
+### Notes:
+这页展开 VQ Tokenizer 的内部路径：每笔订单输入五个属性，先经过 3 层、6 头、d_model=384 的 Transformer 编码器（Pre-LN + GELU），再线性投影到 128 维并从 32,768 个代码中选最近者。解码器对称地重构订单；连续输出头不加激活，动作与方向输出用 Softmax。图中 EMA、commitment 和组合损失是训练细节，推理时只保留离散 token。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 11 -->
+11
+02  MODEL
+
+固定开盘价锚点，避免滚动参照漂移
+让训练和生成看到同一种价格坐标。
+
+THE MISMATCH
+为什么不是 mid-price？
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/assets_v2/formula_anchor.png](Image0.jpg)
+mid-price 每一步都在变
+
+相对 mid-price
+
+早期小误差会改变后续参照
+
+训练看真值，生成看自模拟 → 误差递归
+开盘价已知且不会漂移
+
+相对 p_open
+
+固定 p_open = 一张不动的地图原点
+固定锚点 → train = inference
+
+### Notes:
+重点解释为什么论文不直接用相对中间价：生成时的中间价是模型自己滚出来的，容易造成误差累积。公式中的 p_open 是当天开盘价。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 12 -->
+12
+02  MODEL
+
+LOB Encoder 把流动性快照变成状态条件
+模型不只看到订单，还知道当前市场‘深度厚不厚、价差窄不窄’。
+
+盘口输入
+盘口 20 档
+
+1
+
+价格 + 数量 + 有效性
+
+卖方  Ask
+买方  Bid
+s₀
+10.06
+
+10.05
+
+结构编码
+
+2
+10.04
+
+方向 + 价位层级
+10.03
+
+10.02
+
+LOB 前缀 token
+
+mid-price
+
+全局变量
+状态条件
+
+3
+深度厚 / 薄
+价差窄 / 宽
+
+价差 + 时间 + 收益
+
+20 levels
+
+### Notes:
+LOB Encoder 把一张盘口快照压缩成固定数量的状态 token。主模型因此知道当前市场是‘深度厚、价差窄’还是‘深度薄、价差宽’。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 13 -->
+13
+02  MODEL
+
+LOB-conditioned AR：状态前缀如何驱动下一 token
+初始盘口先压缩成 8 个 prefix token，再由因果 Transformer 逐步生成订单。
+
+A · LOB ENCODER
+B · GENERATION
+prefix 与历史事件共享同一条 token 序列
+
+r₁…r₈
+BOS
+c₁
+c₂
+…
+cₜ
+初始状态只在 t = 0 编码一次
+输入序列
+LOB prefix (P = 8)
+order events
+回到下一步
+
+B ∈ R^(2×10×2)
+20 levels · price / volume
+s₀ → spread · time-open · open-rel · return-open
+
+LLaMA2 decoder-only × 8
+RMSNorm → LMHead
+① 归一化每个盘口位置
+
+d_model = 512 · FFN = 2048 · 8 heads
+vocab = 32,771
+r = clip((p − m) / m, ±0.20)
+
+Pre-RMSNorm · causal MHA + RoPE
+
+Softmax p(cₜ₊₁)
+u = log1p(v)   ·   valid ∈ {0,1}
+
+gated FFN · SiLU / SwiGLU
+② 结构 + 全局状态投影
+deterministic update
+推理 rollout
+
+Linear 3→512 + GELU + side / level emb + s₀ proj.
+VQ Decoder
+可执行订单
+撮合引擎
+LOBₜ₊₁
+
+cₜ → x̂ₜ
+price · vol
+tick = .01
+更新
+
+LOB Transformer 2L · 4H · GELU*
+③ 交互与压缩
+
+Qlob (P = 8)  cross-attn  →  8 prefix
+
+只在 t=0 编码 LOB；之后由撮合引擎更新并继续预测
+* GELU：按实现配置标注；论文未单列 LOB 激活。
+
+### Notes:
+这页展开 LOB-conditioned AR 的每一步：初始 LOB B∈R^(2×10×2) 与全局状态先归一化、投影并加入 side/level embedding，经 2 层 4 头 LOB Transformer（当前实现标注 GELU），再由 P=8 个可学习 query 通过 cross-attention 压缩成 8 个 prefix token。prefix 与 BOS/历史订单 token 拼接后进入 8 层 LLaMA2 风格 decoder-only 主干（hidden 512、FFN 2048、8 heads、causal MHA+RoPE、gated FFN 的 SiLU/SwiGLU），最终 RMSNorm+线性 LMHead 输出 32,771 类 logits 并 Softmax。生成 token 经 VQ Decoder 还原为订单，送入确定性撮合引擎（tick=0.01、lot rounding）更新 LOB，再继续下一步；没有画已废弃的 zero-time head。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 14 -->
+14
+02  MODEL
+
+自回归只预测下一单，撮合负责更新状态
+每一步都只问一个问题：下一笔最可能是什么？
+
+1
+2
+3
+4
+
+LOB prefix
+predict cₜ
+decode order
+match & update
+初始状态
+下一个 token
+还原为订单
+撮合并更新 LOB
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/assets_v2/formula_ar.png](Image0.jpg)
+读法：当前 token 依赖过去 token 和初始状态。
+
+### Notes:
+公式只需要读懂条件概率的方向：当前 token 依赖过去 token 和初始状态。这就是‘逐笔生成订单’的数学表达。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 15 -->
+15
+02  MODEL
+
+训练目标：提高真实下一订单的概率
+交叉熵作用在 token 序列上，而不是直接拟合价格。
+
+下一 token
+交叉熵
+主模型
+
+MAIN OBJECTIVE
+→
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/assets_v2/formula_loss.png](Image0.jpg)
+
+重构价格、数量、时间
+预测动作与方向
+Tokenizer
+
+→
+真实 token 的概率越高，损失越小。
+
+学习的是：什么状态下，什么订单更可能出现。
+
+条件化的订单分布
+而不是价格背诵
+最终能力
+
+→
+
+### Notes:
+这页把训练目标翻译成直觉：模型要把真实发生的下一笔订单排在高概率位置。不要把交叉熵理解成价格误差，它直接作用在 token 序列上。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 16 -->
+16
+03  EVIDENCE
+
+实验回答三个问题：像不像、有用吗、能干预吗
+从统计事实到反事实冲击，证据链逐层加深。
+
+A
+B
+C
+像不像？
+有用吗？
+能干预吗？
+
+生成轨迹是否
+保留真实市场的风格化事实？
+当前 LOB 能否
+转化为预测分布？
+放大订单压力后
+市场是否按直觉响应？
+
+stylized facts
+prediction
+counterfactual
+
+规模是能力来源，统计事实是像真证据，反事实是机制证据。
+
+### Notes:
+实验部分分成三层：像不像真实市场、能不能利用状态做预测、干预订单流后是否符合经济直觉。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 17 -->
+17
+03  EVIDENCE
+
+规模带来稳定、但递减的损失改善
+更大模型和更多数据都有帮助，但边际收益会下降。
+
+规模实验
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/assets_v2/fig_scaling_crop.png](Image0.jpg)
+10M
+→ 1.27B 参数
+
+1B
+→ 31.9B token
+三组曲线整体向下：数据和模型容量都提供收益。
+
+0.66%
+平均相对拟合误差
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/assets_v2/formula_scaling.png](Image1.jpg)
+
+趋势支持规模律，不是普遍定律
+N = 参数规模   ·   D = 训练 token   ·   L = 验证损失
+
+### Notes:
+讲解图时只需指出：三组曲线整体向下，说明增加数据和模型容量都有帮助；0.66% 只支持这组配置的经验趋势。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 18 -->
+18
+03  EVIDENCE
+
+M3 在四类风格化事实中更接近真实市场
+像真不是‘涨跌方向正确’，而是统计结构相似。
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/assets_v2/fig_stylized_charts_tight2.png](Image0.jpg)
+厚尾
+
+极端收益更多
+
+聚合高斯
+
+尺度变长后更平滑
+
+方向自相关弱
+
+涨跌方向难线性预测
+
+波动聚集
+
+大波动容易成簇
+
+多数尺度优于 ZI / Hawkes
+
+### Notes:
+厚尾不是‘价格一直大涨大跌’，而是极端收益出现频率高于正态分布。绝对收益持续相关意味着波动会成簇出现，但涨跌方向本身仍可能难以预测。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 19 -->
+19
+03  EVIDENCE
+
+LOB 条件可以转化为方向概率与波动分组
+不是给一个涨跌标签，而是生成一整个预测分布。
+
+3 min sign confusion
+PREDICTION
+预测 \ 真值
+Up
+Down
+给定 LOB
+
+1
+
+Up
+当前状态作为条件
+59.1%
+40.9%
+
+采样多条轨迹
+
+2
+Down
+37.6%
+62.4%
+生成未来订单序列
+
+汇总预测分布
+
+预测方向
+3
+方向概率 + 波动分组
+59.1%
+
+Up
+62.4%
+
+Down
+方向准确率 ≠ 扣成本后的交易收益
+
+预测分布，不等于交易收益
+
+### Notes:
+这里的优势不是只给出涨跌标签，而是生成一个预测分布。强调：方向准确率不等于扣除成本后的交易收益。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 20 -->
+20
+03  EVIDENCE
+
+放大买 / 卖单压力，会产生方向一致的价格响应
+反事实干预把模型从‘会生成’推进到‘可实验’。
+
+买方 ×5 / ×10 / ×20
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/assets_v2/fig_stress_clean.png](Image0.jpg)
+mid-price 上移
+
+卖方 ×5 / ×10 / ×20
+mid-price 下移
+
+反馈到新盘口
+蓝：买方压力  ·  红：卖方压力
+后续背景订单会看到被干预后的状态。
+
+### Notes:
+这是生成模型很有价值的地方：可以主动修改订单流，再观察整个市场状态如何演化。图中蓝线和红线分别对应买方和卖方压力。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 21 -->
+21
+03  EVIDENCE
+
+模拟执行复现近似平方根的市场冲击
+TWAP 把一个大单拆成小单，观察冲击如何随规模增长。
+
+TWAP
+拟合结果
+冲击关系
+固定时间间隔执行
+把一个大单拆成多笔小单
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/assets_v2/formula_impact.png](Image0.jpg)
+0.532
+买
+
+0.524
+
+次线性：规模变大，冲击增加，但不是同比例增加。
+卖
+1
+2
+3
+4
+5
+
+时间 →
+
+都接近 0.5
+
+Q / Vdaily / σdaily
+理论斜率 ≈ 0.5
+
+### Notes:
+平方根定律表达的是次线性冲击：订单规模变大，冲击增加，但不是同比例增加。M3 拟合斜率买 0.532、卖 0.524，接近理论值 0.5。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 22 -->
+22
+03  EVIDENCE
+
+证据链已经闭合：像真 → 有用 → 可干预
+每一层都回答‘为什么生成订单比猜价格更有价值’。
+
+1
+2
+3
+像真
+有用
+可干预
+
+统计结构
+状态信息
+机制响应
+厚尾、聚合高斯、波动聚集
+多数尺度更接近真实市场
+LOB 条件可以转成
+方向概率与波动分组
+放大订单压力后
+价格按方向一致地移动
+
+结论：M3 不只预测结果，而是提供一个可运行、可观察、可干预的市场过程。
+
+### Notes:
+把实验结果串起来：模型能复现统计事实，状态含有可用信息，订单干预会带来方向一致的响应。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 23 -->
+23
+04  TAKEAWAYS
+
+M3 是可执行的市场世界模型原型，而非交易策略
+贡献和边界必须同时看。
+
+CONTRIBUTION
+BOUNDARY
+把过程闭环化
+还不能直接当策略
+订单、LOB、价格进入同一个可执行系统
+覆盖集中在中国股票与前十档盘口
+
+VQ + 固定开盘价锚点，方便 Transformer 生成
+长时间生成仍可能累积误差
+
+统计相似度不等于扣成本后的收益
+
+state → event → state
+
+准确定位：M3 是市场世界模型原型，不是已经验证的实盘策略。
+
+### Notes:
+批判性阅读要点：模型能复现统计事实，不代表它理解了所有经济机制，也不代表直接可交易。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 24 -->
+24
+04  TAKEAWAYS
+
+下一步：从能生成走向可信、可迁移、可评估
+把开放问题收束成三个研究方向。
+
+01
+02
+03
+机制与迁移
+现实约束
+长程稳定性
+加入跨资产联动后，
+LOB 状态应该如何扩展？
+交易成本、资金约束和
+执行风险如何进入评估？
+长时间生成的误差，
+能否用层级状态缓解？
+
+OPEN QUESTION
+OPEN QUESTION
+OPEN QUESTION
+
+如果要把 M3 变成研究平台，最先补哪一块？
+
+### Notes:
+用开放问题收尾：如果要把 M3 变成研究平台，最先补哪一块？数据、市场机制、跨资产状态，还是评估协议？
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 25 -->
+25
+04  TAKEAWAYS
+
+三点带走 M3
+把整篇论文压缩成三句话。
+
+01
+02
+03
+联合建模
+离散表示
+生成能力
+订单 + LOB
+价格是过程的结果
+VQ + 开盘价锚点
+让事件可生成
+可采样、可预测、
+可做反事实干预
+
+PROCESS
+REPRESENTATION
+CAPABILITY
+
+定位：市场世界模型原型
+
+### Notes:
+最后重复三句话：状态和事件联合建模；VQ 把订单变成 token；生成多条轨迹支持反事实分析。提醒：这是世界模型原型，不是实盘策略。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 26 -->
+
+26
+M3  DISCUSSION
+
+![C:/Users/刘赋平/Desktop/M3/tmp/ppt_build/template-inspect/assets/ppt/media/image6.png](Image0.jpg)
+
+MARKET MICROSTRUCTURE MODEL
+M3 论文讲解
+谢谢
+欢迎讨论
+
+E
+S
+
+S
+
+state  →  event  →  state
+刘赋平  ·  2026年8月
+
+### Notes:
+结束页保留讨论入口：欢迎围绕市场机制、生成可信度和迁移性继续讨论。
+
+[Sources]
+- Zhang et al., 2026, “M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics”
+- 20191010ppt.pptx (user-provided visual template)

@@ -1,0 +1,988 @@
+<!-- Slide number: 1 -->
+
+01
+M3  MARKET MICROSTRUCTURE
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/template-inspect/assets/ppt/media/image6.png](Image0.jpg)
+
+���㱨  ��  2026.08
+
+STATE  ��  EVENT  ��  STATE
+M3�����г�΢�۽ṹ
+ѧ������δ���켣
+����  Ask
+��  Bid
+10.06
+
+10.05
+
+10.04
+
+10.03
+
+10.02
+
+mid-price
+�Ӷ������̿ڵ��ɲ������г�����ģ��
+
+c?
+
+�����ɵĶ��� token
+
+����ƽ
+�ô�Ϲ����ƶ��۸��������Ա仯
+
+### Notes:
+�����Ƚ�һ�仰��M3 ����ֱ�Ӳ¼۸񣬶������ɶ������ô�Ϲ����ƶ��۸�������Ա仯���������š����⡪��ʾ��֤�ݡ���λ���Ĳ��ߡ�
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 2 -->
+02
+00  STORY
+
+һ����ᣬ����һ�����������Ĳ�
+�������г������ж�ģ�͵��׽����ʲô��
+
+01
+02
+03
+04
+����
+��ʾ
+֤��
+��λ
+
+�г�����Ҫ
+ģ��ʲô��
+ΪʲôҪ��
+״̬���¼���������
+���ɡ�Ԥ�⡢
+����ʵ�Ƿ���Ч��
+����ɿ���
+�г�ģ�ͻ��ж�Զ��
+WHY
+HOW
+SO WHAT
+THEN WHAT
+
+�������⣺Ϊʲô���ɶ������ô�ϸ���״̬����ֱ��Ԥ��۸���м�ֵ��
+
+### Notes:
+Ŀ¼��ѧϰ���߰��ţ��Ƚ����������������ٽ��͡�ģ��Ϊ��������ơ���������ۡ�ʵ���Ƿ�֧�ֽ��ۡ���
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 3 -->
+03
+01  PROBLEM
+
+�г����Ǽ۸����ߣ����Ƕ��������ķ���ϵͳ
+ģ��Ķ�����һ���ѷ�����·��������������������δ��·����
+
+A market simulator must preserve the loop
+WHY IT MATTERS
+
+�޼۵�
+�м۵�
+
+�����¼���������
+
+���������ء��ɽ������ϸı��г���
+LOB ״̬
+
+LOB �����ɽ�����
+
+��� �� �۲� �� λ��
+��ǰ��Ⱦ���һ�ʶ������߶�Զ��
+
+�ɽ�����������״̬
+
+��һ�ʶ����������Ǹ��º���̿ڡ�
+
+�ɽ�
+����
+
+��ģ���� = ״̬ �� �¼� �� ״̬
+ÿ���¼����ı���һʱ�̵�״̬
+
+### Notes:
+�г�����ͨ��ֻչʾһ���Ѿ�������·������ģ����Ҫ����������������δ��·����M3 ��ͼ�����������̿ںͼ۸�֮��ķ�����
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 4 -->
+04
+01  PROBLEM
+
+LOB ��ÿһ�ʽ��׷���ǰ�ļ�ʱ״̬
+������ɽ�������ǰ�ҵ��ġ��Ŷӱ�����
+
+Bid
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/assets_v2/lob_book.png](Image0.jpg)
+��Ը��֧������߼�
+
+Ask
+����Ը����ܵ���ͼ�
+
+Depth
+ÿ����λ�Ŷӵ�����
+ʾ�⣺����м���������� best bid / best ask
+
+������ 10 ��  ��  20 ���̿�λ��
+
+### Notes:
+��һ�ζ�����ʱ���� LOB ���һ��ʵʱ���µ������Ŷӱ����ɡ�ͼ������������������ɫ���ʾ��ȡ�
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 5 -->
+05
+01  PROBLEM
+
+�����������ԣ������������Ƿ���������
+�޼۵����ȼ۸񡯣��м۵����ȳɽ�����
+
+�޼۵�  Limit Order
+�м۵�  Market Order
+
+�ȴ�
+����
+�����۸�����/����
+�Ƚ��붩�����ȴ����ַ�
+ǿ�������ɽ�
+�����Ե����ַ����
+���붩�������ȴ����ַ�
+��͸�̿ڣ����ٶ��ַ����
+�������Ѷ������״̬�仯
+
+��������
+�۸�ʱ������ƥ��
+�ɽ� / �����ҵ�
+LOB ����
+
+### Notes:
+��һ�仰���֣��޼۵����ȼ۸񡯣��м۵����ȳɽ����������������Ƕ����¼����ɽ��ɴ��������ݼ۸�ʱ�����ȹ��������
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 6 -->
+06
+01  PROBLEM
+
+M3 �ĺ��ıջ���ģ�����ɶ����������������״̬
+�ĸ��ڵ����Կ�����������ʵ�顣
+
+��ʼ LOB
+��ʷ token
+
+1
+2
+�̿ڿ��� + ȫ��״̬
+�Ѿ������Ķ�������
+
+M3
+
+��ϸ���
+��һ�ʶ���
+
+4
+3
+�������� �� �� LOB
+ģ�Ͳ��� �� ����
+
+state-event loop
+
+����״̬ �� �����¼� �� ȷ���Ը��� �� ��������
+
+### Notes:
+��һҳ��ȫƪ���ߣ���ʼ LOB ����ʷ��������ģ�ͣ�ģ��������һ�ʶ���������������״̬��Ȼ�����ѭ������������ʵ�鶼����������ջ��ϡ�
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 7 -->
+07
+02  MODEL
+
+ֻԤ��۸񶪹��̣�ֻ���ɶ�����Լ��
+M3 �ѽ����������״̬�Ž�ͬһ����ִ�бջ���
+
+M3 ���ϱջ�
+?
+
+ֻԤ��۸�
+ֻ���ɶ���
+?
+?
+�õ�ʲô
+�õ�ʲô
+�õ�ʲô
+���� + LOB + �۸�
+�õ�һ�����һ������
+�ж�������������
+ȱ��ʲô
+ȱ��ʲô
+ȱ��ʲô
+�������ƣ��ɲ������ɸ�Ԥ
+�ش��ˣ����ඩ����ɱ仯��
+����δ���γ�һ�µ��̿�
+
+�ɽ���  ��  ��ִ��  ��  �ɸ�Ԥ
+�۸��ǽ�����������̿��ǹ��̡�
+
+### Notes:
+�۸��ǽ�����������̿��ǹ��̡�M3 �Ĺ��ײ��Ƕ��һ��Ԥ��ͷ�����ǰѹ��̱ջ�����
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 8 -->
+08
+02  MODEL
+
+��һ�ʶ���ѹ����һ�������� token
+���������ȹ�һ�����ٺ���ɢ����һ������Ԫ�ռ䡣
+
+5 FEATURES
+ΪʲôҪ��ɢ����
+
+�۸�
+����
+ʱ��
+
+�Ѹ��Ӷ�����ɿ�Ԥ��Ĵ�
+
+��Կ��̼�
+log(1 + size)
+�¼����
+�� Transformer ѧϰ�¼�����
+
+����
+����
+
+���� / ����
+�� / ��
+���ɺ��Կɻ�ԭΪ��ִ�ж���
+c?
+
+�۸� �� ���� �� ʱ�� �� ���� �� ����
+��ɢ token
+
+### Notes:
+��һ�ʶ������һ���̾䣺�۸�������ʱ�䡢����������VQ Tokenizer �������ǰ���Щ��������ɢ����ѹ����һ�� token������ Transformer ��ģ��
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 9 -->
+09
+02  MODEL
+
+VQ �� 32,768 ��ԭ�ͣ��Ѷ�����ɢ��
+������������������룬�ٽ���ض�����
+
+1
+2
+3
+4
+
+����
+������
+�������
+���뻹ԭ
+���� + ��ɢ����
+ӳ�䵽�����ռ�
+�� K ��ԭ����ѡ 1 ��
+�ع�Ϊ��ִ�ж���
+
+K = 32,768
+����ģʽ�ʻ��
+�ع�Խ׼  ��  ���ɶ���Խ�ӽ���ʵ�¼�
+
+### Notes:
+������ģ����ȣ���Ȼ����ģ���дʱ���M3 �ж���ģʽ�ʱ���ע�⣺token ���Ƕ��� ID������ĳһ�ඩ����������ɢ��ʾ��
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 10 -->
+10
+02  MODEL
+
+���� VQ Tokenizer������ά�¼������ع� token
+ѵ���׶���ѧ��ѹ���뻹ԭ�����ɽ׶�ֻ��Ԥ����ɢ���롣
+
+A �� TRAINING
+VQ TOKENIZER
+ͬһ���������о������롢���������룻����˷ֱ��ع�������������ԡ�
+
+�����¼�
+Transformer
+Encoder
+Linear �� VQ
+Transformer
+Decoder
+���
+
+1
+2
+3
+4
+5
+x? �� R?
+r_open �� log1p(v)
+���� �� action �� side
+self-attn �� FFN 1536
+3 layers �� 6 heads
+d_model = 384
+384 �� latent 128
+nearest ��z ? e_k��?
+K = 32,768
+self-attn �� FFN 1536
+3 layers �� 6 heads
+d_model = 384
+x??
+�ع�����
+
+clip p0.5�Cp99.5
+Pre-LN �� GELU
+code c?
+Pre-LN �� GELU
+�ع�ͷ
+
+���н�ģ
+learned absolute position �� T �� 1024
+����ϸ��
+EMA = 0.99 �� �� = 0.25
+L_total
+MSE + CE + VQ + ��_tick �� Huber
+
+���� 3 �Linear���޼��
+���� / ����Linear �� Softmax
+�ع�Խ׼ �� ���ɶ���Խ�ӽ���ʵ�¼�
+���ͷ
+
+### Notes:
+��ҳչ�� VQ Tokenizer ���ڲ�·����ÿ�ʶ�������������ԣ��Ⱦ��� 3 �㡢6 ͷ��d_model=384 �� Transformer ��������Pre-LN + GELU����������ͶӰ�� 128 ά���� 32,768 ��������ѡ����ߡ��������ԳƵ��ع��������������ͷ���Ӽ�������뷽������� Softmax��ͼ�� EMA��commitment �������ʧ��ѵ��ϸ�ڣ�����ʱֻ������ɢ token��
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 11 -->
+11
+02  MODEL
+
+�̶����̼�ê�㣬�����������Ư��
+��ѵ�������ɿ���ͬһ�ּ۸����ꡣ
+
+THE MISMATCH
+Ϊʲô���� mid-price��
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/assets_v2/formula_anchor.png](Image0.jpg)
+mid-price ÿһ�����ڱ�
+
+��� mid-price
+
+����С����ı��������
+
+ѵ������ֵ�����ɿ���ģ�� �� ���ݹ�
+���̼���֪�Ҳ���Ư��
+
+��� p_open
+
+�̶� p_open = һ�Ų����ĵ�ͼԭ��
+�̶�ê�� �� train = inference
+
+### Notes:
+�ص����Ϊʲô���Ĳ�ֱ��������м�ۣ�����ʱ���м����ģ���Լ��������ģ������������ۻ�����ʽ�е� p_open �ǵ��쿪�̼ۡ�
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 12 -->
+12
+02  MODEL
+
+LOB Encoder �������Կ��ձ��״̬����
+ģ�Ͳ�ֻ������������֪����ǰ�г�����Ⱥ񲻺񡢼۲�խ��խ����
+
+�̿�����
+�̿� 20 ��
+
+1
+
+�۸� + ���� + ��Ч��
+
+����  Ask
+��  Bid
+s?
+10.06
+
+10.05
+
+�ṹ����
+
+2
+10.04
+
+���� + ��λ�㼶
+10.03
+
+10.02
+
+LOB ǰ׺ token
+
+mid-price
+
+ȫ�ֱ���
+״̬����
+
+3
+��Ⱥ� / ��
+�۲�խ / ��
+
+�۲� + ʱ�� + ����
+
+20 levels
+
+### Notes:
+LOB Encoder ��һ���̿ڿ���ѹ���ɹ̶�������״̬ token����ģ�����֪����ǰ�г��ǡ���Ⱥ񡢼۲�խ�����ǡ���ȱ����۲������
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 13 -->
+13
+02  MODEL
+
+LOB-conditioned AR��״̬ǰ׺���������һ token
+��ʼ�̿���ѹ���� 8 �� prefix token��������� Transformer �����ɶ�����
+
+A �� LOB ENCODER
+B �� GENERATION
+prefix ����ʷ�¼�����ͬһ�� token ����
+
+r?��r?
+BOS
+c?
+c?
+��
+c?
+��ʼ״ֻ̬�� t = 0 ����һ��
+��������
+LOB prefix (P = 8)
+order events
+�ص���һ��
+
+B �� R^(2��10��2)
+20 levels �� price / volume
+s? �� spread �� time-open �� open-rel �� return-open
+
+LLaMA2 decoder-only �� 8
+RMSNorm �� LMHead
+�� ��һ��ÿ���̿�λ��
+
+d_model = 512 �� FFN = 2048 �� 8 heads
+vocab = 32,771
+r = clip((p ? m) / m, ��0.20)
+
+Pre-RMSNorm �� causal MHA + RoPE
+
+Softmax p(c???)
+u = log1p(v)   ��   valid �� {0,1}
+
+gated FFN �� SiLU / SwiGLU
+�� �ṹ + ȫ��״̬ͶӰ
+deterministic update
+���� rollout
+
+Linear 3��512 + GELU + side / level emb + s? proj.
+VQ Decoder
+��ִ�ж���
+�������
+LOB???
+
+c? �� x??
+price �� vol
+tick = .01
+����
+
+LOB Transformer 2L �� 4H �� GELU*
+�� ������ѹ��
+
+Qlob (P = 8)  cross-attn  ��  8 prefix
+
+ֻ�� t=0 ���� LOB��֮���ɴ��������²�����Ԥ��
+* GELU����ʵ�����ñ�ע������δ���� LOB ���
+
+### Notes:
+��ҳչ�� LOB-conditioned AR ��ÿһ������ʼ LOB B��R^(2��10��2) ��ȫ��״̬�ȹ�һ����ͶӰ������ side/level embedding���� 2 �� 4 ͷ LOB Transformer����ǰʵ�ֱ�ע GELU�������� P=8 ����ѧϰ query ͨ�� cross-attention ѹ���� 8 �� prefix token��prefix �� BOS/��ʷ���� token ƴ�Ӻ���� 8 �� LLaMA2 ��� decoder-only ���ɣ�hidden 512��FFN 2048��8 heads��causal MHA+RoPE��gated FFN �� SiLU/SwiGLU�������� RMSNorm+���� LMHead ��� 32,771 �� logits �� Softmax������ token �� VQ Decoder ��ԭΪ����������ȷ���Դ�����棨tick=0.01��lot rounding������ LOB���ټ�����һ����û�л��ѷ����� zero-time head��
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 14 -->
+14
+02  MODEL
+
+�Իع�ֻԤ����һ������ϸ������״̬
+ÿһ����ֻ��һ�����⣺��һ���������ʲô��
+
+1
+2
+3
+4
+
+LOB prefix
+predict c?
+decode order
+match & update
+��ʼ״̬
+��һ�� token
+��ԭΪ����
+��ϲ����� LOB
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/assets_v2/formula_ar.png](Image0.jpg)
+��������ǰ token ������ȥ token �ͳ�ʼ״̬��
+
+### Notes:
+��ʽֻ��Ҫ�����������ʵķ��򣺵�ǰ token ������ȥ token �ͳ�ʼ״̬������ǡ�������ɶ���������ѧ���
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 15 -->
+15
+02  MODEL
+
+ѵ��Ŀ�꣺�����ʵ��һ�����ĸ���
+������������ token �����ϣ�������ֱ����ϼ۸�
+
+��һ token
+������
+��ģ��
+
+MAIN OBJECTIVE
+��
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/assets_v2/formula_loss.png](Image0.jpg)
+
+�ع��۸�������ʱ��
+Ԥ�⶯���뷽��
+Tokenizer
+
+��
+��ʵ token �ĸ���Խ�ߣ���ʧԽС��
+
+ѧϰ���ǣ�ʲô״̬�£�ʲô���������ܳ��֡�
+
+�������Ķ����ֲ�
+�����Ǽ۸���
+��������
+
+��
+
+### Notes:
+��ҳ��ѵ��Ŀ�귭���ֱ����ģ��Ҫ����ʵ��������һ�ʶ������ڸ߸���λ�á���Ҫ�ѽ���������ɼ۸�����ֱ�������� token �����ϡ�
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 16 -->
+16
+03  EVIDENCE
+
+ʵ��ش��������⣺�����������ܸ�Ԥ��
+��ͳ����ʵ������ʵ�����֤���������
+
+A
+B
+C
+����
+������
+�ܸ�Ԥ��
+
+���ɹ켣�Ƿ�
+������ʵ�г��ķ����ʵ��
+��ǰ LOB �ܷ�
+ת��ΪԤ��ֲ���
+�Ŵ󶩵�ѹ����
+�г��Ƿ�ֱ����Ӧ��
+
+stylized facts
+prediction
+counterfactual
+
+��ģ��������Դ��ͳ����ʵ������֤�ݣ�����ʵ�ǻ���֤�ݡ�
+
+### Notes:
+ʵ�鲿�ֳַ����㣺������ʵ�г����ܲ�������״̬��Ԥ�⡢��Ԥ���������Ƿ���Ͼ���ֱ����
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 17 -->
+17
+03  EVIDENCE
+
+��ģ�����ȶ������ݼ�����ʧ����
+����ģ�ͺ͸������ݶ��а��������߼�������½���
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/assets_v2/fig_scaling_hires.png](Image0.jpg)
+��ģʵ��
+10M
+�� 1.27B ����
+
+1B
+�� 31.9B token
+���������������£����ݺ�ģ���������ṩ���档
+
+����0.38 �� �¡�0.31
+��ģ�����ݶ���Ч��������ݼ�
+0.66%
+ƽ�����������
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/assets_v2/formula_scaling.png](Image1.jpg)
+
+����֧�ֹ�ģ�ɣ������ձ鶨��
+N = ������ģ   ��   D = ѵ�� token   ��   L = ��֤��ʧ
+
+### Notes:
+����ͼʱֻ��ָ�������������������£�˵���������ݺ�ģ���������а�����0.66% ֻ֧���������õľ������ơ�
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 18 -->
+18
+03  EVIDENCE
+
+M3 ����������ʵ�и��ӽ���ʵ�г�
+���治�ǡ��ǵ�������ȷ��������ͳ�ƽṹ���ơ�
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/assets_v2/fig_stylized_tight_hires.png](Image0.jpg)
+��β
+
+�����������
+
+�ۺϸ�˹
+
+�߶ȱ䳤���ƽ��
+
+�����������
+
+�ǵ�����������Ԥ��
+
+�����ۼ�
+
+�󲨶����׳ɴ�
+
+W1 ����ָ������
+120s KS ����
+
+### Notes:
+��β���ǡ��۸�һֱ���Ǵ���������Ǽ����������Ƶ�ʸ�����̬�ֲ�������������������ζ�Ų�����ɴس��֣����ǵ��������Կ�������Ԥ�⡣
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 19 -->
+19
+03  EVIDENCE
+
+LOB ��������ת��Ϊ��������벨������
+���Ǹ�һ���ǵ���ǩ����������һ����Ԥ��ֲ���
+
+3 min sign confusion
+PREDICTION
+Ԥ�� \ ��ֵ
+Up
+Down
+���� LOB
+
+1
+
+Up
+��ǰ״̬��Ϊ����
+59.1%
+40.9%
+
+���������켣
+
+2
+Down
+37.6%
+62.4%
+����δ����������
+
+����Ԥ��ֲ�
+
+Ԥ�ⷽ��
+3
+������� + ��������
+59.1%
+
+Up
+62.4%
+
+Down
+����׼ȷ�� �� �۳ɱ���Ľ�������
+
+Ԥ��ֲ��������ڽ�������
+��δ�۳� spread�������������ѣ���΢�۷����źű��������ϸߡ�
+
+### Notes:
+��������Ʋ���ֻ�����ǵ���ǩ����������һ��Ԥ��ֲ���ǿ��������׼ȷ�ʲ����ڿ۳��ɱ���Ľ������棻��ǰ�����δ�۳� spread������������ѣ�΢�۷����ź�Ҳ���нϸ�������
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 20 -->
+20
+03  EVIDENCE
+
+�Ŵ��� / ����ѹ�������������һ�µļ۸���Ӧ
+����ʵ��Ԥ��ģ�ʹӡ������ɡ��ƽ�������ʵ�顯��
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/assets_v2/fig_stress_hires.png](Image0.jpg)
+�� ��5 / ��10 / ��20
+mid-price ����
+
+���� ��5 / ��10 / ��20
+mid-price ����
+
+��ѹ�� �� mid-price��  ��  ��ѹ�� �� mid-price��
+���������̿�
+������ѹ��  ��  �죺����ѹ��
+�������������ῴ������Ԥ���״̬��
+
+### Notes:
+��������ģ�ͺ��м�ֵ�ĵط������������޸Ķ��������ٹ۲������г�״̬����ݻ���ͼ�����ߺͺ��߷ֱ��Ӧ�򷽺�����ѹ����
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 21 -->
+21
+03  EVIDENCE
+
+ģ��ִ�и��ֽ���ƽ�������г����
+TWAP ��һ���󵥲��С�����۲���������ģ������
+
+TWAP
+��Ͻ��
+�����ϵ
+�̶�ʱ����ִ��
+��һ���󵥲�ɶ��С��
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/assets_v2/formula_impact.png](Image0.jpg)
+0.532
+��
+
+0.524
+
+�����ԣ���ģ��󣬳�����ӣ�������ͬ�������ӡ�
+��
+1
+2
+3
+4
+5
+
+ʱ�� ��
+
+�¡�0.53��0.5
+
+Q / Vdaily / ��daily
+����б�� �� 0.5
+�ӽ�����ƽ������
+
+### Notes:
+ƽ�������ɱ�����Ǵ����Գ����������ģ��󣬳�����ӣ�������ͬ�������ӡ�M3 ���б���� 0.532���� 0.524���ӽ�����ֵ 0.5��
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 22 -->
+22
+03  EVIDENCE
+
+֤�����Ѿ��պϣ����� �� ���� �� �ɸ�Ԥ
+ÿһ�㶼�ش�Ϊʲô���ɶ����Ȳ¼۸���м�ֵ����
+
+1
+2
+3
+����
+����
+�ɸ�Ԥ
+
+ͳ�ƽṹ
+״̬��Ϣ
+������Ӧ
+��β���ۺϸ�˹�������ۼ�
+�����߶ȸ��ӽ���ʵ�г�
+LOB ��������ת��
+��������벨������
+�Ŵ󶩵�ѹ����
+�۸񰴷���һ�µ��ƶ�
+
+���ۣ�M3 ��ֻԤ�����������ṩһ�������С��ɹ۲졢�ɸ�Ԥ���г����̡�
+
+### Notes:
+��ʵ������������ģ���ܸ���ͳ����ʵ��״̬���п�����Ϣ��������Ԥ���������һ�µ���Ӧ��
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 23 -->
+23
+04  TAKEAWAYS
+
+M3 �ǿ�ִ�е��г�����ģ��ԭ�ͣ����ǽ��ײ���
+���׺ͱ߽����ͬʱ����
+
+CONTRIBUTION
+BOUNDARY
+�ѹ��̱ջ���
+������ֱ�ӵ�����
+������LOB���۸����ͬһ����ִ��ϵͳ
+���Ǽ������й���Ʊ��ǰʮ���̿�
+
+VQ + �̶����̼�ê�㣬���� Transformer ����
+��ʱ�������Կ����ۻ����
+
+ͳ�����ƶȲ����ڿ۳ɱ��������
+
+state �� event �� state
+
+׼ȷ��λ��M3 ���г�����ģ��ԭ�ͣ������Ѿ���֤��ʵ�̲��ԡ�
+
+### Notes:
+�������Ķ�Ҫ�㣺ģ���ܸ���ͳ����ʵ�������������������о��û��ƣ�Ҳ������ֱ�ӿɽ��ס�
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 24 -->
+24
+04  TAKEAWAYS
+
+��һ������������������š���Ǩ�ơ�������
+�ѿ������������������о�����
+
+01
+02
+03
+������Ǩ��
+��ʵԼ��
+�����ȶ���
+������ʲ�������
+LOB ״̬Ӧ�������չ��
+���׳ɱ����ʽ�Լ����
+ִ�з�����ν���������
+��ʱ�����ɵ���
+�ܷ��ò㼶״̬���⣿
+
+OPEN QUESTION
+OPEN QUESTION
+OPEN QUESTION
+
+���Ҫ�� M3 ����о�ƽ̨�����Ȳ���һ�飿
+
+### Notes:
+�ÿ���������β�����Ҫ�� M3 ����о�ƽ̨�����Ȳ���һ�飿���ݡ��г����ơ����ʲ�״̬����������Э�飿
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 25 -->
+25
+04  TAKEAWAYS
+
+������� M3
+����ƪ����ѹ�������仰��
+
+01
+02
+03
+���Ͻ�ģ
+��ɢ��ʾ
+��������
+���� + LOB
+�۸��ǹ��̵Ľ��
+VQ + ���̼�ê��
+���¼�������
+�ɲ�������Ԥ�⡢
+��������ʵ��Ԥ
+
+PROCESS
+REPRESENTATION
+CAPABILITY
+
+��λ���г�����ģ��ԭ��
+
+### Notes:
+����ظ����仰��״̬���¼����Ͻ�ģ��VQ �Ѷ������ token�����ɶ����켣֧�ַ���ʵ���������ѣ���������ģ��ԭ�ͣ�����ʵ�̲��ԡ�
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)
+
+<!-- Slide number: 26 -->
+
+26
+M3  DISCUSSION
+
+![C:/Users/����ƽ/Desktop/M3/tmp/ppt_build/template-inspect/assets/ppt/media/image6.png](Image0.jpg)
+
+MARKET MICROSTRUCTURE MODEL
+M3 ���Ľ���
+лл
+��ӭ����
+
+E
+S
+
+S
+
+state  ��  event  ��  state
+����ƽ  ��  2026��8��
+
+### Notes:
+����ҳ����������ڣ���ӭΧ���г����ơ����ɿ��ŶȺ�Ǩ���Լ������ۡ�
+
+[Sources]
+- Zhang et al., 2026, ��M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics��
+- 20191010ppt.pptx (user-provided visual template)

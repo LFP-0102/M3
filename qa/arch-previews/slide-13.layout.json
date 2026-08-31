@@ -1,0 +1,3701 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/hgzapcr6",
+    "id": "hgzapcr6",
+    "slide": 13,
+    "layoutId": "/ppt/slideLayouts/slideLayout1.xml",
+    "layoutName": "DEFAULT",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "backgroundColor": "#F7F9FC",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Office",
+    "colors": {
+      "accent1": "#4472C4",
+      "accent2": "#ED7D31",
+      "accent3": "#A5A5A5",
+      "accent4": "#FFC000",
+      "accent5": "#5B9BD5",
+      "accent6": "#70AD47",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#44546A",
+      "lt2": "#E7E6E6",
+      "hlink": "#0563C1",
+      "folHlink": "#954F72"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Microsoft YaHei"
+      },
+      "minorFont": {
+        "latinTypeface": "Microsoft YaHei"
+      }
+    },
+    "typefaces": [
+      "Arial",
+      "Microsoft YaHei"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout1.xml",
+      "name": "DEFAULT",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/q50nydsj",
+      "id": "2",
+      "name": "Shape 0",
+      "bbox": [
+        1173.12,
+        652.8,
+        74.88,
+        74.88
+      ],
+      "geometry": "ellipse",
+      "fillColor": "rgba(40, 199, 199, 0.12)",
+      "lineColor": "#28C7C7",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bq9orito",
+      "id": "3",
+      "name": "Shape 1",
+      "bbox": [
+        1207.68,
+        621.12,
+        28.8,
+        28.8
+      ],
+      "geometry": "ellipse",
+      "fillColor": "rgba(22, 119, 255, 0.22)",
+      "lineColor": "#1677FF",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/o3i5w3ad",
+      "id": "4",
+      "name": "Shape 2",
+      "bbox": [
+        1147.2,
+        677.76,
+        17.28,
+        17.28
+      ],
+      "geometry": "ellipse",
+      "fillColor": "rgba(240, 100, 73, 0.3)",
+      "lineColor": "#F06449",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/p4r6p8by",
+      "id": "5",
+      "name": "Shape 3",
+      "bbox": [
+        69.12,
+        29.76,
+        10.56,
+        10.56
+      ],
+      "geometry": "ellipse",
+      "fillColor": "#1677FF",
+      "lineColor": "#1677FF",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/21gnuts7",
+      "id": "6",
+      "name": "Text 4",
+      "bbox": [
+        86.4,
+        23.04,
+        364.8,
+        23.04
+      ],
+      "geometry": "rect",
+      "text": "02  MODEL",
+      "textPreview": "02  MODEL",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "02  MODEL"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "02  MODEL",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "02  MODEL",
+              "fontSize": 12.67,
+              "typeface": "Arial",
+              "color": "#5C6B7A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/32ponyts",
+      "id": "7",
+      "name": "Text 5",
+      "bbox": [
+        1156.8,
+        21.12,
+        52.8,
+        26.88
+      ],
+      "geometry": "rect",
+      "text": "13",
+      "textPreview": "13",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "13"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "13",
+          "resolvedTextStyle": {
+            "alignment": "right"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "13",
+              "fontSize": 13.33,
+              "typeface": "Arial",
+              "color": "#8193A6",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gzy5s3a1",
+      "id": "8",
+      "name": "Text 6",
+      "bbox": [
+        69.12,
+        67.2,
+        1123.2,
+        52.8
+      ],
+      "geometry": "rect",
+      "text": "LOB-conditioned AR：状态前缀如何驱动下一 token",
+      "textPreview": "LOB-conditioned AR：状态前缀如何驱动下一 token",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "LOB-conditioned AR：状态前缀如何驱动下一 token"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "LOB-conditioned AR：状态前缀如何驱动下一 token",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "LOB-conditioned AR：状态前缀如何驱动下一 token",
+              "fontSize": 34.67,
+              "typeface": "Microsoft YaHei",
+              "color": "#0B1F3A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1076lobm",
+      "id": "9",
+      "name": "Text 7",
+      "bbox": [
+        71.04,
+        121.92,
+        1094.4,
+        28.8
+      ],
+      "geometry": "rect",
+      "text": "初始盘口先压缩成 8 个 prefix token，再由因果 Transformer 逐步生成订单。",
+      "textPreview": "初始盘口先压缩成 8 个 prefix token，再由因果 Transformer 逐步生成订单。",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "初始盘口先压缩成 8 个 prefix token，再由因果 Transformer 逐步生成订单。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "初始盘口先压缩成 8 个 prefix token，再由因果 Transformer 逐步生成订单。",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "初始盘口先压缩成 8 个 prefix token，再由因果 Transformer 逐步生成订单。",
+              "fontSize": 17.33,
+              "typeface": "Microsoft YaHei",
+              "color": "#5C6B7A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/hcfy9k3u",
+      "id": "10",
+      "name": "Shape 8",
+      "bbox": [
+        71.04,
+        170.88,
+        399.36,
+        466.56
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#D9E3EF",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gb6x0zm9",
+      "id": "11",
+      "name": "Shape 9",
+      "bbox": [
+        97.92,
+        193.92,
+        155.52,
+        29.76
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E7F8F7",
+      "lineColor": "#E7F8F7",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vaxg7ulo",
+      "id": "12",
+      "name": "Text 10",
+      "bbox": [
+        97.92,
+        195.84,
+        155.52,
+        25.92
+      ],
+      "geometry": "rect",
+      "text": "A · LOB ENCODER",
+      "textPreview": "A · LOB ENCODER",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "A · LOB ENCODER"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "A · LOB ENCODER",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "A · LOB ENCODER",
+              "fontSize": 13.33,
+              "typeface": "Microsoft YaHei",
+              "color": "#0E9F9A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/u9ofyp43",
+      "id": "13",
+      "name": "Text 11",
+      "bbox": [
+        97.92,
+        234.24,
+        334.08,
+        23.04
+      ],
+      "geometry": "rect",
+      "text": "初始状态只在 t = 0 编码一次",
+      "textPreview": "初始状态只在 t = 0 编码一次",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "初始状态只在 t = 0 编码一次"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "初始状态只在 t = 0 编码一次",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "初始状态只在 t = 0 编码一次",
+              "fontSize": 21.33,
+              "typeface": "Microsoft YaHei",
+              "color": "#0B1F3A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t8fy5k3i",
+      "id": "14",
+      "name": "Shape 12",
+      "bbox": [
+        96,
+        270.72,
+        347.52,
+        71.04
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#EAF3FF",
+      "lineColor": "#EAF3FF",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/876xwfmx",
+      "id": "15",
+      "name": "Text 13",
+      "bbox": [
+        113.28,
+        284.16,
+        167.04,
+        19.2
+      ],
+      "geometry": "rect",
+      "text": "B ∈ R^(2×10×2)",
+      "textPreview": "B ∈ R^(2×10×2)",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "B ∈ R^(2×10×2)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "B ∈ R^(2×10×2)",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "B ∈ R^(2×10×2)",
+              "fontSize": 18.67,
+              "typeface": "Arial",
+              "color": "#0B1F3A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7mdg3als",
+      "id": "16",
+      "name": "Text 14",
+      "bbox": [
+        284.16,
+        284.16,
+        136.32,
+        17.28
+      ],
+      "geometry": "rect",
+      "text": "20 levels · price / volume",
+      "textPreview": "20 levels · price / volume",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "20 levels · price /"
+          },
+          {
+            "index": 2,
+            "text": "volume"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "20 levels · price / volume",
+          "resolvedTextStyle": {
+            "alignment": "right"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "20 levels · price / volume",
+              "fontSize": 13.6,
+              "typeface": "Microsoft YaHei",
+              "color": "#5C6B7A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6l4fu547",
+      "id": "17",
+      "name": "Text 15",
+      "bbox": [
+        113.28,
+        312,
+        305.28,
+        15.36
+      ],
+      "geometry": "rect",
+      "text": "s₀ = spread · time-open · return-open",
+      "textPreview": "s₀ = spread · time-open · return-open",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "s₀ = spread · time-open · return-open"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "s₀ = spread · time-open · return-open",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "s₀ = spread · time-open · return-open",
+              "fontSize": 12.67,
+              "typeface": "Arial",
+              "color": "#5C6B7A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lkvy103m",
+      "id": "18",
+      "name": "Text 16",
+      "bbox": [
+        97.92,
+        366.72,
+        330.24,
+        19.2
+      ],
+      "geometry": "rect",
+      "text": "① 归一化每个盘口位置",
+      "textPreview": "① 归一化每个盘口位置",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "① 归一化每个盘口位置"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "① 归一化每个盘口位置",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "① 归一化每个盘口位置",
+              "fontSize": 16.67,
+              "typeface": "Microsoft YaHei",
+              "color": "#1677FF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kjmxsfm1",
+      "id": "19",
+      "name": "Shape 17",
+      "bbox": [
+        96,
+        391.68,
+        347.52,
+        29.76
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#EAF3FF",
+      "lineColor": "#EAF3FF",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cnqh8fux",
+      "id": "20",
+      "name": "Text 18",
+      "bbox": [
+        96,
+        393.6,
+        347.52,
+        25.92
+      ],
+      "geometry": "rect",
+      "text": "r = clip((p − m) / m, ±0.20)",
+      "textPreview": "r = clip((p − m) / m, ±0.20)",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "r = clip((p − m) / m, ±0.20)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "r = clip((p − m) / m, ±0.20)",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "r = clip((p − m) / m, ±0.20)",
+              "fontSize": 13.07,
+              "typeface": "Microsoft YaHei",
+              "color": "#1677FF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xozyhkbi",
+      "id": "21",
+      "name": "Shape 19",
+      "bbox": [
+        96,
+        425.28,
+        347.52,
+        29.76
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E7F8F7",
+      "lineColor": "#E7F8F7",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/q18f65cr",
+      "id": "22",
+      "name": "Text 20",
+      "bbox": [
+        96,
+        427.2,
+        347.52,
+        25.92
+      ],
+      "geometry": "rect",
+      "text": "u = log1p(v)   ·   valid ∈ {0,1}",
+      "textPreview": "u = log1p(v)   ·   valid ∈ {0,1}",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "u = log1p(v)   ·   valid ∈ {0,1}"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "u = log1p(v)   ·   valid ∈ {0,1}",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "u = log1p(v)   ·   valid ∈ {0,1}",
+              "fontSize": 12.53,
+              "typeface": "Microsoft YaHei",
+              "color": "#0E9F9A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 22,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bmhgfatc",
+      "id": "23",
+      "name": "Text 21",
+      "bbox": [
+        97.92,
+        474.24,
+        330.24,
+        19.2
+      ],
+      "geometry": "rect",
+      "text": "② 结构 + 全局状态投影",
+      "textPreview": "② 结构 + 全局状态投影",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "② 结构 + 全局状态投影"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "② 结构 + 全局状态投影",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "② 结构 + 全局状态投影",
+              "fontSize": 16.67,
+              "typeface": "Microsoft YaHei",
+              "color": "#28C7C7",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/oz6x4vul",
+      "id": "24",
+      "name": "Shape 22",
+      "bbox": [
+        96,
+        499.2,
+        347.52,
+        55.68
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#EAF0F8",
+      "lineColor": "#EAF0F8",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 24,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/p0zyd0b6",
+      "id": "25",
+      "name": "Text 23",
+      "bbox": [
+        111.36,
+        516.48,
+        316.8,
+        17.28
+      ],
+      "geometry": "rect",
+      "text": "Linear 3→512  +  side / level emb  +  s₀ proj.",
+      "textPreview": "Linear 3→512  +  side / level emb  +  s₀ proj.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Linear 3→512  +  side / level emb  +  s₀ proj."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Linear 3→512  +  side / level emb  +  s₀ proj.",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Linear 3→512  +  side / level emb  +  s₀ proj.",
+              "fontSize": 12.67,
+              "typeface": "Arial",
+              "color": "#0B1F3A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 25,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2xof2lcv",
+      "id": "26",
+      "name": "Text 24",
+      "bbox": [
+        97.92,
+        568.32,
+        107.52,
+        19.2
+      ],
+      "geometry": "rect",
+      "text": "③ 交互与压缩",
+      "textPreview": "③ 交互与压缩",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "③ 交互与压缩"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "③ 交互与压缩",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "③ 交互与压缩",
+              "fontSize": 16.67,
+              "typeface": "Microsoft YaHei",
+              "color": "#D99A22",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 26,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3yxgbqdg",
+      "id": "27",
+      "name": "Shape 25",
+      "bbox": [
+        209.28,
+        562.56,
+        234.24,
+        28.8
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFF7E6",
+      "lineColor": "#FFF7E6",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 27,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8vahgzu5",
+      "id": "28",
+      "name": "Text 26",
+      "bbox": [
+        209.28,
+        564.48,
+        234.24,
+        24.96
+      ],
+      "geometry": "rect",
+      "text": "LOB Transformer 2L · 4H · GELU*",
+      "textPreview": "LOB Transformer 2L · 4H · GELU*",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "LOB Transformer 2L · 4H · GELU*"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "LOB Transformer 2L · 4H · GELU*",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "LOB Transformer 2L · 4H · GELU*",
+              "fontSize": 11.47,
+              "typeface": "Microsoft YaHei",
+              "color": "#D99A22",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 28,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9wjyp4bq",
+      "id": "29",
+      "name": "Shape 27",
+      "bbox": [
+        96,
+        597.12,
+        347.52,
+        29.76
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#0B1F3A",
+      "lineColor": "#0B1F3A",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 29,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jqlkfyds",
+      "id": "30",
+      "name": "Text 28",
+      "bbox": [
+        96,
+        599.04,
+        347.52,
+        25.92
+      ],
+      "geometry": "rect",
+      "text": "Qlob (P = 8)  cross-attn  →  8 prefix",
+      "textPreview": "Qlob (P = 8)  cross-attn  →  8 prefix",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Qlob (P = 8)  cross-attn  →  8 prefix"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Qlob (P = 8)  cross-attn  →  8 prefix",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Qlob (P = 8)  cross-attn  →  8 prefix",
+              "fontSize": 11.87,
+              "typeface": "Microsoft YaHei",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 30,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ipcjmtw7",
+      "id": "31",
+      "name": "Text 29",
+      "bbox": [
+        97.92,
+        629.76,
+        334.08,
+        11.52
+      ],
+      "geometry": "rect",
+      "text": "* GELU 按当前实现标注；论文正文未单独规定 LOB 激活。",
+      "textPreview": "* GELU 按当前实现标注；论文正文未单独规定 LOB 激活。",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "* GELU 按当前实现标注；论文正文未单独规定 LOB 激活。"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "* GELU 按当前实现标注；论文正文未单独规定 LOB 激活。",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "* GELU 按当前实现标注；论文正文未单独规定 LOB 激活。",
+              "fontSize": 10.13,
+              "typeface": "Microsoft YaHei",
+              "color": "#8193A6"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 31,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5cn2h8vy",
+      "id": "32",
+      "name": "Shape 30",
+      "bbox": [
+        493.44,
+        170.88,
+        714.24,
+        466.56
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFFFFF",
+      "lineColor": "#D9E3EF",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 32,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4re1o3ed",
+      "id": "33",
+      "name": "Shape 31",
+      "bbox": [
+        520.32,
+        193.92,
+        142.08,
+        29.76
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#EAF3FF",
+      "lineColor": "#EAF3FF",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 33,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/re5kjydo",
+      "id": "34",
+      "name": "Text 32",
+      "bbox": [
+        520.32,
+        195.84,
+        142.08,
+        25.92
+      ],
+      "geometry": "rect",
+      "text": "B · GENERATION",
+      "textPreview": "B · GENERATION",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "B · GENERATION"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "B · GENERATION",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "B · GENERATION",
+              "fontSize": 13.33,
+              "typeface": "Microsoft YaHei",
+              "color": "#1677FF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 34,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6dwjqtw3",
+      "id": "35",
+      "name": "Text 33",
+      "bbox": [
+        681.6,
+        197.76,
+        474.24,
+        19.2
+      ],
+      "geometry": "rect",
+      "text": "prefix 与历史事件共享同一条 token 序列",
+      "textPreview": "prefix 与历史事件共享同一条 token 序列",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "prefix 与历史事件共享同一条 token 序列"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "prefix 与历史事件共享同一条 token 序列",
+          "resolvedTextStyle": {
+            "alignment": "right"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "prefix 与历史事件共享同一条 token 序列",
+              "fontSize": 14.93,
+              "typeface": "Microsoft YaHei",
+              "color": "#5C6B7A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 35,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tgn2l8vu",
+      "id": "36",
+      "name": "Text 34",
+      "bbox": [
+        522.24,
+        234.24,
+        71.04,
+        17.28
+      ],
+      "geometry": "rect",
+      "text": "输入序列",
+      "textPreview": "输入序列",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "输入序列"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "输入序列",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "输入序列",
+              "fontSize": 14.67,
+              "typeface": "Microsoft YaHei",
+              "color": "#0B1F3A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 36,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sfe1s3e9",
+      "id": "37",
+      "name": "Shape 35",
+      "bbox": [
+        602.88,
+        228.48,
+        65.28,
+        32.64
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#EAF3FF",
+      "lineColor": "#EAF3FF",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 37,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7i107edk",
+      "id": "38",
+      "name": "Text 36",
+      "bbox": [
+        602.88,
+        230.4,
+        65.28,
+        28.8
+      ],
+      "geometry": "rect",
+      "text": "r₁…r₈",
+      "textPreview": "r₁…r₈",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "r₁…r₈"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "r₁…r₈",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "r₁…r₈",
+              "fontSize": 13.6,
+              "typeface": "Microsoft YaHei",
+              "color": "#1677FF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 38,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mhsje9wz",
+      "id": "39",
+      "name": "Shape 37",
+      "bbox": [
+        679.68,
+        228.48,
+        63.36,
+        32.64
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#EAF0F8",
+      "lineColor": "#EAF0F8",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 39,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y1wju94v",
+      "id": "40",
+      "name": "Text 38",
+      "bbox": [
+        679.68,
+        230.4,
+        63.36,
+        28.8
+      ],
+      "geometry": "rect",
+      "text": "BOS",
+      "textPreview": "BOS",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "BOS"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "BOS",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "BOS",
+              "fontSize": 13.6,
+              "typeface": "Microsoft YaHei",
+              "color": "#0B1F3A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 40,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z25kne5g",
+      "id": "41",
+      "name": "Shape 39",
+      "bbox": [
+        754.56,
+        228.48,
+        61.44,
+        32.64
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E7F8F7",
+      "lineColor": "#E7F8F7",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 41,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/03e1wjm1",
+      "id": "42",
+      "name": "Text 40",
+      "bbox": [
+        754.56,
+        230.4,
+        61.44,
+        28.8
+      ],
+      "geometry": "rect",
+      "text": "c₁",
+      "textPreview": "c₁",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "c₁"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "c₁",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "c₁",
+              "fontSize": 13.6,
+              "typeface": "Microsoft YaHei",
+              "color": "#0E9F9A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 42,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/l4n2po3m",
+      "id": "43",
+      "name": "Shape 41",
+      "bbox": [
+        827.52,
+        228.48,
+        61.44,
+        32.64
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E7F8F7",
+      "lineColor": "#E7F8F7",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 43,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/m5gjyt4r",
+      "id": "44",
+      "name": "Text 42",
+      "bbox": [
+        827.52,
+        230.4,
+        61.44,
+        28.8
+      ],
+      "geometry": "rect",
+      "text": "c₂",
+      "textPreview": "c₂",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "c₂"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "c₂",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "c₂",
+              "fontSize": 13.6,
+              "typeface": "Microsoft YaHei",
+              "color": "#0E9F9A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 44,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/n6pkrelc",
+      "id": "45",
+      "name": "Shape 43",
+      "bbox": [
+        900.48,
+        228.48,
+        61.44,
+        32.64
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#F7F9FC",
+      "lineColor": "#F7F9FC",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 45,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8ry10jmx",
+      "id": "46",
+      "name": "Text 44",
+      "bbox": [
+        900.48,
+        230.4,
+        61.44,
+        28.8
+      ],
+      "geometry": "rect",
+      "text": "…",
+      "textPreview": "…",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "…"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "…",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "…",
+              "fontSize": 13.6,
+              "typeface": "Microsoft YaHei",
+              "color": "#5C6B7A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 46,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9s72to3i",
+      "id": "47",
+      "name": "Shape 45",
+      "bbox": [
+        973.44,
+        228.48,
+        69.12,
+        32.64
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E7F8F7",
+      "lineColor": "#E7F8F7",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 47,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/atgj2t43",
+      "id": "48",
+      "name": "Text 46",
+      "bbox": [
+        973.44,
+        230.4,
+        69.12,
+        28.8
+      ],
+      "geometry": "rect",
+      "text": "cₜ",
+      "textPreview": "cₜ",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "cₜ"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "cₜ",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "cₜ",
+              "fontSize": 13.6,
+              "typeface": "Microsoft YaHei",
+              "color": "#0E9F9A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 48,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vupkvylo",
+      "id": "49",
+      "name": "Text 47",
+      "bbox": [
+        602.88,
+        266.88,
+        142.08,
+        14.4
+      ],
+      "geometry": "rect",
+      "text": "LOB prefix",
+      "textPreview": "LOB prefix",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "LOB prefix"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "LOB prefix",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "LOB prefix",
+              "fontSize": 11.73,
+              "typeface": "Microsoft YaHei",
+              "color": "#1677FF"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 49,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/50behwr2",
+      "id": "50",
+      "name": "Text 48",
+      "bbox": [
+        748.8,
+        266.88,
+        286.08,
+        14.4
+      ],
+      "geometry": "rect",
+      "text": "order events",
+      "textPreview": "order events",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "order events"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "order events",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "order events",
+              "fontSize": 11.73,
+              "typeface": "Microsoft YaHei",
+              "color": "#0E9F9A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 50,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4z2d8rah",
+      "id": "51",
+      "name": "Shape 49",
+      "bbox": [
+        572.16,
+        305.28,
+        0,
+        42.24
+      ],
+      "geometry": "line",
+      "lineColor": "#1677FF",
+      "lineWidth": 2.13
+    },
+    {
+      "order": 51,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jytcfmtw",
+      "id": "52",
+      "name": "Shape 50",
+      "bbox": [
+        520.32,
+        330.24,
+        433.92,
+        130.56
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E7F8F7",
+      "lineColor": "#E7F8F7",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 52,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ixkv6hsb",
+      "id": "53",
+      "name": "Text 51",
+      "bbox": [
+        549.12,
+        353.28,
+        378.24,
+        24.96
+      ],
+      "geometry": "rect",
+      "text": "LLaMA2 decoder-only × 8",
+      "textPreview": "LLaMA2 decoder-only × 8",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "LLaMA2 decoder-only × 8"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "LLaMA2 decoder-only × 8",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "LLaMA2 decoder-only × 8",
+              "fontSize": 21.33,
+              "typeface": "Arial",
+              "color": "#0B1F3A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 53,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t4velwry",
+      "id": "54",
+      "name": "Text 52",
+      "bbox": [
+        549.12,
+        391.68,
+        378.24,
+        17.28
+      ],
+      "geometry": "rect",
+      "text": "d_model = 512 · FFN = 2048 · 8 heads",
+      "textPreview": "d_model = 512 · FFN = 2048 · 8 heads",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "d_model = 512 · FFN = 2048 · 8 heads"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "d_model = 512 · FFN = 2048 · 8 heads",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "d_model = 512 · FFN = 2048 · 8 heads",
+              "fontSize": 13.87,
+              "typeface": "Arial",
+              "color": "#5C6B7A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 54,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/s3mdcrad",
+      "id": "55",
+      "name": "Shape 53",
+      "bbox": [
+        560.64,
+        420.48,
+        353.28,
+        25.92
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#0E9F9A",
+      "lineColor": "#0E9F9A",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 55,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/r2dwjm98",
+      "id": "56",
+      "name": "Text 54",
+      "bbox": [
+        560.64,
+        422.4,
+        353.28,
+        22.08
+      ],
+      "geometry": "rect",
+      "text": "Pre-RMSNorm · causal MHA + RoPE",
+      "textPreview": "Pre-RMSNorm · causal MHA + RoPE",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Pre-RMSNorm · causal MHA + RoPE"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Pre-RMSNorm · causal MHA + RoPE",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Pre-RMSNorm · causal MHA + RoPE",
+              "fontSize": 11.73,
+              "typeface": "Microsoft YaHei",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 56,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/614va1sn",
+      "id": "57",
+      "name": "Shape 55",
+      "bbox": [
+        589.44,
+        451.2,
+        295.68,
+        25.92
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#0B1F3A",
+      "lineColor": "#0B1F3A",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 57,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1svepgra",
+      "id": "58",
+      "name": "Text 56",
+      "bbox": [
+        589.44,
+        453.12,
+        295.68,
+        22.08
+      ],
+      "geometry": "rect",
+      "text": "gated FFN · SiLU / SwiGLU",
+      "textPreview": "gated FFN · SiLU / SwiGLU",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "gated FFN · SiLU / SwiGLU"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "gated FFN · SiLU / SwiGLU",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "gated FFN · SiLU / SwiGLU",
+              "fontSize": 11.73,
+              "typeface": "Microsoft YaHei",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 58,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/g7mdgbap",
+      "id": "59",
+      "name": "Shape 57",
+      "bbox": [
+        958.08,
+        395.52,
+        24.96,
+        0
+      ],
+      "geometry": "line",
+      "lineColor": "#28C7C7",
+      "lineWidth": 2.4
+    },
+    {
+      "order": 59,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0buxcfil",
+      "id": "60",
+      "name": "Shape 58",
+      "bbox": [
+        983.04,
+        330.24,
+        195.84,
+        130.56
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFF7E6",
+      "lineColor": "#FFF7E6",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 60,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lc3ylkz6",
+      "id": "61",
+      "name": "Text 59",
+      "bbox": [
+        998.4,
+        357.12,
+        165.12,
+        19.2
+      ],
+      "geometry": "rect",
+      "text": "RMSNorm → LMHead",
+      "textPreview": "RMSNorm → LMHead",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "RMSNorm → LMHead"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "RMSNorm → LMHead",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "RMSNorm → LMHead",
+              "fontSize": 14.93,
+              "typeface": "Arial",
+              "color": "#0B1F3A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 61,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y9cfa50v",
+      "id": "62",
+      "name": "Text 60",
+      "bbox": [
+        998.4,
+        391.68,
+        165.12,
+        17.28
+      ],
+      "geometry": "rect",
+      "text": "vocab = 32,771",
+      "textPreview": "vocab = 32,771",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "vocab = 32,771"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "vocab = 32,771",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "vocab = 32,771",
+              "fontSize": 14,
+              "typeface": "Arial",
+              "color": "#5C6B7A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 62,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zalgjahg",
+      "id": "63",
+      "name": "Shape 61",
+      "bbox": [
+        1002.24,
+        424.32,
+        157.44,
+        25.92
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#D99A22",
+      "lineColor": "#D99A22",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 63,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8zexgzix",
+      "id": "64",
+      "name": "Text 62",
+      "bbox": [
+        1002.24,
+        426.24,
+        157.44,
+        22.08
+      ],
+      "geometry": "rect",
+      "text": "Softmax p(cₜ₊₁)",
+      "textPreview": "Softmax p(cₜ₊₁)",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Softmax p(cₜ₊₁)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Softmax p(cₜ₊₁)",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Softmax p(cₜ₊₁)",
+              "fontSize": 11.73,
+              "typeface": "Microsoft YaHei",
+              "color": "#0B1F3A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 64,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/90nypkzi",
+      "id": "65",
+      "name": "Text 63",
+      "bbox": [
+        522.24,
+        487.68,
+        78.72,
+        17.28
+      ],
+      "geometry": "rect",
+      "text": "推理 rollout",
+      "textPreview": "推理 rollout",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "推理"
+          },
+          {
+            "index": 2,
+            "text": "rollout"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "推理 rollout",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "推理 rollout",
+              "fontSize": 14.67,
+              "typeface": "Microsoft YaHei",
+              "color": "#0B1F3A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 65,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mdwfep0r",
+      "id": "66",
+      "name": "Shape 64",
+      "bbox": [
+        602.88,
+        510.72,
+        136.32,
+        72.96
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFF7E6",
+      "lineColor": "#FFF7E6",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 66,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ne5gnuhc",
+      "id": "67",
+      "name": "Text 65",
+      "bbox": [
+        608.64,
+        526.08,
+        124.8,
+        15.36
+      ],
+      "geometry": "rect",
+      "text": "VQ Decoder",
+      "textPreview": "VQ Decoder",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "VQ Decoder"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "VQ Decoder",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "VQ Decoder",
+              "fontSize": 14.13,
+              "typeface": "Microsoft YaHei",
+              "color": "#D99A22",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 67,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/43ax4vit",
+      "id": "68",
+      "name": "Text 66",
+      "bbox": [
+        608.64,
+        551.04,
+        124.8,
+        13.44
+      ],
+      "geometry": "rect",
+      "text": "cₜ → x̂ₜ",
+      "textPreview": "cₜ → x̂ₜ",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "cₜ → x̂ₜ"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "cₜ → x̂ₜ",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "cₜ → x̂ₜ",
+              "fontSize": 11.33,
+              "typeface": "Arial",
+              "color": "#5C6B7A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 68,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/p4jed0zy",
+      "id": "69",
+      "name": "Shape 67",
+      "bbox": [
+        743.04,
+        547.2,
+        9.6,
+        0
+      ],
+      "geometry": "line",
+      "lineColor": "#D99A22",
+      "lineWidth": 2
+    },
+    {
+      "order": 69,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7y90jy1w",
+      "id": "70",
+      "name": "Shape 68",
+      "bbox": [
+        758.4,
+        510.72,
+        136.32,
+        72.96
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFF1EE",
+      "lineColor": "#FFF1EE",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 70,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6x0jqtkb",
+      "id": "71",
+      "name": "Text 69",
+      "bbox": [
+        764.16,
+        526.08,
+        124.8,
+        15.36
+      ],
+      "geometry": "rect",
+      "text": "可执行订单",
+      "textPreview": "可执行订单",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "可执行订单"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "可执行订单",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "可执行订单",
+              "fontSize": 14.13,
+              "typeface": "Microsoft YaHei",
+              "color": "#F06449",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 71,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t0ril8jm",
+      "id": "72",
+      "name": "Text 70",
+      "bbox": [
+        764.16,
+        551.04,
+        124.8,
+        13.44
+      ],
+      "geometry": "rect",
+      "text": "price · vol",
+      "textPreview": "price · vol",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "price · vol"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "price · vol",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "price · vol",
+              "fontSize": 11.33,
+              "typeface": "Arial",
+              "color": "#5C6B7A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 72,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/szi1s321",
+      "id": "73",
+      "name": "Shape 71",
+      "bbox": [
+        898.56,
+        547.2,
+        9.6,
+        0
+      ],
+      "geometry": "line",
+      "lineColor": "#F06449",
+      "lineWidth": 2
+    },
+    {
+      "order": 73,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jup0fy1k",
+      "id": "74",
+      "name": "Shape 72",
+      "bbox": [
+        913.92,
+        510.72,
+        136.32,
+        72.96
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#EAF0F8",
+      "lineColor": "#EAF0F8",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 74,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/itgjmtkz",
+      "id": "75",
+      "name": "Text 73",
+      "bbox": [
+        919.68,
+        526.08,
+        124.8,
+        15.36
+      ],
+      "geometry": "rect",
+      "text": "撮合引擎",
+      "textPreview": "撮合引擎",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "撮合引擎"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "撮合引擎",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "撮合引擎",
+              "fontSize": 14.13,
+              "typeface": "Microsoft YaHei",
+              "color": "#0B1F3A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 75,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5wrihojq",
+      "id": "76",
+      "name": "Text 74",
+      "bbox": [
+        919.68,
+        551.04,
+        124.8,
+        13.44
+      ],
+      "geometry": "rect",
+      "text": "tick = .01",
+      "textPreview": "tick = .01",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "tick = .01"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "tick = .01",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "tick = .01",
+              "fontSize": 11.33,
+              "typeface": "Arial",
+              "color": "#5C6B7A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 76,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kvy1o325",
+      "id": "77",
+      "name": "Shape 75",
+      "bbox": [
+        1054.08,
+        547.2,
+        9.6,
+        0
+      ],
+      "geometry": "line",
+      "lineColor": "#0B1F3A",
+      "lineWidth": 2
+    },
+    {
+      "order": 77,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/v6p0be1o",
+      "id": "78",
+      "name": "Shape 76",
+      "bbox": [
+        1069.44,
+        510.72,
+        113.28,
+        72.96
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#EAF3FF",
+      "lineColor": "#EAF3FF",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 78,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/a5gzi9k3",
+      "id": "79",
+      "name": "Text 77",
+      "bbox": [
+        1075.2,
+        526.08,
+        101.76,
+        15.36
+      ],
+      "geometry": "rect",
+      "text": "LOBₜ₊₁",
+      "textPreview": "LOBₜ₊₁",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "LOBₜ₊₁"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "LOBₜ₊₁",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "LOBₜ₊₁",
+              "fontSize": 13.6,
+              "typeface": "Microsoft YaHei",
+              "color": "#1677FF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 79,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mlkredwv",
+      "id": "80",
+      "name": "Text 78",
+      "bbox": [
+        1075.2,
+        551.04,
+        101.76,
+        13.44
+      ],
+      "geometry": "rect",
+      "text": "更新",
+      "textPreview": "更新",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "更新"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "更新",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "更新",
+              "fontSize": 11.33,
+              "typeface": "Arial",
+              "color": "#5C6B7A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 80,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nmtsnidg",
+      "id": "81",
+      "name": "Shape 79",
+      "bbox": [
+        1180.8,
+        547.2,
+        7.68,
+        0
+      ],
+      "geometry": "line",
+      "lineColor": "#1677FF",
+      "lineWidth": 2.67
+    },
+    {
+      "order": 81,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8nm9gne1",
+      "id": "82",
+      "name": "Shape 80",
+      "bbox": [
+        1188.48,
+        547.2,
+        0,
+        -255.36
+      ],
+      "geometry": "line",
+      "lineColor": "#1677FF",
+      "lineWidth": 2.67
+    },
+    {
+      "order": 82,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9ovapsvm",
+      "id": "83",
+      "name": "Shape 81",
+      "bbox": [
+        1188.48,
+        291.84,
+        -48,
+        0
+      ],
+      "geometry": "line",
+      "lineColor": "#1677FF",
+      "lineWidth": 2.67
+    },
+    {
+      "order": 83,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yxkratwz",
+      "id": "84",
+      "name": "Text 82",
+      "bbox": [
+        1100.16,
+        474.24,
+        84.48,
+        13.44
+      ],
+      "geometry": "rect",
+      "text": "deterministic update",
+      "textPreview": "deterministic update",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "deterministic"
+          },
+          {
+            "index": 2,
+            "text": "update"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "deterministic update",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "deterministic update",
+              "fontSize": 10.4,
+              "typeface": "Arial",
+              "color": "#1677FF"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 84,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zytsjydk",
+      "id": "85",
+      "name": "Shape 83",
+      "bbox": [
+        520.32,
+        593.28,
+        658.56,
+        34.56
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#0B1F3A",
+      "lineColor": "#0B1F3A",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 85,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0z29c3e5",
+      "id": "86",
+      "name": "Text 84",
+      "bbox": [
+        543.36,
+        602.88,
+        612.48,
+        15.36
+      ],
+      "geometry": "rect",
+      "text": "只在 t=0 编码 LOB；之后由撮合引擎更新并继续预测",
+      "textPreview": "只在 t=0 编码 LOB；之后由撮合引擎更新并继续预测",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Microsoft YaHei",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "shrinkText",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "只在 t=0 编码 LOB；之后由撮合引擎更新并继续预测"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "只在 t=0 编码 LOB；之后由撮合引擎更新并继续预测",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "只在 t=0 编码 LOB；之后由撮合引擎更新并继续预测",
+              "fontSize": 13.73,
+              "typeface": "Microsoft YaHei",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    }
+  ],
+  "composeRuns": []
+}

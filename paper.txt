@@ -1,0 +1,1251 @@
+                                                   M3: A State-Event Generative Foundation Model for Market Microstructure
+                                                                                  Dynamics
+                                                                    Yanzhi Zhang1,2,3 , Yu Ma2 , Yilin Cheng2 , Jian Li5 , Yitong Duan2,4∗
+                                                                       1
+                                                                           Academy of Mathematics and Systems Science, Chinese Academy of Sciences
+                                                                                                    2
+                                                                                                      Zhongguancun Academy
+                                                                                          3
+                                                                                            University of Chinese Academy of Sciences
+                                                                                       4
+                                                                                         Zhongguancun Institute of Artificial Intelligence
+                                                                                                    5
+                                                                                                      IIIS, Tsinghua University
+                                                                                  zhangyanzhi20@mails.ucas.ac.cn, duanyitong@zgci.ac.cn
+arXiv:2608.19227v1 [q-fin.CP] 29 Jul 2026
+
+
+
+
+                                                                           Abstract                                 Modern electronic financial markets can be viewed as
+                                                                                                                 event-driven state-transition systems organized around the
+                                              Market microstructure simulation aims to model how liq-            limit order book (LOB). Participants submit and cancel or-
+                                              uidity, prices, and order flow evolve in electronic financial
+                                              markets. Since market data reveal only one realized trajec-
+                                                                                                                 ders to express heterogeneous beliefs, manage inventory, and
+                                              tory, many important questions are inherently counterfac-          implement trading strategies. These events are processed
+                                              tual and require realistic trajectory-level simulation. Exist-     by exchange matching rules and update the LOB, which
+                                              ing financial generative models, however, often model or-          records the liquidity available at different price levels. Con-
+                                              der events and market states, such as the LOB, in isola-           versely, the current LOB state—including depth, spread, and
+                                              tion, overlooking the dynamic interaction between order flow       imbalance—shapes the execution outcome, price impact, and
+                                              and liquidity in market microstructure. We propose the M3          liquidity cost of subsequent orders. At the microstructure
+                                              (Market Microstructure Model), a state-event generative foun-      level, order events supply, consume, and redistribute liquid-
+                                              dation model for market microstructure dynamics. M3 learns         ity, while the LOB determines the execution outcome and
+                                              to generate future order-flow trajectories, while accounting       price impact of incoming orders. Market dynamics therefore
+                                              for the evolving interaction between order events and limit-
+                                              order-book liquidity. Trained on large-scale order-level real
+                                                                                                                 arise from a sequence of state transitions in which incoming
+                                              stock market data, M3 exhibits predictable scaling behav-          orders update the book and the updated book state shapes sub-
+                                              ior, reproduces key market stylized facts, and enables practi-     sequent order flow (Gould et al. 2013; Cont and de Larrard
+                                              cal simulation-based applications including forecasting, stress    2013; Bouchaud, Farmer, and Lillo 2009). At the data level,
+                                              testing, and market-impact analysis. These results suggest a       this feedback loop is observed through two core modalities of
+                                              scalable foundation-model paradigm for counterfactual mar-         market microstructure: order events and LOB states. Order
+                                              ket simulation at the microstructure level.                        events are irregular records involving price, volume, time,
+                                                    Code:     ArthurZhang02/m3-market-microstructure
+                                                                                                                 side, and action, whereas the LOB is a structured multi-level
+                                                   Model:     Arthur210/M3-market-microstructure
+                                                                                                                 representation of liquidity. The heterogeneity of these two
+                                                                                                                 modalities, together with their tight coupling, makes market
+                                                                                                                 microstructure modeling challenging.
+                                                                     Introduction
+                                            Financial markets are complex adaptive systems whose dy-
+                                            namics emerge from the interaction of heterogeneous partici-            1        Order Events                                                 2         LOB Snapshot
+
+                                            pants, information acquisition, strategic trading, and liquidity            09:30:15.001
+                                                                                                                    action    side      price   vol       Order events
+                                                                                                                                                                                    Bid depth         Price   Ask depth
+
+
+                                            conditions (Grossman and Stiglitz 1980; Kyle 1985; Farmer               + Add     Buy      100.25   300
+                                                                                                                                                        update the book                 Spread
+                                                                                                                                                                                                     100.30
+
+                                                                                                                                                                                                     100.29
+                                            and Lo 1999; Lo 2004). Historical market data only reveals                  09:30:15.048
+                                                                                                                    action    side      price   vol        Matching                      Depth       100.28
+                                            one realized path. We do not know the range of alternative              − Cxl     Sell     100.27   200         Engine                                   100.27
+                                            futures that could have unfolded, nor the market response to                09:30:15.055
+                                                                                                                                                                                        Imbalance
+                                                                                                                                                                                                     100.26        Best ask
+
+                                            some interventions. Many practical questions are therefore              action
+                                                                                                                    + Add
+                                                                                                                              side
+                                                                                                                              Sell
+                                                                                                                                        price
+                                                                                                                                       100.26
+                                                                                                                                                vol
+                                                                                                                                                600                                                  100.25   Mid-price
+
+                                            inherently distributional or counterfactual: how might prices,              09:30:15.138
+                                                                                                                                                                Execute      Best bid                100.24
+                                                                                                                                                                                                                   Price
+                                            spreads, and available liquidity evolve over the next interval;         action    side      price   vol              Post
+                                                                                                                                                                                                     100.23
+                                                                                                                                                                                                                  impact
+                                                                                                                    + Add     Sell     100.28   400
+                                            how would a large execution program reshape subsequent or-                                                   State shapes                                100.22      slippage
+                                                                                                                        09:30:15.169
+                                            der flow and price impact; and how would a trading strategy             action    side      price   vol   execution and impact                           100.21
+                                                                                                                                                                                                                  Arrival
+
+                                            perform across different market regimes? Answering such                 − Cxl     Buy      100.24   200
+                                                                                                                                                                                                     100.20
+                                                                                                                                                                                                                 Intensity
+
+
+
+                                            questions requires trajectory-level market modeling: instead
+                                            of predicting a single next outcome, the model should gen-           Figure 1: Heterogeneous market microstructure data. Un-
+                                            erate multiple market trajectories.                                  structured order events are processed by matching engine to
+                                                                                                                 update the structured multi-level LOB, whose state in turn
+                                               ∗
+                                                   Corresponding author.                                         shapes execution outcomes and price impact.
+   Recent work has begun to explore generative modeling for          ing, and market-impact analysis. The results show that
+market simulation. Early efforts integrate conditional gen-          M3 produces realistic market dynamics, recovers mean-
+erative agents into market simulation environments (Coletta          ingful impact patterns such as the square-root law, and
+et al. 2022), while subsequent models generate tokenized             supports counterfactual evaluation under different order-
+LOB messages or event streams using autoregressive, dif-             flow interventions.
+fusion, or large-scale Transformer architectures (Nagy et al.
+2023; Zheng et al. 2024; Li et al. 2025; Kawawa-Beaudan                                 Related Work
+et al. 2026). However, existing approaches typically model
+either LOB states or order flow as the primary representa-        Generative market models. Recent work has explored
+tion, while treating the other as auxiliary conditioning. As      generative models for market simulation. One line of work
+a result, they do not explicitly model the coupled dynamics       learns data-driven world agents to emulate aggregate mar-
+between order events and liquidity states. This direction is      ket behavior, reducing the need to manually calibrate het-
+also closely related to world modeling, which aims to sim-        erogeneous trader populations (Coletta et al. 2022). At the
+ulate future trajectories for forecasting, planning, and coun-    order level, Nagy et al. (2023) propose an autoregressive
+terfactual analysis (Ha and Schmidhuber 2018). In market          model that generates tokenized LOB messages and updates
+microstructure, this perspective requires a generative model      the book through a matching engine. Diffusion-based ap-
+that represents both order events and local liquidity states,     proaches provide another alternative: LOBDIF models the
+produces executable order-level trajectories, and preserves       joint distribution of event types and arrival times for LOB
+the state transitions induced by exchange matching rules.         event-stream generation (Zheng et al. 2024). More recently,
+   To meet this requirement, a market generative model            foundation-style market models have scaled order-flow mod-
+should represent order events and LOB states within a             eling to larger datasets and model sizes. MarS introduces
+common modeling framework, rather than treating them              a Large Market Model with an order model for autoregres-
+as isolated sequences. We therefore propose M3 (Market            sive dependencies and an order-batch model for higher-level
+Microstructure Model), a state–event generative foundation        temporal patterns represented as order-batch images (Li et al.
+model for market microstructure dynamics. M3 transforms           2025). TradeFM studies order-flow dynamics with a decoder-
+heterogeneous order events and structured LOB snapshots           only Transformer trained on billions of trade tokens, using
+into a unified token-based representation and models their        scale-invariant features and universal tokenization across eq-
+dependencies with an autoregressive Transformer. The initial      uities (Kawawa-Beaudan et al. 2026).
+LOB snapshot compactly summarizes the liquidity environ-          Deep learning for limit order books. Deep learning has
+ment and market history accumulated up to this moment; it is      been widely applied to market microstructure modeling, par-
+encoded into state prefix tokens, and by jointly attending to     ticularly for short-horizon price prediction from limit order
+state tokens and the preceding order tokens, the model learns     book (LOB) states. Representative models such as DeepLOB
+how this liquidity context shapes subsequent order flow. Dur-     combine convolutional layers to capture the spatial struc-
+ing simulation, generated order tokens are decoded into ex-       ture of the LOB with recurrent modules to model temporal
+ecutable orders and processed by a matching engine, which         dependencies, achieving strong performance in mid-price
+deterministically updates the LOB according to market rules.      movement prediction (Zhang, Zohren, and Roberts 2019).
+In this way, the Transformer models the state-conditioned dy-
+namics of order flow, while the matching engine realizes the      Discrete tokenization. Our model is related to discrete
+event-induced state transitions. This enables counterfactual      representation learning in generative modeling. VQ-VAE
+simulation and downstream tasks such as forecasting, stress       converts continuous observations into discrete codebook in-
+testing, and market-impact evaluation.                            dices, allowing autoregressive models to learn priors over
+   Our contributions are as follows:                              compact latent tokens instead of raw high-dimensional in-
+                                                                  puts (van den Oord, Vinyals, and Kavukcuoglu 2018). This
+ • Market Microstructure Model. We propose M3                     idea has become a common design in multimodal genera-
+   (Market Microstructure Model), an event-level model for        tion: VQ-VAE-2, DALL-E, VQGAN, and video tokenizers
+   electronic markets that represents heterogeneous order         represent images or videos as discrete visual tokens before
+   events and LOB states within a unified token-based frame-      sequence modeling (Razavi, van den Oord, and Vinyals 2019;
+   work. Through a vector-quantized order tokenizer and a         Ramesh et al. 2021; Esser, Rombach, and Ommer 2021; Yan
+   dedicated LOB encoder, M3 provides a common repre-             et al. 2021; Yu et al. 2023). More recently, Emu3 shows
+   sentation interface for modeling event-level market dy-        that images, videos, text, and actions can be unified as dis-
+   namics.                                                        crete token sequences and modeled with a single next-token
+ • Scaling law for market world modeling. We train M3 on          prediction objective (Wang et al. 2026).
+   large-scale real stock market data and empirically study its   Agent-centric market simulation. Agent-centric models
+   scaling behavior. We further fit a Chinchilla-style scaling    constitute a classical approach to financial market simulation,
+   law, characterizing how market-modeling loss varies with       ranging from artificial stock markets with heterogeneous
+   model size and training-token budget.                          adaptive agents (Arthur et al. 1997; LeBaron, Arthur, and
+ • Empirical validation on downstream tasks. We vali-             Palmer 1999) to microstructure models that simulate order
+   date M3 through a range of market simulation tasks, in-        submissions and cancellations through explicit or empirically
+   cluding stylized-facts reproduction, liquidity stress test-    calibrated rules (Mike and Farmer 2008). Modern platforms
+             (a) VQ Tokenizer
+
+
+
+                                                          Tokenizer                                      VQ                                         Tokenizer
+                   ···                                     Encoder
+                                                                                   ···                 Quantizer
+                                                                                                                           𝑐1 𝑐2 ··· 𝑐𝑇              Decoder
+                                                                                                                                                                               ···
+
+
+                                                                                                                                                                    reconstructed
+               orders 𝒙𝟏:𝑻                                                    latent 𝒛𝟏:𝑻                                   codes 𝒄𝟏:𝑻
+                                                                                                                                                                     orders ෝ
+                                                                                                                                                                            𝒙𝟏:𝑻
+
+            (b) LOB-conditioned AR Modeling
+                                                  new limit order
+                 volume                                                                                                                                                 trainable modules
+                         new market order
+
+                                                                             Transformer                      𝑟1 𝑟2 𝑟3 ··· 𝑟𝑃              𝑐1 𝑐2 𝑐3 ··· 𝑐𝑇              LOB state tokens
+
+                                               ask1    ask2     ask3 price     Encoder                                                                                  order event tokens
+                                       mid-price
+
+
+                 bid3
+                                bid1
+                                       cancellation of orders
+                                                                                                              LOB prefix hidden (state)     order tokens (events)
+                         bid2
+
+                                                                                   ···
+                                                                                    LOB state hidden                                Causal
+                        LOB Snapshot                                                                                             Transformer                  Next-token
+                                                                                                                                                              prediction
+                                                                               Cross                                              Block × N
+                        LOB Encoder                                           Attention
+
+
+
+Figure 2: Architecture of Market Microstructure Model. (a) A VQ tokenizer discretizes raw order events into order tokens
+while preserving reconstructability through a decoder. (b) The autoregressive model conditions on the initial LOB state by
+encoding it into LOB prefix hidden, and then predicts subsequent order tokens.
+
+
+such as ABIDES further provide high-fidelity discrete-event                                                   govern price formation, liquidity provision, and information
+environments with realistic exchange protocols and laten-                                                     incorporation.
+cies (Byrd, Hybinette, and Balch 2019). Recent LLM-based
+simulators extend this paradigm by replacing hand-designed                                                    Problem Formulation
+behavioral rules with generative agents that make trading                                                     An order event is characterized by five basic attributes: ac-
+decisions from market observations, news, policies, and fun-                                                  tion, side, price, volume, and arrival time. We denote the raw
+damentals. ASFM combines LLM traders with an order-                                                           order submitted at event time t by ot = [at , dt , Pt , Vt , τt ],
+matching market (Gao et al. 2024), while MarketSim scales                                                     where Pt , Vt , and τt are the raw order price, raw order size,
+this approach to large agent populations in a high-frequency                                                  and submission time, respectively. And at ∈ {0, 1} denotes
+continuous double-auction environment and separates strate-                                                   the order action (1: add, 0: cancel), and dt ∈ {0, 1} denotes
+gic reasoning from execution (Piao et al. 2026).                                                              the side (0: ask, 1: bid).
+                                                                                                                 We do not distinguish between limit and market orders; all
+                                Preliminaries                                                                 submitted events are represented within a unified event space
+Market Microstructure                                                                                         as feature vectors, denoted as xt = [rtopen , ℓvt , ∆τt , at , dt ].
+Modern electronic markets are typically organized around a                                                    However, departing from the models (Kawawa-Beaudan et al.
+limit order book (LOB), which records available buy and                                                       2026; Li et al. 2025) that normalize prices against the pre-
+sell liquidity across multiple price levels. The highest bid                                                  vailing mid-price, we use the daily open price P open as our
+and lowest ask define the best bid and best ask, respec-                                                      anchor. Accordingly, the relative price feature is defined as
+tively. Their difference is the bid–ask spread, while their                                                   rtopen = (Pt − P open )/P open . For the remaining features,
+average defines the mid-price. The volume available at each                                                   order volume is log-transformed as ℓvt = log(1 + Vt ), and
+price level constitutes market depth. Together, spread and                                                    the inter-arrival time is given by ∆τt = τt − τt−1 .
+depth characterize market liquidity, or the ability to trade in                                                  The limit order book (LOB) state is captured by
+size with limited price impact. Schematic illustrations of the                                                the top dL levels on both sides, denoted as Lt =
+LOB structure and the order book feedback mechanism are                                                       {(Ait , VtA,i , Bti , VtB,i )}di=1
+                                                                                                                                              L
+                                                                                                                                                 , where Ait and Bti are the ask
+provided in Figures 1 and 2.                                                                                                                A,i
+                                                                                                              and bid prices, and Vt and VtB,i are the corresponding
+   A central feature of electronic markets is the feedback loop                                               volumes at level i. The initial LOB snapshot is encoded as
+between order flow and the LOB state. Traders condition                                                       a tensor L0 ∈ R2×dL ×2 indexed by side, level, and feature
+their actions on the current book, while order submissions                                                    (price or volume). In this paper, we set dL = 10.
+and cancellations, together with the resulting executions, up-
+date available depth and the best quotes. In turn, submitted                                                                              Model Architecture
+orders, cancellations, and executions immediately reshape
+the book by consuming depth, moving the best quotes, or re-                                                   Overview
+plenishing liquidity at specific levels. Market microstructure                                                Our framework generates executable order-flow trajectories
+studies these fine-grained interactions and how they jointly                                                  conditioned on an initial market state. It consists of two
+main components: a vector-quantized order tokenizer and            zt = Eθ (x≤t ) ∈ Rdz . The quantizer maintains a learnable
+an auto-regressive model with an LOB encoder. The tok-             codebook E = {ek }K−1              dz
+                                                                                         k=0 , ek ∈ R , and assigns each latent
+enizer maps continuous order events into discrete tokens and                                                     2
+                                                                   to its nearest entry: ct = arg mink ∥zt − ek ∥2 , qt = ect ,
+decodes generated tokens back into order events. In parallel,      where ct is the order token and qt the quantized embed-
+an LOB encoder converts the initial order-book snapshot L0         ding. The decoder then reconstructs the input features via
+and auxiliary state variables s0 into a sequence of continu-       x̂t = Dϕ (q≤t ). Further details on the codebook size, EMA-
+ous prefix embeddings. A causal Transformer then models            based updates, and codebook utilization are provided in the
+the conditional distribution of future order tokens. During in-    appendix.
+ference, generated tokens are decoded into executable orders
+and replayed through the matching engine, producing both           Auto-regressive Model Structure
+an order-flow trajectory and its corresponding LOB states.
+                                                                   After tokenization, each order-flow trajectory is repre-
+Tokenization                                                       sented as a sequence of discrete VQ tokens C =
+Order tokenization with vector quantization. A natural             (c1 , . . . , cT ), ct ∈ {0, . . . , K − 1}.
+approach to order-flow tokenization is to discretize price, vol-   LOB-conditioned auto-regressive model. To model how
+ume, time, action type, and side separately and combine their      the prevailing liquidity state shapes subsequent order-flow
+bin indices into a joint order token (Li et al. 2025; Kawawa-      dynamics, we introduce an LOB-conditioned auto-regressive
+Beaudan et al. 2026). However, increasing the resolution of        model. Rather than using LOB information as an auxiliary
+multiple attributes causes the joint vocabulary to grow mul-       prediction feature, we encode the initial market state into
+tiplicatively, making fine-grained reconstruction inefficient.     continuous prefix tokens that share the same causal Trans-
+   More importantly, mid-relative price discretization intro-      former backbone with generated order tokens. This enables
+duces a training–inference mismatch. During training,              the model to learn how the current liquidity configuration
+each relative price is computed using the ground-truth mid-        influences future order events, while generated orders subse-
+price. During inference, the mid-price must instead be re-         quently drive LOB evolution through the matching engine.
+covered by replaying previously generated and reconstructed           ThehLOB encoder first constructs normalized
+                                                                                                             i         level features
+orders through the simulated book. Reconstruction errors in        ui = pim  −m0
+                                                                                  , log(1 +  v  ), 1           ∈ R3
+                                                                                                                    , where   1valid,i
+                                                                                              i      valid,i
+these orders can perturb the simulated LOB and shift its                       0
+
+mid-price, causing subsequent prices to be decoded using           indicates whether the level is valid.
+an inaccurate anchor and creating a feedback loop of accu-            Each level feature is projected to the Transformer hid-
+mulating errors. Moreover, continuously recentering prices         den dimension and augmented with side embeddings, level-
+around the current mid-price removes information about             index embeddings, and projected initial state features. A
+their global intraday position: the same relative-price to-        lightweight Transformer encoder then models interactions
+ken may correspond to substantially different absolute market      among the 20 LOB levels. Finally, a set of learned query
+levels at different stages of the trajectory, making it harder     tokens attends to the encoded LOB levels and produces P
+                                                                                                                          P ×dmodel
+for the model to capture cumulative price movements and            LOB prefix embeddings: rlob  1:P = Gψ (L0 , s0 ) ∈ R             .
+long-range market context.                                            The LOB prefix embeddings are prepended to the order-
+   We therefore normalize prices relative to the daily open        token embeddings. So the training objective is
+price, which is fixed and identically available during training                             T
+and inference. This avoids dependence on the reconstructed
+                                                                                            X
+                                                                                                  log p ct | rlob
+                                                                                                                            
+                                                                           LLOB-AR = −                        1:P , c0 , c<t .    (1)
+mid-price and preserves cumulative price movements from
+                                                                                            t=1
+the open. However, the open-relative price distribution is
+substantially wider, so uniform binning would require ei-          During training, labels at the LOB-prefix and BOS positions
+ther many bins or coarse resolution. We instead use vector         are masked. During inference, each generated token is de-
+quantization to learn a compact, non-uniform codebook over         coded into an executable order and applied to the matching
+the joint order-feature space. As shown in the appendix, the       engine, which deterministically updates the LOB. The real-
+simulated-mid bin baseline suffers substantially larger            ized LOB at each generation step is therefore a deterministic
+reconstruction errors than its oracle counterpart, while           function of the initial LOB and the preceding decoded order
+the proposed open-anchor VQ tokenizer achieves higher              events. Accordingly, we encode the LOB only once at the
+reconstruction fidelity.                                           beginning of the rollout rather than recurrently re-encoding
+   We now describe the construction of the order tokenizer.        the updated book after generating.
+Each order event is represented by a normalized feature vec-          This design is analogous to a vision-language model: the
+tor combining continuous and categorical attributes. Given         LOB encoder converts structured market-state information
+an order-flow window X = (x1 , . . . , xT ), the tokenizer         into continuous latent tokens, and the causal language-model
+maps each event xt to a discrete token ct ∈ {0, . . . , K − 1},    backbone generates future discrete order tokens through joint
+where K is the codebook size. The first three entries of xt ,      attention to these state tokens and the preceding event tokens.
+namely rtopen , ℓvt , and ∆τt , are continuous, while at and dt    The impact of LOB information on next-order prediction is
+are categorical. Following Shi et al. (2025), tokenization is      reported in the appendix. Our formulation allows the Trans-
+performed by a causal encoder Eθ , a vector quantizer Q, and a     former to learn the coupled dynamics between liquidity states
+causal decoder Dϕ . The encoder produces contextual latents:       and order flow.
+                                                                                                      (b) Fixed model size                                              (c) Fixed data size
+                    (a) Fitted loss surface                                                7.2
+                                                                                                                   Fitted curve
+                                                                                                                   Observed data                           7.00
+                                                             7.2                           6.9
+                                                             6.8                                                                                           6.75
+
+
+
+
+                                                                         Validation loss
+
+
+
+
+                                                                                                                                         Validation loss
+                                                            6.4                            6.6
+                                                                                                                                                           6.50                                  1B
+                                                            6.0
+                                                                                                                                 10M
+                                                                                           6.3
+                                                                                                                                                           6.25
+                                                     31.9B                                                                       25M                                                             3B
+                                                                                           6.0                                   75M                       6.00                                  10B
+                                                10B                s
+                                                             k   en                                                              366M
+                                                          to                                                                     1.27B                                                           31.9B
+                   10M                                g                                                                                                    5.75
+                       75M             1B           in
+                   Mod                           ain                                             1B      3B       10B    31.9B                                    10M        100M             1.27B
+                              1.27B           Tr
+                      el s                                                                               Training tokens                                                    Model size
+                          ize
+
+
+Figure 3: Chinchilla-style scaling law. Fitted validation-loss surface over model size and training tokens. Black dots denote
+observed runs, while dashed curves show fitted scaling-law slices at fixed model sizes and fixed dataset sizes.
+
+
+   In the downstream experiments that follow, all price-based                                                        Scaling Law
+evaluations use a common order-replay protocol. To obtain                                                            Prior studies on LLM scaling have shown that language mod-
+price paths, we initialize a matching engine from the LOB                                                            eling loss follows predictable trends as a function of model
+snapshot observed at the beginning of each order sequence                                                            size, data scale, and training compute (Kaplan et al. 2020;
+and replay subsequent order events in chronological order;                                                           Hoffmann et al. 2022). To examine whether similar scaling
+full matching rules are provided in the appendix.                                                                    behavior emerges in the financial domain, we fit a Chin-
+                        (a) Training loss                          (b) Val. loss
+                                                                                                                     chilla’s scaling law to the validation losses observed for our
+                                                                                                                     market models. The resulting fitted loss function is
+                                                      6.5
+                  6.5                                                                                                                                                        1.5987    1.0027
+                                                                                                                                 L(N, D) = 5.3697 +                                   + 0.3117 ,         (2)
+       Loss
+
+
+
+
+                                                      6.0                                                                                                                    N 0.3795  D
+                  6.0                                                                                                where N denotes the number of model parameters in millions
+                                                      5.5                                                            and D denotes the number of training tokens in billions. Fig-
+                   6.29B      20B       100B                6.29B        20B                      100B               ure 3 visualizes the predictions implied by the fitted scaling
+                        (c) Val. perplexity                                                                          law.
+                                                                        Model size
+                                                                                                                         To assess predictive validity, we performed leave-one-
+                  750                                                      10M
+     Perplexity
+
+
+
+
+                                                                           25M
+                                                                                                                     model-size-out validation and a residual bootstrap over the
+                                                                           75M                                       fitted parameters. Refitting Eq. (2) on each four-size subset
+                  500
+                                                                           366M                                      predicts the held-out size with a mean absolute relative error
+                  250                                                      1.27B                                     of 0.66% across folds ; a fit restricted to models up to 366M
+                    6.29B      20B       100B
+                                                                                                                     predicts the held-out 1.27B within 0.53% . Bootstrap 90%
+                            Training tokens                                                                          CIs are α = 0.379 [0.281, 0.485], β = 0.312 [0.211, 0.423]
+                                                                                                                     and E = 5.370[5.065, 5.529]. Details are in the appendix.
+Figure 4: Training dynamics across model scales. Loss
+curves and validation perplexity for five model sizes over                                                           Stylized Facts
+four training epochs.                                                                                                We examine whether the generated order-flow trajectories
+                                                                                                                     reproduce stylized facts of financial markets. We replay the
+                                                                                                                     generated orders through the matching engine and compare
+                                    Experiments                                                                      the resulting mid-price returns with empirical market paths.
+Dataset                                                                                                              We focus on four widely documented stylized facts: heavy
+We use order-level market data covering the full constituent                                                         tails, aggregational Gaussianity, weak linear autocorrela-
+universe of the CSI 300 and CSI 500 indices, comprising                                                              tion of returns, and volatility clustering (Mandelbrot 1963;
+800 non-overlapping equities in total, covering January 2024                                                         Cont 2001; Ding, Granger, and Engle 1993). For horizon ∆,
+to December 2025. The models are trained on data from                                                                we define the mid-price log return as rt,∆ = log mmt+∆
+                                                                                                                                                                         t
+                                                                                                                                                                            .
+January 2024 to November 2025, comprising approximately                                                                 Figure 5a shows that both empirical and generated short-
+31.9 billion order events, and evaluated on the strictly held-                                                       horizon returns are sharply peaked and heavy-tailed, while
+out December 2025 period. Details of the dataset and prepro-                                                         their distributions become less peaked at longer horizons,
+cessing procedure are provided in the appendix. The training                                                         consistent with aggregational Gaussianity. Figure 5b shows
+loss curves are shown in Figure 4. Model hyperparameters                                                             that raw-return autocorrelations decay rapidly, whereas
+and scaling configurations are provided in the appendix.                                                             absolute-return autocorrelations remain positive over longer
+                                                                                                                                 real           M3 (ours)
+           Panel A: Log-return distributional fidelity                                                                                       1 min                                                         3 min                                                               5 min
+
+            Kolmogorov–Smirnov          Wasserstein (W1 , bp)                                                      0.04                                   Kurtosis
+                                                                                                                                                          real=8.6
+                                                                                                                                                                                                                           Kurtosis
+                                                                                                                                                                                                                           real=6.7
+                                                                                                                                                                                                                                                                                             Kurtosis
+                                                                                                                                                                                                                                                                                             real=6.0
+                                                                                                                                                          M3=10.6                                                           M3=8.3                                                            M3=7.6
+                                                                                                                   0.03
+∆tr (s)    ZI     Hawkes      M3        ZI     Hawkes      M3
+
+
+
+
+                                                                                                    Density
+                                                                                                                   0.02
+
+10        0.158    0.139     0.102     2.77      3.71     1.60                                                     0.01
+
+30        0.173    0.172     0.155     3.55      6.36     2.85                                                     0.00
+
+60        0.220    0.218     0.207     4.83     10.13     4.25                                                          −150−100              0
+                                                                                                                                      Log return (bp)
+                                                                                                                                                            100 150                   −150−100                 0
+                                                                                                                                                                                                       Log return (bp)
+                                                                                                                                                                                                                            100 150                         −150−100              0
+                                                                                                                                                                                                                                                                        Log return (bp)
+                                                                                                                                                                                                                                                                                              100 150
+
+120       0.287    0.297     0.364     7.41     15.65     6.69
+                                                                                                                   (a) Return distributions and aggregational Gaussianity.
+                Panel B: Aggregational Gaussianity                                                                                                                 real                      M3 (ours)              Hawkes                 ZI
+                                                                                                                                          Return autocorrelation                                                                   Absolute-return autocorrelation
+Fact                  ∆tr (s) Real      ZI     Hawkes      M3                                                       1.0                                                                                            1.00
+
+Kurtosis                60    20.08   54.86     49.21     29.63                                                                                                                                                    0.75
+                                                                                                                    0.5
+Winsorized kurtosis     60     8.63   15.82     19.33     10.63
+
+
+
+
+                                                                                                         ACF
+
+
+
+
+                                                                                                                                                                                                           ACF
+                                                                                                                                                                                                                   0.50
+
+Kurtosis               180    17.63   37.75     30.63     15.36                                                                                                                                                    0.25
+                                                                                                                    0.0
+Winsorized kurtosis    180     6.75   11.94     15.58      8.31                                                                                                                                                    0.00
+Kurtosis               300    12.16   31.54     26.72     14.09                                                            0 10         60         120        180                                 300                       0 10        60                       120        180                     300
+Winsorized kurtosis    300     5.96   10.51     14.01      7.58                                                                                   Lag (seconds)                                                                                              Lag (seconds)
+
+
+                                                                                                                        (b) Return autocorrelation and volatility clustering.
+Table 1: Log-return distributional fidelity and aggregational
+Gaussianity.                                                      Figure 5: Stylized facts of generated market trajectories.
+                                                                  (a) Mid-price log-return distributions at 1, 3, and 5 minute
+                                                                  horizons for generated trajectories and empirical market
+lags, reproducing weak autocorrelation of returns and             paths. (b) Autocorrelation functions of raw returns and ab-
+volatility clustering.                                            solute returns.
+   Table 1 compares M3 against two baselines: a Zero-
+                                                                                                                                                   LOB prefix                         No LOB prefix                  DeepLOB                                50% naive
+Intelligence agent (ZI) and a Compound Hawkes Process                                                                          (a) Directional accuracy                                        (b) Sign confusion (3 min)                                        (c) Tercile confusion (3 min)
+                                                                                                                   70
+(Hawkes). Distributional fidelity is evaluated using the                                                                                                                                                                                                      Up       49.1       29.1       21.8
+
+
+
+
+                                                                                                                                                                                                                                        Predicted tercile
+                                                                                                                                                                                             Up         59.1              40.9
+                                                                                                    Accuracy (%)
+
+
+
+
+                                                                                                                                                                          Predicted tail
+Kolmogorov–Smirnov statistic, Wasserstein distance, and re-                                                        60
+
+                                                                                                                                                                                                                                                             Flat      25.2       39.6       35.1
+turn kurtosis across multiple time scales. M3 achieves the                                                         50
+                                                                                                                                                                                           Down         37.6              62.4
+closest match to real data under both distributional-distance                                                      40
+                                                                                                                                                                                                                                                            Down       25.2       31.5       43.2
+
+
+metrics and under kurtosis. Details are provided in the ap-                                                             30 s         1 min        3 min        5 min
+                                                                                                                                                                                                        >0
+                                                                                                                                                                                                          True return
+                                                                                                                                                                                                                          <0                                           Up         Flat   Down
+                                                                                                                                                                                                                                                                              True tercile
+                                                                                                                                    Prediction horizon
+pendix. We do not compare with recent large-scale genera-
+tive models such as TradeFM and MarS, as their pretrained         Figure 6: Mid-price predictive diagnostics. (a) Tail direc-
+weights are not publicly released, precluding faithful repro-     tional accuracy across horizons for the LOB-conditioned
+duction.                                                          model, the no-LOB baseline, and the DeepLOB baseline.
+                                                                  (b) Sign confusion matrix for the LOB-conditioned predic-
+Prediction                                                        tions at 3-min horizon. (c) Return-tercile confusion matrix
+Prediction in financial markets requires modeling both the        for the LOB-conditioned model at 3-min horizon.
+direction and the uncertainty of future prices. Our model
+                                                                                                                                        1 min                                                            3 min                                                                 5 min
+generates future order trajectories, replays the generated or-
+                                                                    True realized volatility (bp)
+
+
+
+
+                                                                                                    50                     Mean               Median
+
+ders through the matching engine, and evaluates the induced                                         40
+
+future mid-price paths. This allows the generative model to                                         30
+
+support multiple downstream predictive diagnostics, includ-                                         20
+
+ing mid-price movement and realized volatility (Li et al.                                           10
+
+
+2025). Evaluation details are provided in the appendix.                                                   0
+                                                                                                                   Q1          Q2        Q3          Q4       Q5                  Q1              Q2       Q3         Q4           Q5                       Q1         Q2         Q3         Q4       Q5
+
+                                                                                                                                                                                           Predicted realized variance quintile
+Mid-price prediction. We evaluate whether generated tra-
+jectories contain predictive information about short-horizon      Figure 7: Predicted realized volatility. Mean and median
+price movements. For each prompt, we derive an ensemble           realized volatility of the future paths, grouped by predicted
+return forecast from the generated mid-price paths and rank       realized-variance quintile.
+prompts into predicted Down, Flat, and Up terciles. Figure 6
+shows that the tail predictions are directionally informative
+and that conditioning on LOB consistently improves accu-          mation.
+racy over both the no-LOB baseline and DeepLOB. Our
+DeepLOB baseline follows the original three-class train-          Volatility prediction. We evaluate whether the generated
+ing objective and achieves good overall three-class accuracy      trajectories contain predictive information about future mar-
+at short horizons; its lower score in Figure 6 reflects the       ket volatility. For each prompt, we estimate future realized
+direction-only evaluation, which focuses on distinguishing        variance by averaging across Monte Carlo trajectories and
+Up from Down rather than recognizing the Flat class. The          group the prompts into forecast quintiles. As shown in Fig-
+sign and tercile confusion matrices further indicate that the     ure 7, realized volatility increases monotonically with the
+generated trajectories preserve directional and ranking infor-    predicted quintile, indicating that the model distinguishes
+                                                                                                                                                                Buy                                                              Sell
+
+                                                                                                                               -2.0
+                                                                                                                                        β = 0.532                                               -2.0
+                                                                                                                                                                                                         β = 0.524
+                                                                                                                                        R 2 = 0.908                                                      R 2 = 0.819
+                                          80                                                                                   -2.2                                                             -2.2
+                                                   baseline        buy 5x
+
+
+
+
+                                                                                                                 log(I/σday)
+                                                                                                                               -2.4                                                             -2.4
+                                                   sell 5x         buy 10x
+                                          60
+      Cumulative mid-price return (bp)
+
+                                                   sell 10x        buy 20x                                                     -2.6                                                             -2.6
+
+                                                   sell 20x                                                                    -2.8                                                             -2.8
+                                          40
+                                                                                                                               -3.0                                                             -3.0
+
+                                                                                                                               -3.2                                                             -3.2
+                                          20
+                                                                                                                                  -7.0         -6.5          -6.0        -5.5          -5.0        -7.0         -6.5          -6.0        -5.5          -5.0
+                                                                                                                                                             log(Q/Vday)                                                      log(Q/Vday)
+                                           0
+                                                                                                                                        Y = 1.509                                                        Y = 1.493
+                                                                                                                               0.14                                                             0.14
+                                         −20                                                                                            R 2 = 0.896                                                      R 2 = 0.887
+
+                                                                                                                               0.12                                                             0.12
+
+                                         −40
+
+
+
+
+                                                                                                                I/σday
+                                                                                                                               0.10                                                             0.10
+
+
+                                                                                                                               0.08                                                             0.08
+                                         −60
+                                                                                                                               0.06                                                             0.06
+
+                                         −80                                                                                   0.04                                                             0.04
+                                               0          25         50      75      100      125   150   175                         0.03   0.04     0.05    0.06    0.07      0.08     0.09          0.03   0.04     0.05    0.06     0.07     0.08     0.09
+                                                                      Time after prompt (seconds)                                                             √ Q/Vday                                                         √ Q/Vday
+
+
+
+
+                                                              (a) Counterfactual stress testing.                                                                     (b) TWAP market impact.
+
+Figure 8: What-if analysis of the market microstructure model. Left: directional buy- and sell-side order-flow pressure
+produces economically consistent mid-price responses. Right: TWAP meta-order simulations exhibit concave square-root-like
+impact scaling with respect to executed quantity. Details are reported in the appendix.
+
+
+between low- and high-volatility market states.                                                                      background order flow to respond to the realized intervention.
+                                                                                                                     We measure baseline-adjusted, direction-normalized impact
+What-if Analysis                                                                                                     relative to daily volatility and plot it against executed quantity
+Intervention-based diagnostics. A market microstructure                                                              normalized by daily volume.
+model should respond plausibly to controlled interven-                                                                  Figure 8b shows a concave price impact for both sides.
+tions. Following the “what-if” evaluations in TradeFM and                                                            The estimated log-log slopes based on executed quantities
+MarS (Kawawa-Beaudan et al. 2026; Li et al. 2025), we                                                                are 0.532 for buy meta-orders and 0.524 for sell meta-orders,
+consider two complementary tests: a directional stress test                                                          with R2 values of 0.908 and 0.819, respectively. Both esti-
+that isolates the mechanical response of the order book to                                                           mates are close to the square-root benchmark exponent of
+one-sided order-flow pressure, and a TWAP experiment that                                                            1/2, indicating that the simulator produces market-impact
+measures the price impact of meta-orders.                                                                            scaling under closed-loop TWAP interventions.
+Directional stress testing. We replay each generated event
+sequence under an unmodified baseline and under buy- and
+sell-side stress at several intensities. Buy stress amplifies buy-                                                                                                                       Conclusion
+side add events while leaving sell-side events unchanged, and
+sell stress is defined symmetrically. Figure 8a shows that buy                                                       We introduced M3 (Market Microstructure Model), a market
+stress raises the mid-price relative to the baseline, whereas                                                        microstructure world model for order-level financial market
+sell stress lowers it. The displacement increases with inter-                                                        simulation. M3 represents heterogeneous order events and
+vention strength but is sublinear over the tested range, qual-                                                       LOB states as discrete tokens, explicitly capturing the inter-
+itatively consistent with concave market impact (Bouchaud,                                                           action between order events and market state, and then gen-
+Farmer, and Lillo 2009; Bucci et al. 2019). The precise in-                                                          erated orders are recursively executed through the matching
+tervention and aggregation procedures are in the appendix.                                                           engine. This design allows the model to generate multiple
+                                                                                                                     future market trajectories.
+Market impact and the square-root law. Empirically, the
+impact of a meta-order is commonly approximated by the                                                                  Empirically, M3 demonstrates strong and scalable order-
+square-root relation                                                                                                 flow modeling ability. Through empirical evaluation, we
+                                                                                                                     show that the generated trajectories reproduce key market
+                                                                                                                     properties, preserve short-horizon predictive information,
+                              p
+                   I(Q) ≈ Y σd Q/Vd ,               (3)
+                                                                                                                     and support counterfactual analysis such as liquidity stress
+where Q is the meta-order size, Vd is daily trading volume,                                                          testing and meta-order impact estimation. These results sug-
+σd is daily realized volatility, and Y is a constant (Moro et al.                                                    gest that order-level generative world models can provide
+2009; Tóth et al. 2011; Bucci et al. 2019).                                                                          a useful foundation for simulation-based market analysis,
+   We test this relation by injecting buy and sell TWAP meta-                                                        risk evaluation, and strategy development. Future work may
+orders into 300-second closed-loop simulations. The target                                                           include incorporating richer cross-asset information and im-
+participation rate ranges from 0.10% to 1.00%. Interven-                                                             proving the original context length of foundation models. We
+tion orders are processed by the simulated matching engine                                                           believe that microstructure models offer a promising direc-
+and fed back into the autoregressive context, allowing future                                                        tion for studying financial markets.
+                        References                                Kaplan, J.; McCandlish, S.; Henighan, T.; Brown, T. B.;
+Arthur, W. B.; Holland, J. H.; LeBaron, B.; Palmer, R. G.;        Chess, B.; Child, R.; Gray, S.; Radford, A.; Wu, J.; and
+and Tayler, P. 1997. Asset Pricing Under Endogenous Ex-           Amodei, D. 2020. Scaling Laws for Neural Language Mod-
+pectations in an Artificial Stock Market. Economic Notes,         els. arXiv:2001.08361.
+26(2): 297–330.                                                   Kawawa-Beaudan, M.; Sood, S.; Papasotiriou, K.; Borrajo,
+                                                                  D.; and Veloso, M. 2026. TradeFM: A Generative Foun-
+Bouchaud, J.-P.; Farmer, J. D.; and Lillo, F. 2009. How Mar-
+                                                                  dation Model for Trade-flow and Market Microstructure.
+kets Slowly Digest Changes in Supply and Demand. In Hens,
+                                                                  arXiv:2602.23784.
+T.; and Schenk-Hoppé, K. R., eds., Handbook of Financial
+Markets: Dynamics and Evolution, Handbooks in Finance,            Kyle, A. S. 1985. Continuous Auctions and Insider Trading.
+57–160. San Diego: North-Holland.                                 Econometrica, 53(6): 1315–1335.
+Bucci, F.; Benzaquen, M.; Lillo, F.; and Bouchaud, J.-P.          LeBaron, B.; Arthur, W. B.; and Palmer, R. 1999. Time
+2019. Crossover from Linear to Square-Root Market Impact.         Series Properties of an Artificial Stock Market. Journal of
+Physical Review Letters, 122(10): 108302.                         Economic Dynamics and Control, 23(9–10): 1487–1516.
+                                                                  Li, J.; Liu, Y.; Liu, W.; Fang, S.; Wang, L.; Xu, C.; and Bian, J.
+Byrd, D.; Hybinette, M.; and Balch, T. H. 2019. ABIDES:           2025. MarS: a Financial Market Simulation Engine Powered
+Towards High-Fidelity Market Simulation for AI Research.          by Generative Foundation Model. arXiv:2409.07486.
+arXiv:1904.12066.
+                                                                  Lo, A. W. 2004. The Adaptive Markets Hypothesis: Market
+Coletta, A.; Moulin, A.; Vyetrenko, S.; and Balch, T. 2022.       Efficiency from an Evolutionary Perspective. The Journal of
+Learning to Simulate Realistic Limit Order Book Markets           Portfolio Management, 30(5): 15–29.
+from Data as a World Agent. In Proceedings of the Third
+                                                                  Mandelbrot, B. 1963. The Variation of Certain Speculative
+ACM International Conference on AI in Finance, 428–436.
+                                                                  Prices. The Journal of Business, 36(4): 394–419.
+Cont, R. 2001. Empirical Properties of Asset Returns: Styl-       Mike, S.; and Farmer, J. D. 2008. An Empirical Behavioral
+ized Facts and Statistical Issues. Quantitative Finance, 1(2):    Model of Liquidity and Volatility. Journal of Economic
+223–236.                                                          Dynamics and Control, 32(1): 200–234.
+Cont, R.; and de Larrard, A. 2013. Price Dynamics in a            Moro, E.; Vicente, J.; Moyano, L. G.; Gerig, A.; Farmer,
+Markovian Limit Order Market. SIAM Journal on Financial           J. D.; Vaglica, G.; Lillo, F.; and Mantegna, R. N. 2009.
+Mathematics, 4(1): 1–25.                                          Market Impact and Trading Profile of Hidden Orders in Stock
+Ding, Z.; Granger, C. W. J.; and Engle, R. F. 1993. A Long        Markets. Physical Review E, 80(6): 066102.
+Memory Property of Stock Market Returns and a New Model.          Nagy, P.; Frey, S.; Sapora, S.; Li, K.; Calinescu, A.; Zohren,
+Journal of Empirical Finance, 1(1): 83–106.                       S.; and Foerster, J. 2023. Generative AI for End-to-End Limit
+Esser, P.; Rombach, R.; and Ommer, B. 2021. Taming Trans-         Order Book Modelling: A Token-Level Autoregressive Gen-
+formers for High-Resolution Image Synthesis. In Proceed-          erative Model of Message Flow Using a Deep State Space
+ings of the IEEE/CVF Conference on Computer Vision and            Network. In Proceedings of the Fourth ACM International
+Pattern Recognition, 12873–12883.                                 Conference on AI in Finance, 91–99.
+Farmer, J. D.; and Lo, A. W. 1999. Frontiers of Finance:          Piao, J.; Liu, Z.; Huang, C.; Huang, J.; Li, S.; Wang, R.;
+Evolution and Efficient Markets. Proceedings of the National      and Li, Y. 2026. MarketSim: Simulating Stock Markets with
+Academy of Sciences, 96(18): 9991–9992.                           Large-Scale Generative Agents. In Proceedings of the 43rd
+                                                                  International Conference on Machine Learning. ICML 2026.
+Gao, S.; Wen, Y.; Zhu, M.; Wei, J.; Cheng, Y.; Zhang, Q.;
+                                                                  Ramesh, A.; Pavlov, M.; Goh, G.; Gray, S.; Voss, C.; Rad-
+and Shang, S. 2024. Simulating Financial Market via Large
+                                                                  ford, A.; Chen, M.; and Sutskever, I. 2021. Zero-Shot Text-
+Language Model based Agents. arXiv:2406.19966.
+                                                                  to-Image Generation. In Meila, M.; and Zhang, T., eds., Pro-
+Gould, M. D.; Porter, M. A.; Williams, S.; McDonald, M.;          ceedings of the 38th International Conference on Machine
+Fenn, D. J.; and Howison, S. D. 2013. Limit Order Books.          Learning, volume 139 of Proceedings of Machine Learning
+Quantitative Finance, 13(11): 1709–1742.                          Research, 8821–8831. PMLR.
+Grossman, S. J.; and Stiglitz, J. E. 1980. On the Impossi-        Razavi, A.; van den Oord, A.; and Vinyals, O. 2019. Gen-
+bility of Informationally Efficient Markets. The American         erating Diverse High-Fidelity Images with VQ-VAE-2. In
+Economic Review, 70(3): 393–408.                                  Advances in Neural Information Processing Systems, vol-
+Ha, D.; and Schmidhuber, J. 2018. World Models. arXiv             ume 32.
+preprint arXiv:1803.10122.                                        Shazeer, N. 2020. GLU Variants Improve Transformer. arXiv
+Hoffmann, J.; Borgeaud, S.; Mensch, A.; Buchatskaya, E.;          preprint arXiv:2002.05202.
+Cai, T.; Rutherford, E.; de Las Casas, D.; Hendricks, L. A.;      Shi, Y.; Fu, Z.; Chen, S.; Zhao, B.; Xu, W.; Zhang, C.; and
+Welbl, J.; Clark, A.; Hennigan, T.; Noland, E.; Millican, K.;     Li, J. 2025. Kronos: A Foundation Model for the Language
+van den Driessche, G.; Damoc, B.; Guy, A.; Osindero, S.;          of Financial Markets. arXiv:2508.02739.
+Simonyan, K.; Elsen, E.; Rae, J. W.; Vinyals, O.; and Sifre, L.   Su, J.; Lu, Y.; Pan, S.; Murtadha, A.; Wen, B.; and Liu,
+2022. Training Compute-Optimal Large Language Models.             Y. 2023. RoFormer: Enhanced Transformer with Rotary
+arXiv:2203.15556.                                                 Position Embedding. arXiv:2104.09864.
+Tóth, B.; Lempérière, Y.; Deremble, C.; de Lataillade, J.;
+Kockelkoren, J.; and Bouchaud, J.-P. 2011. Anomalous Price
+Impact and the Critical Nature of Liquidity in Financial Mar-
+kets. Physical Review X, 1(2): 021006.
+Touvron, H.; Lavril, T.; Izacard, G.; Martinet, X.; Lachaux,
+M.-A.; Lacroix, T.; Rozière, B.; Goyal, N.; Hambro, E.;
+Azhar, F.; Rodriguez, A.; Joulin, A.; Grave, E.; and Lample,
+G. 2023. LLaMA: Open and Efficient Foundation Language
+Models. arXiv preprint arXiv:2302.13971.
+van den Oord, A.; Vinyals, O.; and Kavukcuoglu,
+K. 2018.       Neural Discrete Representation Learning.
+arXiv:1711.00937.
+Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones,
+L.; Gomez, A. N.; Kaiser, Ł.; and Polosukhin, I. 2017. At-
+tention is All You Need. In Advances in Neural Information
+Processing Systems.
+Wang, X.; Cui, Y.; Wang, J.; et al. 2026. Multimodal learn-
+ing with next-token prediction for large multimodal models.
+Nature, 650: 327–333.
+Yan, W.; Zhang, Y.; Abbeel, P.; and Srinivas, A. 2021.
+VideoGPT: Video Generation using VQ-VAE and Trans-
+formers. arXiv:2104.10157.
+Yu, L.; Cheng, Y.; Sohn, K.; Lezama, J.; Zhang, H.; Chang,
+H.; Hauptmann, A. G.; Yang, M.-H.; Hao, Y.; Essa, I.; and
+Jiang, L. 2023. MAGVIT: Masked Generative Video Trans-
+former. In Proceedings of the IEEE/CVF Conference on
+Computer Vision and Pattern Recognition, 10459–10469.
+Zhang, B.; and Sennrich, R. 2019. Root Mean Square Layer
+Normalization. In Advances in Neural Information Process-
+ing Systems.
+Zhang, Z.; Zohren, S.; and Roberts, S. 2019. DeepLOB:
+Deep Convolutional Neural Networks for Limit Order Books.
+IEEE Transactions on Signal Processing, 67(11): 3001–
+3012.
+Zheng, Z.; Li, G.; Ouyang, D.; Liang, D.; and Shao, J. 2024.
+Limit Order Book Event Stream Prediction with Diffusion
+Model. arXiv preprint arXiv:2412.09631.
+                                                                   Data and Preprocessing                                                                                                         Normalization (Pre-LN) coupled with GELU activations.
+Dataset Details                                                                                                                                                                                   The continuous encoder representations are projected into
+                                                                                                                                                                                                  a lower-dimensional latent space and discretized via a Vec-
+Our raw dataset consists of order book data for the CSI                                                                                                                                           tor Quantization (VQ) bottleneck before being passed to the
+500 and CSI 300 constituents, covering January 2024 to                                                                                                                                            decoder for reconstruction.
+November 2025 for training and December 2025 for testing.
+In total, the training set contains approximately 31.9 billion                                                                                                                                    Model Configuration. The tokenizer comprises approxi-
+order events. We preserve all limit and market orders in their                                                                                                                                    mately 15.2M trainable parameters across 3 encoder and 3
+original arrival order without separating them by order type.                                                                                                                                     decoder layers. The multi-head self-attention module em-
+                                                                                                                                                                                                  ploys 6 independent heads with a hidden dimension of
+                                                                   (a) relative mid-price                                                               (b) relative open-price
+                                                                                                                                                                                                  dmodel = 384, while the feed-forward networks expand to
+                                        600
+                                                                                                                                                                                                  dff = 1536. Designed to process sequences up to 1024
+                                        450                                                                                      24
+                                                                                                                                                                                                  timesteps, the model linearly projects encoder outputs into
+                  Probability density
+
+
+
+
+                                                                                                           Probability density
+
+
+
+
+                                        300                                                                                      16                                                               a 128-dimensional bottleneck. Discretization is performed
+                                        150                                                                                      8
+                                                                                                                                                                                                  against a high-capacity learned codebook of K = 32, 768
+                                                                                                                                                                                                  latent embeddings, providing a robust vocabulary to capture
+                                         0                                                                                       0
+                                              -0.01   -0.005                0
+                                                               log(price / mid-price)
+                                                                                            0.005   0.01                              -0.05   -0.025               0
+                                                                                                                                                       log(price / open-price)
+                                                                                                                                                                                  0.025    0.05   complex order events.
+                                                                          (c) volume                                                                     (d) inter-arrival time
+
+
+                            0.016                                                                                                60                                                               Tokenizer Training Objective
+                                                                                                                                                                                                  Composite Objective Function. To ensure both micro-
+  Probability density
+
+
+
+
+                                                                                                           Probability density
+
+
+
+
+                            0.012                                                                                                45
+
+
+                            0.008                                                                                                30
+                                                                                                                                                                                                  structural fidelity and macroscopic statistical consistency in
+                            0.004                                                                                                15
+                                                                                                                                                                                                  the reconstructed data, the model is optimized using a com-
+                            0.000
+                                               0      1000                2000              3000    4000
+                                                                                                                                 0
+                                                                                                                                      0.0     0.4              0.8               1.2      1.6
+                                                                                                                                                                                                  posite loss function, Ltotal , defined as a weighted sum of four
+                                                                        volume                                                                         log1p(inter-arrival time)
+                                                                                                                                                                                                  components:
+
+Figure 9: Empirical distributions of the continuous order-                                                                                                                                         Ltotal = Lrecon_cont +Lrecon_categorical +Lvq +λtick Lfinancial (5)
+flow features. Panels (a)–(d) show the distributions of rela-
+tive mid-price, relative open-price, order volume, and inter-                                                                                                                                      • Continuous Reconstruction (Lrecon_cont ): A weighted
+arrival time, respectively. The features exhibit strong dis-                                                                                                                                         Mean Squared Error (MSE) applied to continu-
+creteness and heavy tails.                                                                                                                                                                           ous features. Asymmetric dimensional weighting (e.g.,
+                                                                                                                                                                                                     [100, 1, 1]) is strictly applied to heavily prioritize the pre-
+                                                                                                                                                                                                     cise reconstruction of core price trajectories over auxiliary
+                                                                                                                                                                                                     signals.
+Input Preprocessing
+                                                                                                                                                                                                   • Categorical Reconstruction (Lrecon_categorical ): A stan-
+Each input order sequence is denoted as x1:T , where xt ∈ R5 .                                                                                                                                       dard Cross-Entropy (CE) loss to reconstruct discrete
+To ensure that the continuous feature dimensions—such as                                                                                                                                             structural attributes, such as market actions and order
+price, log1p(volume), and the time feature ∆τ —maintain                                                                                                                                              sides.
+a consistent scale for tokenizer training and to guarantee
+model robustness, we clip these features at the 0.5th and                                                                                                                                          • Quantization Constraints (Lvq ): Standard VQ penalty
+99.5th percentiles.                                                                                                                                                                                  terms—including codebook, commitment, and usage
+   Following the aforementioned data preprocessing                                                                                                                                                   losses—to align encoder outputs with the discrete latent
+pipeline, we restrict the sequence length to a maximum of                                                                                                                                            space and mitigate codebook collapse.
+1,024 tokens. Consequently, a sliding window of length 1,024                                                                                                                                       • Financial Heuristics (Lfinancial ): A domain-specific
+is uniformly adopted for both tokenizer training and the sub-                                                                                                                                        Open Tick Loss (λtick = 0.001) designed to enforce
+sequent autoregressive modeling tasks.                                                                                                                                                               micro-structural realism by ensuring that reconstructed
+                                                                                                                                                                                                     prices precisely align with valid, discrete market tick in-
+                                                                                 Tokenizer Details                                                                                                   tervals. We compute a Smooth L1 loss (Huber loss) be-
+                                                                                                                                                                                                     tween the continuous reconstructed tick values and the
+Tokenizer Architecture                                                                                                                                                                               discrete target tick indices.
+Network Design. We employ a symmetric Transformer                                                                                                                                                 VQ-VAE Training Details. We used a codebook of K =
+encoder-decoder architecture equipped with learned abso-                                                                                                                                          32,768 embeddings, each with dimension 128, and assigned
+lute positional embeddings to capture sequential dependen-                                                                                                                                        each encoder output to its nearest code under Euclidean dis-
+cies. The core representation learning relies on multi-head                                                                                                                                       tance. The codebook was initialized using 10 iterations of
+self-attention:                                                                                                                                                                                   k-means and updated by exponential moving averages with
+                                       
+                                         QK T
+                                                                                                                                                                                                 decay 0.99, rather than by gradient descent. Codes with an
+         Attention(Q, K, V ) = softmax √          V      (4)                                                                                                                                      EMA cluster size below 2 were replaced using current-batch
+                                            dk                                                                                                                                                    encoder vectors. The VQ objective contained a commitment
+   where Q, K, and V denote the query, key, and value ma-                                                                                                                                         loss β∥ze − sg(eq )∥22 with β = 0.25; no separate code-
+trices, and dk is the key dimension. To stabilize training                                                                                                                                        book regression or code-diversity regularizer was used. Gra-
+and enhance non-linear expressivity, we utilize Pre-Layer                                                                                                                                         dients through the hard assignment were propagated using
+the rotation-trick estimator , rather than the conventional                            Oracle diagnostic       Generation-feasible
+identity straight-through estimator. We monitored codebook
+                                                                                                    †
+                                                                    Metric                  Bin-O              Bin-S            VQ
+        P as U = |{k : nk > 0}|/K and code perplexity as
+utilization
+exp[− k pk log pk ]. At the selected checkpoint, all 32,768         Price MAE            5.86 × 10      −2
+                                                                                                             4.3 × 10  −1
+                                                                                                                            2.51 × 10−2
+codes had been selected during training, giving a cumulative        Exact tick rate         0.765               0.307           0.377
+utilization of 100%. The logged per-minibatch utilization was       Within 1 tick           0.846               0.548           0.662
+22,696 codes 69.3% with a perplexity of 16,815 . The com-           Err. P90 (ticks)          4                   26              6
+plete elimination of dead codes, coupled with high codebook         Err. P99 (ticks)         123                 764              28
+utilization and perplexity, confirms the absence of codebook         †
+collapse. Rather than a pathological degradation, these met-          Bin-O is unavailable during generation and must not be inter-
+                                                                     preted as a deployable baseline. Bold denotes the better result
+rics systematically document a highly active discrete latent
+                                                                     among generation-feasible methods.
+space characterized by the natural non-uniformity of the em-
+pirical data distribution.                                          (a) Price reconstruction under oracle and generation-time informa-
+                                                                    tion settings (↓ MAE/P90/P99, ↑ hit rates). Bin-O uses the ground-
+Reconstruction Evaluation                                           truth contemporaneous mid-price and is included only as a non-
+                                                                    causal diagnostic; the deployable comparison is Bin-S versus VQ.
+Table 2 evaluates order-event reconstruction under a com-
+mon vocabulary budget of K = 32768. For all tokenizers,                   Metric                 Bin tokenizer     VQ tokenizer
+we keep the original order sequence fixed: each original event                                                −3
+is encoded and decoded, and the decoded event is then sub-                Relative price MAE 1.119 × 10     5.250 × 10−4
+                                                                                                         −2
+mitted to the matching engine to construct a reconstructed                Log-volume MAE       6.910 × 10   3.530 × 10−2
+order-book trajectory.                                                    Volume MAE            5.064 × 102  1.171 × 102
+   The two bin results differ in the price anchor available dur-          Delta-time MAE       2.380 × 10−2 1.260 × 10−2
+ing decoding. Bin-O is a privileged oracle diagnostic: each               Event-time MAE           4.443        1.553
+event is decoded relative to the contemporaneous mid-price                Final-time abs. err.     8.616        2.770
+from the original order-book trajectory. Although this an-               (b) Reconstruction accuracy of other continuous features
+chor is available in an offline reconstruction experiment, it            (↓ better).
+is unavailable during autoregressive generation, because the
+                                                                         Notes. Bold indicates the best value in each row. Lower
+ground-truth order-book trajectory is then unknown. Bin-S
+                                                                         is better for error metrics; higher is better for rate met-
+instead uses the mid-price of the reconstructed book ob-                 rics. “Bin (oracle)” uses the true current mid-price anchor,
+tained by replaying all previously decoded events through                while “Bin (sim.)” uses a simulated mid-price anchor. The
+the matching engine. It therefore reproduces the anchoring               bin tokenizer decodes each token by the median value of
+mechanism that must be used at generation time. Small price              its bin.
+or volume reconstruction errors can alter the reconstructed
+book, shift the anchor used for subsequent events, and ac-          Table 2: Reconstruction accuracy comparison under a fixed
+cumulate along the trajectory. The difference between Bin-          vocabulary size of K = 32768. For the bin-based tokenizer,
+O and Bin-S consequently measures the sensitivity of the            the vocabulary is factorized into 32 price bins, 16 volume
+relative-mid tokenizer to this recursive anchor feedback; Bin-      bins, 16 time bins, 2 action types, and 2 sides.
+O should not be interpreted as a generation-feasible baseline.
+   Our VQ tokenizer avoids this feedback mechanism by rep-
+resenting prices relative to the daily open price, which is fixed
+and available throughout both reconstruction and generation.        {0, . . . , K − 1}, the model learns the causal factorization
+                                                                                QT
+It additionally learns a compact discrete codebook over the         pθ (c) = t=1 pθ (ct | c<t ). This autoregressive formulation
+continuous order features. Among the generation-feasible de-        ensures that each token is predicted only from its historical
+coding schemes, VQ outperforms Bin-S on every reported              context, which is consistent with the temporal ordering of
+price metric, reducing the price MAE from 4.3 × 10−1 to             order flow data.
+2.51 × 10−2 , increasing both exact-tick and within-one-tick
+accuracy, and reducing the P90 and P99 errors from 26 and              The input token ids are first mapped into continu-
+764 ticks to 6 and 28 ticks, respectively. It also consistently     ous embeddings and then passed through a stack of L
+improves the reconstruction of the other continuous features.       LLaMA2 decoder layers. Each decoder layer consists of
+These results motivate VQ as the discretization interface for       pre-normalized causal multi-head self-attention with rotary
+autoregressive order-flow modeling.                                 positional embeddings, followed by a gated feed-forward
+                                                                    network with SiLU activation (Su et al. 2023; Zhang and
+            Autoregressive Model Details                            Sennrich 2019; Shazeer 2020). In our implementation,
+                                                                    standard multi-head attention rather than grouped-query
+Autoregressive Backbone                                             attention is used in the model. After the final decoder
+We adopt a standard decoder-only LLaMA2-style Trans-                layer, a final RMSNorm is applied, and a linear language-
+former as the autoregressive backbone for modeling dis-                                                   to vocabulary logits:
+                                                                    modeling head projects the hidden states
+crete order tokens (Vaswani et al. 2017; Touvron et al.             O = LMHead RMSNorm H(L) , O ∈ RB×T ×K .
+2023). Given input tokens c = (c1 , . . . , cT ), where ct ∈        The model is optimized using the standard next-token pre-
+diction objective:                                                                                  The resulting 20 LOB tokens are processed by a
+                                                                                                 lightweight Transformer encoder (Vaswani et al. 2017). In
+                                                B T −1
+                                   1 XX                                                          our implementation, the encoder is instantiated with two lay-
+                           LAR = −           log pθ (ci,t+1 | ci,≤t ) ,                    (6)   ers and four multi-head self-attention heads. The encoder
+                                   N i=1 t=0
+                                                                                                 produces contextualized hidden states
+where N denotes the number of valid target tokens.                                                                                  
+                                                                                                                                        (0)
+                                                                                                                                             
+                                                                                                    HLOB = TransformerEncoder HLOB ∈ R20×d , (8)
+                     6.7
+                                                                                                 where d is the hidden dimension.
+                     6.6
+                                                                                                    Finally, we compress the encoded LOB states into a
+                                                                                                 fixed number of prefix tokens using cross-attention pool-
+   Validation loss
+
+
+
+
+                                                                        Input setting
+                     6.5                                                  Without LOB            ing. Specifically, we introduce P learnable query tokens
+                                                                          With LOB               Qlob ∈ RP ×d , which attend to the 20 encoded LOB states
+                     6.4                                                  Loss reduction
+                                                                                                 as keys and values:
+                     6.3
+                                                                                                                                                  
+                                                                                                   PLOB = LayerNorm MHA Qlob , HLOB , HLOB
+                     6.2                                                                                                                               (9)
+                      6.29B   10B         20B          50B
+                                     Number of training tokens
+                                                                 100B
+                                                                                                          ∈ RP ×d .
+                                                                                                 The resulting PLOB serves as a compact prefix representa-
+                                Figure 10: LOB loss comparison.                                  tion of the initial liquidity state and is used to condition the
+                                                                                                 subsequent autoregressive order prediction model.
+
+LOB Prefix Encoder                                                                               Matching Engine
+For each order-flow window, we use the contemporaneous                                           To translate order-event sequences into price trajectories, we
+LOB snapshot observed immediately before the first event in                                      use a lightweight deterministic matching engine that main-
+the window. The snapshot represents the liquidity state from                                     tains the bid and ask books, a simulation clock, and the
+which the subsequent event sequence evolves. Since this state                                    resulting mid-price path. At the beginning of each sequence,
+contains important information about the supply and demand                                       the engine is initialized from the corresponding observed
+conditions faced by subsequent order arrivals, we introduce                                      LOB snapshot and subsequently evolves only through the
+a LOB prefix encoder to condition the autoregressive predic-                                     replayed order events.
+tion model on the initial market state.
+                                                                                                 Deterministic matching. The engine represents each side
+   For each sample, the LOB snapshot is represented as a
+                                                                                                 of the LOB as aggregate volume at discrete price levels.
+tensor B ∈ R2×10×2 , where the first dimension corresponds
+                                                                                                 Decoded order prices are converted to absolute limit prices
+to the two book sides, the second dimension corresponds
+                                                                                                 using the opening-price anchor and rounded to the nearest
+to the ten price levels on each side, and the last dimension
+                                                                                                 tick (δ = 0.01); volumes are rounded to the nearest unit lot.
+contains the absolute price and volume. Let ps,l and vs,l
+                                                                                                 The event space contains add and cancel messages. A buy
+denote the price and volume at side s and level l, respec-
+                                                                                                 order consumes ask liquidity from the lowest ask upward
+tively. We first
+              normalize prices   by a reference mid-price m:                                   while the resting ask does not exceed its limit price, and
+               p −m
+rs,l = clip s,lm , −cp , cp , where cp is the price clip-                                        a sell order analogously consumes bid liquidity from the
+ping threshold (0.20 in our implementation). Volumes are                                         highest bid downward. At each level, the executed quantity is
+transformed using a logarithmic scale,us,l = log(1 + vs,l ).                                     the minimum of the incoming residual and the resting depth,
+In addition, we include a validity indicator as,l to distinguish                                 allowing partial fills and execution across multiple levels.
+valid book entries from missing or invalid levels. Therefore,                                    Any unexecuted residual is posted at the original limit price.
+each LOB position is represented by a three-dimensional                                          A cancellation removes available aggregate depth only at its
+feature vector zs,l = [rs,l , us,l , as,l ] .                                                    specified side and price level; any unmatched cancellation
+   Each feature vector is projected into the model hidden                                        quantity is recorded but does not alter other levels. The engine
+dimension through a linear layer. To encode the structural                                       therefore enforces price priority across levels, but does not
+identity of each LOB entry, we add two types of learnable                                        model order identifiers or FIFO priority within a level. After
+embeddings: a side embedding for the bid/ask side and a                                          every event, the best quotes and mid-price are updated.
+level embedding for the depth level. Thus, the input token for
+side s and level l is given by                                                                   Model Hyperparameters
+                                    (0)
+                                                                                                 Our final hyperparameters are shown in Table 3.
+                                hs,l = Wlob zs,l + eside
+                                                    s    + elevel
+                                                            l     .                        (7)
+                                                                                                                    Evaluation Details
+This factorized design distinguishes the 2 × 10 = 20 LOB
+positions while sharing statistical structure across sides and                                   Scaling Law
+depth levels. We also add a projected global market-state                                        Held-out validation and bootstrap uncertainty. We as-
+vector, including normalized spread, time since the open,                                        sessed the predictive validity of scaling law using the com-
+and return from the open, to all LOB tokens.                                                     plete 5 × 4 grid of 20 observed losses, comprising five model
+         Model    Size   Hidden FFN Layers Heads                     Return distributions. For the distributional diagnostics in
+         tiny    10M       128     512      3        4
+                                                                     Figures 5 and 5a of the main paper, we compare the log-
+         small 25M         256    1024      6        4               return distributions obtained from empirical market trajecto-
+         base    75M       512    2048     8        8                ries with those generated by M3, the Zero-Intelligence model
+         large 366M       1024    4096     16       16               (ZI), and the Compound Hawkes Process model (Hawkes).
+         xlarge 1.27B     2048    5504     20       16               Each generated order sequence is replayed through the same
+                                                                     matching engine to obtain its corresponding mid-price tra-
+Table 3: Transformer hyperparameters for each model scale.           jectory.
+All configurations use a vocabulary size of 32,768 and untied
+                                                                     Compared market simulators. Let an order event be rep-
+input/output embeddings.
+                                                                     resented as xi = (∆ti , ai , si , di , vi ) , where ∆ti is the inter-
+                                                                     event time, ai is the add/delete action, si is the order side, di
+                                                                     is the price depth relative to the prevailing mid-price, and vi
+sizes (9.66M, 24.99M, 74.75M, 366.06M, and 1.27B pa-                 is the order volume.
+rameters) and four training-token budgets (1B, 3B, 10B, and             The ZI baseline assumes that successive events are in-
+31.9B tokens). For each leave-one-model-size-out fold, we            dependent and that the event attributes are sampled from
+jointly removed all four observations corresponding to one           calibrated marginal distributions. Its event distribution is fac-
+model size, refitted the quation to the remaining 16 obser-          torized as
+vations using the same Huber objective on log-loss residu-
+als (δ = 10−3 ), and predicted the four held-out losses. We                    pZI (xi ) = p(ai ) p(si ) p(∆ti ) p(di ) p(vi ).       (10)
+define the signed relative error as 100(L      b − L)/L and re-
+                                                                     The action and side are sampled from categorical distribu-
+port its absolute value averaged over the four token budgets         tions estimated from their empirical frequencies:
+as the fold MAPE. The MAPEs for held-out sizes 9.66M,
+24.99M, 74.75M, 366.06M, and 1.27B were 1.14%, 0.40%,                             ai ∼ Cat(π a ) ,         si ∼ Cat(π s ) .           (11)
+0.56%, 0.70%, and 0.53%, respectively, giving an overall
+mean absolute relative error of 0.66% across the 20 held-            The inter-event time and order volume are modeled using
+out predictions. The endpoint folds constitute extrapolation         exponential distributions,
+tests, whereas the three interior folds test interpolation. In the
+                                                                                  ∆ti ∼ Exp(λt ),           vi ∼ Exp(λv ),            (12)
+strict upper-extrapolation setting, fitting only models up to
+366.06M predicted the held-out 1.27B runs with a MAPE of             while the price-depth distribution is represented by a Gaus-
+0.53% and a maximum absolute relative error of 1.12%. At             sian mixture:
+token budgets of 1B, 3B, 10B, and 31.9B, the corresponding
+                                                                                      Qd
+signed errors were +1.12%, −0.11%, −0.27%, and +0.60%.                                X
+                                                                                            ωq N di ; µq , σq2 ,
+                                                                                                              
+                                                                           p(di ) =                                   Qd = 5.         (13)
+   To quantify finite-sample uncertainty, we additionally per-
+                                                                                      q=1
+formed a fixed-design residual bootstrap with 2,000 repli-
+cates. Specifically, after fitting the equation to all 20 observa-   Consequently, ZI matches the unconditional frequencies and
+tions, we computed and centered the log-loss residuals ϵi =          marginal distributions of order attributes but does not model
+log Li − log L  b i . For each replicate, residuals were sampled     temporal dependence or endogenous clustering in the order
+with replacement and pseudo-observations were generated              flow.
+as L∗i = L b i exp(ϵ∗ ) at the original (Ni , Di ) design points.
+                       i                                                The Compound Hawkes Process baseline introduces tem-
+The same Huber objective was then refitted to each pseudo-           poral dependence through mutually exciting event intensities.
+dataset. Percentile intervals were obtained directly from            Events are divided into four types:
+the resulting parameter distributions. The 90% bootstrap
+confidence intervals were α = 0.379 [0.281, 0.485], β =                      {buy-delete, buy-add, sell-delete, sell-add}.
+0.312 [0.211, 0.423], and E = 5.370 [5.065, 5.529]; the cor-         Let ki ∈ {1, 2, 3, 4} denote the type of event i, and let
+responding 95% intervals were α = 0.379 [0.259, 0.510],              Ht denote the event history before time t. The conditional
+β = 0.312 [0.193, 0.456], and E = 5.370 [4.972, 5.562].              intensity of type k is
+These intervals quantify residual uncertainty conditional on
+the observed (N, D) grid and the assumed scaling-law form;                                              Qh
+                                                                                                      4 X
+                                                                                                      X                      X
+they do not capture run-to-run training stochasticity because                 λk (t | Ht ) = µk +                αkjq βq
+only one loss observation is available at each configuration.                                          j=1 q=1                (j)
+                                                                                                                           n: tn <t
+                                                                                                                                      (14)
+
+                                                                                                  exp −βq (t − t(j)
+                                                                                                                    
+                                                                                                                n ) ,
+Stylized Facts
+                                                                     where µk is the background intensity, αkjq controls the ex-
+For a time horizon ∆, let mt denote the mid-price and define         citation from source type j to target type k, and βq deter-
+the log return as rt,∆ = log mm t+∆
+                                 t
+                                    . We compute this quantity       mines the decay rate of the q-th exponential kernel. We use
+for both empirical trajectories and generated trajectories over      Qh = 4 temporal scales, parameterized by the half-lives
+multiple aggregation horizons.                                       τq ∈ {0.05, 0.5, 5, 60} s, βq = log  2
+                                                                                                        τq . The price-depth and
+volume marks are conditioned on the sampled event type. In        where
+particular, the type-specific mark distributions take the form
+                                                                           Ndown (k) = #{Ybt,k = Down, rt,k < 0},               (19)
+                         Qd
+                                                                            Nup (k) = #{Ybt,k = Up, rt,k > 0},                  (20)
+                         X
+                                                2
+                                                  
+      p(di | ki = k) =         ωkq N di ; µkq , σkq ,     (15)
+                         q=1
+                                                                  and
+and                                                                           Ntail (k) = #{Ybt,k ∈ {Down, Up}}.                (21)
+                   vi | ki = k ∼ Exp(λv,k ).               (16)   This metric measures whether prompts assigned to the pre-
+The Hawkes model therefore captures event clustering and          dicted return tails subsequently move in the corresponding
+cross-excitation between different order types, while retain-     direction. It should be interpreted as a predictive ranking
+ing a parametric structure for the event intensities and marks.   diagnostic rather than as the performance of an executable
+   As reported in Panel A of Table 1, M3 achieves the smallest    trading strategy.
+Wasserstein distance at all four return horizons and the small-
+est K–S statistic at 10, 30, and 60 seconds. At the 120-second    Confusion matrices. The sign confusion matrix retains
+horizon, ZI obtains a smaller K–S statistic, whereas M3 con-      only the predicted Up and Down groups and compares them
+tinues to achieve the smallest Wasserstein distance. Overall,     with the sign of the observed return. Realized zero returns are
+these results indicate that M3 more closely reproduces the        excluded from the positive and negative sign columns. The
+empirical log-return distribution across the evaluated time       tercile confusion matrix compares the predicted and realized
+scales.                                                           Down, Flat, and Up labels.
+                                                                     The matrices in Figure 6(b,c) are reported for the LOB-
+Mid-price Prediction                                              conditioned model at the 3-minute horizon. Raw counts are
+During long-horizon simulation, we maintain a rolling au-         normalized within each predicted-label row. An uninforma-
+toregressive context. The LOB prefix is retained throughout       tive sign prediction corresponds to approximately 50% in
+the rollout, while only the most recent order-event tokens are    each row of the sign matrix, whereas an uninformative ter-
+kept when the event history exceeds the maximum context           cile ranking corresponds to approximately one third in each
+length.                                                           row of the tercile matrix.
+   For each prompt at time t and prediction horizon k ∈
+{0.5, 1, 3, 5} minutes, we compute generated and realized         Volatility Prediction
+horizon log returns in basis points. Let mt denote the prompt     For each prompt, we generate S future mid-price trajectories
+mid-price, m b t+k the ensemble generated mid-price at hori-      and resample each trajectory on a one-second previous-tick
+zon k, and mobst+k the mid-price of the held-out market path.
+                                                                               (s)
+                                                                  grid. Let mtj denote the resampled mid-price of generated
+The corresponding returns are                                     trajectory s at grid point tj . Its realized variance over forecast
+             rbt,k = 104 (log m
+                              b t+k − log mt ) ,                  horizon k is
+                                                          (17)                         Jk 
+                       4
+             rt,k = 10 log mobs
+                                             
+                                t+k − log mt .
+                                                                                                                       2
+                                                                                (s)                 (s)          (s)
+                                                                                       X
+                                                                             RVt,k =          log mtj − log mtj−1           .   (22)
+For both generated and observed paths, we use the mid-                                 j=1
+price observation closest to the target horizon and retain a
+prompt only when the absolute time mismatch is within the         We use the Monte Carlo average
+evaluation tolerance.                                                                             S
+                                                                                       c t,k = 1       (s)
+                                                                                                 X
+LOB ablation. We compare the LOB-conditioned model                                     RV            RVt,k                      (23)
+                                                                                               S s=1
+with two baselines: an otherwise matched model that does not
+receive the initial LOB prefix, and DeepLOB, a supervised
+                                                                  as the model forecast of future realized variance.
+discriminative baseline for mid-price movement prediction.
+                                                                     Prompts are sorted into five equal-sized bins according
+All models are evaluated on the same prompts and prediction
+horizons. Figure 6(a) reports their tail directional accuracy,    to RV
+                                                                      c t,k . For each forecast quintile, we report the mean
+together with a 50% naive directional benchmark.                  and median realized volatility of the corresponding held-out
+                                                                  future paths. Specifically, letting RVobs
+                                                                                                         t,k denote the realized
+Tercile labels and tail accuracy. At each horizon, prompts        variance of the observed future path, we compute
+are ranked by their predicted returns rbt,k . The bottom, mid-                                       q
+dle, and top thirds define the predicted Down, Flat, and Up
+                                                                                     Volobs
+                                                                                        t,k = 10
+                                                                                                   4
+                                                                                                       RVobs
+                                                                                                          t,k ,             (24)
+groups, respectively. Realized Down, Flat, and Up labels are
+constructed independently by ranking the observed returns
+rt,k .                                                            where the factor 104 expresses volatility in basis points.
+   Tail directional accuracy evaluates only the two extreme          An uninformative forecast would yield a nearly flat rela-
+predicted groups:                                                 tionship between forecast quintiles and subsequent realized
+                                                                  volatility. By contrast, an informative conditional volatility
+                            Ndown (k) + Nup (k)                   forecast should produce increasing realized volatility from
+            Acctail (k) =                       ,         (18)    Q1 to Q5.
+                                 Ntail (k)
+Directional Stress Testing                                          Impact normalization and aggregation. For each in-
+We use directional stress testing to evaluate whether the simu-     tervention path, impact is computed relative to the same
+lator produces economically consistent price responses under        prompt’s baseline terminal return at T = 300 seconds.
+                                                                         s
+controlled order-flow imbalance. For each sampled contin-           Let ri,o (T ) = log(msi,o (T )/mi (0)) denote the terminal log
+uation, we construct buy- and sell-stressed replays from the        return for prompt i, rollout o, and scenario s. We define
+same initial limit-order-book state. Under buy stress, the mul-     direction-adjusted impact as
+tiplicity of each buy-side add event is set to m ∈ {5, 10, 20},      buy    buy
+while sell-side events are left unchanged. Sell stress is defined   Ii,o = ri,o (T ) − r̄ibase (T ),   sell
+                                                                                                      Ii,o                    sell
+                                                                                                            = r̄ibase (T ) − ri,o  (T ).
+symmetrically by increasing the multiplicity of sell-side add                                                                      (28)
+events and leaving buy-side events unchanged.                       Positive values therefore indicate price movement in the in-
+   All stressed event streams are processed by the same limit-      tended economic direction for both buy and sell meta-orders.
+order-book matching engine as the unmodified replay. Let               We normalize impact by the same security-day realized
+   (s)                                                              volatility σi,d and normalize size by the same security-day
+Mt denote the mid-price in scenario s, and let M0 be the            daily volume Vi,d . The main figure uses executed quantity
+initial mid-price. We report cumulative mid-price log returns       Qexec , because aggressive child orders may execute only
+in basis points,                                                    partially; a target-quantity version is reported as a robust-
+                                                                    ness check. The plotted points are bin-level medians. Specif-
+                                               
+                (s)                (s)
+               rt = 104 log Mt − log M0 .                    (25)   ically, rollouts are first averaged within each prompt-side-
+For each prompt and stress scenario, Monte Carlo rollouts are       participation cell, and the resulting prompt-level values are
+first averaged within the prompt. The reported trajectory is        then summarized by their median within each side and partic-
+then the cross-prompt mean of these prompt-level averages,          ipation bin. This avoids taking logarithms of noisy individual
+and confidence bands are computed across prompts. This              impacts and makes the fitted curve less sensitive to outlier
+replay-based diagnostic isolates the mechanical response of         prompts.
+the order book to directional order-flow pressure.
+
+TWAP Market Impact
+We evaluate market impact using a TWAP meta-order proto-
+col. For a participation rate ρ, the target meta-order size for
+security-day (i, d) is
+                          Q = ρVi,d ,                       (26)
+where Vi,d is the same security-day daily trading volume.
+The target quantity is rounded to the nearest lot. We use the
+participation grid
+   ρ ∈ {0.0010, 0.0015, 0.0020, 0.0025, 0.0030, 0.0035,
+         0.0040, 0.0050, 0.0075, 0.0085, 0.0100}.
+                                                      (27)
+The experiment uses 64 liquidity-matched prompt windows
+selected by daily trading volume. For each prompt, partici-
+pation rate, and side, we generate four rollouts.
+TWAP execution. Each meta-order is executed over a 300
+second horizon and split into N = 20 child orders, arriv-
+ing at 15, 30, . . . , 300 seconds. At each child-order time, the
+simulator prices the intervention from the current simulated
+book. A buy child order is submitted as an aggressive limit
+order at the current best ask plus 10 ticks, while a sell child
+order is submitted at the current best bid minus 10 ticks.
+Closed-loop feedback. After a child order is submitted, it
+is processed by the same limit-order-book matching engine
+used for generated background orders. The resulting event is
+encoded into the discrete order-token representation and ap-
+pended to the autoregressive context. Subsequent generated
+orders therefore condition on the realized intervention his-
+tory. This distinguishes the protocol from static intervention
+replay, where intervention orders are constructed in advance
+from the initial book and are not fed back into the model
+state.
+

@@ -1,0 +1,19 @@
+# Local Python environment
+.venv/
+
+# Large model checkpoints
+*.pt
+
+# Presentation files not intended for this repository
+*.pptx
+*.ppt
+
+# Python cache and generated files
+__pycache__/
+*.py[cod]
+
+# Generated inspection output
+*.inspect.ndjson
+
+# Local build artifacts and dependencies
+tmp/
