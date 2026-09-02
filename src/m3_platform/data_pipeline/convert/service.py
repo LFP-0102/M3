@@ -21,7 +21,17 @@ def prepare_dataset(
     if source_format == "parquet":
         from .parquet import ParquetConverter
         return ParquetConverter().convert(source_root, output_root, days=days, codes=codes, overwrite=force)
-    raise ValueError("wind_csv preparation is exposed through its CLI adapter; use M3Pipeline.run_prepare")
+    if source_format == "wind_csv":
+        from .wind_csv import main as wind_main
+        import json
+        argv = ["--source-root", str(source_root), "--days", *(days or []), "--codes", *(codes or []), "--output", str(output_root)]
+        if force:
+            argv.append("--overwrite")
+        wind_main(argv)
+        payload = json.loads((Path(output_root) / "manifest.json").read_text(encoding="utf-8"))
+        payload.setdefault("event_mode", "proxy_events")
+        return DatasetManifest.from_dict(payload)
+    raise ValueError(f"unsupported source format: {source_format}")
 
 
 def convert(source_format: str, argv: list[str] | None = None) -> None:

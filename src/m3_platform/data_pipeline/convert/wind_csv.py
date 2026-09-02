@@ -31,6 +31,8 @@ import argparse
 import csv
 import json
 import math
+import shutil
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -295,9 +297,14 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     codes = load_codes(args.constituents, args.codes)
+    final_output = args.output
+    staging_output = None
+    if args.strict_fail:
+        staging_output = Path(tempfile.mkdtemp(prefix=f".{final_output.name}.", dir=str(final_output.parent)))
+        args.output = staging_output
     args.output.mkdir(parents=True, exist_ok=True)
     manifest: dict = {
-        "schema_version": "m3.legacy_npz.v1",
+        "legacy_npz": True,
         "paper_encoding": PAPER_ENCODING,
         "event_mode": "proxy_events",
         "semantic_notes": "SZSE proxy stream: adds from 逐笔委托 types 0/1; cancels from 逐笔成交 code C linked by exchange order sequence.",
@@ -358,26 +365,18 @@ def main(argv: list[str] | None = None) -> None:
             )
     failures = [s for s in manifest["shards"] if s.get("status") in {"missing_source", "no_open_price", "empty", "non_finite"}]
     if args.strict_fail and failures:
-        import shutil
-        if args.output.exists():
-            shutil.rmtree(args.output)
+        if staging_output is not None:
+            shutil.rmtree(staging_output, ignore_errors=True)
         raise RuntimeError("preparation failed for required partitions: " + ", ".join(f"{s.get('day')}/{s.get('code')} ({s.get('status')})" for s in failures))
-    records = []
-    for shard in manifest["shards"]:
-        if shard.get("status") in {"ok", "skipped_existing"}:
-            p = args.output / shard.get("output", f"{shard['day']}/{shard['code']}/events.npz")
-            if p.exists():
-                records.append(PartitionRecord(path=p.relative_to(args.output).as_posix(), size=p.stat().st_size))
-    if records:
-        manifest["partitions"] = [r.model_dump(exclude_none=True) for r in records]
-        manifest["dataset_content_hash"] = compute_dataset_content_hash(args.output, records)
-        canonical = dict(manifest)
-        canonical.pop("manifest_hash", None)
-        canonical.pop("dataset_content_hash", None)
-        import hashlib
-        manifest["manifest_hash"] = hashlib.sha256(json.dumps(canonical, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
     (args.output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"output": str(args.output), "shards": manifest["shards"]}, ensure_ascii=False, indent=2))
+    if staging_output is not None:
+        if final_output.exists():
+            if not args.overwrite:
+                shutil.rmtree(staging_output, ignore_errors=True)
+                raise FileExistsError(f"output exists (use --overwrite): {final_output}")
+            shutil.rmtree(final_output)
+        staging_output.replace(final_output)
 
 
 if __name__ == "__main__":

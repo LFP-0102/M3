@@ -27,3 +27,14 @@
 1. 当前虚拟环境未安装 `pyarrow`，Parquet 集成测试只验证了收集与跳过逻辑；服务器/CI 需安装 Parquet 可选依赖后重跑。
 2. Wind CSV 严格失败路径会删除本次输出目录以保证不留下“成功 manifest”；请勿把输出目录与其他制品混用。
 3. `prepare_dataset(..., source_format="wind_csv")` 保留由 pipeline CLI 调用的旧适配入口，通用函数暂只直接实现 Parquet 分支。
+
+## Review fixes
+
+- Wind CSV manifests are explicitly marked `legacy_npz: true`; legacy audit/schema behavior remains intact.
+- Strict Wind CSV preparation now uses a temporary sibling directory and atomic rename. Existing output is left untouched when validation fails or overwrite is not enabled.
+- `prepare_dataset` now dispatches both `wind_csv` and `parquet` through their registered/authoritative converters.
+
+Additional verification:
+
+- `\.venv\Scripts\python.exe -m pytest tests/test_prepare_missing_source.py tests/test_prepare_validation.py tests/test_prepare_service.py -q` — `4 passed`.
+- `\.venv\Scripts\python.exe -m pytest tests/test_prepare_parquet.py tests/test_prepare_missing_source.py tests/test_prepare_service.py tests/test_prepare_validation.py tests/test_cli.py -q` — `17 passed, 1 skipped` (`pyarrow` unavailable).
