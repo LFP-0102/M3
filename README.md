@@ -15,8 +15,8 @@ M3 市场微观结构生成式基础模型的小规模复现代码，按企业�
 - `qa/`：GPU 等值验证脚本 + 演示素材
 - `docs/`：论文资料、数据说明（`DATASET_GUIDE.md`）、CLI 文档（`CLI_COMMANDS.md`）、计划和审计报告
 - `scripts/train_server.sh`：服务器 torchrun 训练包装
-- `data/`、`notebooks/`、`presentations/`、`tmp/`：数据 / notebook / PPT / 临时文件
-- `20240102/`、`20240103/`：尚未迁移的其余原始 Wind 数据，保持只读
+- `data/raw/`：由交付方提供的原始 Wind CSV（不随仓库分发）；`data/processed/`、`data/tokenized/`：生成产物
+- `notebooks/`、`presentations/`、`tmp/`：本地分析或临时目录，不属于代码交付
 
 ## 安装
 

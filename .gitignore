@@ -44,3 +44,8 @@ reverse_from_original.py
 
 # Internal agent planning ledger (not part of the release)
 .superpowers/
+
+# Optional reference material and local analysis (not runtime dependencies)
+docs/paper/
+docs/research/
+notebooks/
