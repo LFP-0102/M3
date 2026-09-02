@@ -11,7 +11,7 @@ AR_MODEL_VERSION = 1
 @dataclass
 class OrderARConfig:
     version: int = AR_MODEL_VERSION
-    codebook_size: int = 8192
+    codebook_size: int = 32768
     num_special_tokens: int = 3
 
     hidden_size: int = 512
@@ -25,6 +25,7 @@ class OrderARConfig:
     attention_dropout: float = 0.0
     initializer_range: float = 0.02
     tie_word_embeddings: bool = False
+    gradient_checkpointing: bool = False
 
     pad_token_id: int | None = None
     bos_token_id: int | None = None
@@ -156,6 +157,7 @@ class OrderARConfig:
             "attention_dropout": float(self.attention_dropout),
             "initializer_range": float(self.initializer_range),
             "tie_word_embeddings": bool(self.tie_word_embeddings),
+            "gradient_checkpointing": bool(self.gradient_checkpointing),
             "pad_token_id": None if self.pad_token_id is None else int(self.pad_token_id),
             "bos_token_id": None if self.bos_token_id is None else int(self.bos_token_id),
             "eos_token_id": None if self.eos_token_id is None else int(self.eos_token_id),
@@ -176,7 +178,7 @@ class OrderARConfig:
     def from_dict(cls, payload: tp.Mapping[str, tp.Any]) -> "OrderARConfig":
         return cls(
             version=int(payload.get("version", AR_MODEL_VERSION)),
-            codebook_size=int(payload.get("codebook_size", 8192)),
+            codebook_size=int(payload.get("codebook_size", 32768)),
             num_special_tokens=int(payload.get("num_special_tokens", 3)),
             hidden_size=int(payload.get("hidden_size", 512)),
             intermediate_size=int(payload.get("intermediate_size", 2048)),
@@ -193,6 +195,7 @@ class OrderARConfig:
             attention_dropout=float(payload.get("attention_dropout", 0.0)),
             initializer_range=float(payload.get("initializer_range", 0.02)),
             tie_word_embeddings=bool(payload.get("tie_word_embeddings", False)),
+            gradient_checkpointing=bool(payload.get("gradient_checkpointing", False)),
             pad_token_id=(
                 None if payload.get("pad_token_id") is None else int(payload["pad_token_id"])
             ),
@@ -219,7 +222,7 @@ class OrderARConfig:
 
 
 MODEL_CONFIGS: dict[str, dict[str, int]] = {
-    # Parameter counts below assume codebook_size=16384, num_special_tokens=3,
+    # Parameter counts below assume codebook_size=32768, num_special_tokens=3,
     # untied input/output embeddings, and the n_params_approx formula above.
     # tiny: 4.98M params
     "tiny": {

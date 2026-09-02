@@ -1,15 +1,15 @@
 # M3 项目
 
 M3 市场微观结构生成式基础模型的小规模复现代码，按企业级工程结构组织：核心逻辑在
-`src/m3_platform` 平台包中，`model/vq_order_model`（作者 released 包）逐字节不动、随
-wheel 一起安装，通过 `m3-*` 命令驱动。
+`src/m3_platform` 平台包中，`model/vq_order_model` 基于作者 released 包做了分布式训练
+所需的最小补丁，随 wheel 一起安装；差异清单见 [`model/README.md`](model/README.md)。
 
 ## 目录
 
 - `src/m3_platform/`：平台包（common / runtime_config / data_pipeline /
   data_validation / model_train / model_eval / cli）
 - `configs/small_repro.json`：默认小规模复现配置（值与原 `repro/configs` 一致）
-- `model/`：模型源码、训练模块、模型测试（含 `vq_order_model`，不修改）
+- `model/`：模型源码、训练模块、模型测试（含 `vq_order_model` 及最小工程补丁）
 - `tests/`：迁移后的测试（pytest / unittest 兼容）
 - `golden/`：迁移前冻结的确定性产物，用作等值验证对照（见 `golden/README.md`）
 - `qa/`：GPU 等值验证脚本 + 演示素材

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import typing as tp
 from pathlib import Path
 
 import numpy as np
@@ -195,26 +196,33 @@ def main(argv: list[str] | None = None) -> None:
     if not shard_paths:
         raise FileNotFoundError(f"no shards matched {args.shards}")
 
-    shards: list[dict[str, np.ndarray]] = []
-    shard_names: list[str] = []
-    for path in shard_paths:
+    # Keep only lightweight references in memory.  Full event/Lob arrays are
+    # loaded one shard at a time during rollout so large test sets do not cause
+    # evaluation to scale linearly with the number of shards.
+    shard_refs: list[dict[str, tp.Any]] = []
+
+    def _load_shard(path: Path) -> dict[str, np.ndarray]:
         if path.suffix.lower() == ".parquet":
             payload = next(ParquetDatasetReader(path.parent).iter_shards([path.name]))
-            shards.append({
+            return {
                 "events": np.asarray(payload["events"], dtype=np.float32),
                 "lob": np.asarray(payload["lob"], dtype=np.float32),
                 "initial_state": np.asarray(payload["initial_state"], dtype=np.float32),
-            })
-        else:
-            with np.load(path, allow_pickle=False) as payload:
-                shards.append(
-                    {
-                        "events": np.asarray(payload["events"], dtype=np.float32),
-                        "lob": np.asarray(payload["lob"], dtype=np.float32),
-                        "initial_state": np.asarray(payload["initial_state"], dtype=np.float32),
-                    }
-                )
-        shard_names.append(f"{path.parent.name}/{path.parent.parent.name}")
+            }
+        with np.load(path, allow_pickle=False) as payload:
+            return {
+                "events": np.asarray(payload["events"], dtype=np.float32),
+                "lob": np.asarray(payload["lob"], dtype=np.float32),
+                "initial_state": np.asarray(payload["initial_state"], dtype=np.float32),
+            }
+
+    for path in shard_paths:
+        probe = _load_shard(path)
+        shard_refs.append({
+            "path": path,
+            "name": f"{path.parent.name}/{path.parent.parent.name}",
+            "length": len(probe["events"]),
+        })
 
     clip_path = args.feature_clip or (args.ar_checkpoint.parent / "feature_clip.npz")
     if clip_path.exists():
@@ -222,8 +230,6 @@ def main(argv: list[str] | None = None) -> None:
             lower, upper = np.asarray(stats["lower"]), np.asarray(stats["upper"])
         if lower.shape[0] != 3:
             raise ValueError(f"feature clip must contain 3 repro features, got {lower.shape[0]}; provide a mapped clip file")
-        for shard in shards:
-            shard["events"] = clip_event_features(shard["events"], lower, upper)
         print(f"[eval] applied train feature clip from {clip_path}")
     else:
         print(f"[eval][warn] feature clip {clip_path} not found; encoding unclipped events (may mismatch training)")
@@ -247,9 +253,10 @@ def main(argv: list[str] | None = None) -> None:
 
     span = args.prompt_tokens + args.gen_tokens
     windows: list[tuple[int, int]] = []  # (shard_index, start)
-    per_shard = max(1, int(np.ceil(args.num_windows / max(1, len(shards)))))
-    for shard_index, (shard, name) in enumerate(zip(shards, shard_names)):
-        length = len(shard["events"])
+    per_shard = max(1, int(np.ceil(args.num_windows / max(1, len(shard_refs)))))
+    for shard_index, ref in enumerate(shard_refs):
+        length = int(ref["length"])
+        name = str(ref["name"])
         if length < span + 32:
             print(f"[eval] skipping {name}: only {length} events")
             continue
@@ -259,19 +266,23 @@ def main(argv: list[str] | None = None) -> None:
     # Round-robin selection keeps the requested total exact when possible and
     # avoids silently returning floor(num_windows / num_shards) per shard.
     if len(windows) > args.num_windows:
-        by_shard = {index: [item for item in windows if item[0] == index] for index in range(len(shards))}
+        by_shard = {index: [item for item in windows if item[0] == index] for index in range(len(shard_refs))}
         selected: list[tuple[int, int]] = []
         while len(selected) < args.num_windows and any(by_shard.values()):
-            for index in range(len(shards)):
+            for index in range(len(shard_refs)):
                 if by_shard[index] and len(selected) < args.num_windows:
                     selected.append(by_shard[index].pop(0))
         windows = selected
 
     reports = []
     for index, (shard_index, start) in enumerate(windows):
-        name = shard_names[shard_index]
+        ref = shard_refs[shard_index]
+        name = str(ref["name"])
+        shard = _load_shard(ref["path"])
+        if clip_path.exists():
+            shard["events"] = clip_event_features(shard["events"], lower, upper)
         print(f"[eval] window {index + 1}/{len(windows)}: {name} @ {start}")
-        report = evaluate_window(rollout, bundle, shards[shard_index], start, args.prompt_tokens, args.gen_tokens, args.device)
+        report = evaluate_window(rollout, bundle, shard, start, args.prompt_tokens, args.gen_tokens, args.device)
         report["shard"] = name
         reports.append(report)
 

@@ -36,6 +36,7 @@ PY
 if [[ -n "$EXPECTED" && "$EXPECTED" != "$NPROC" && "${ALLOW_WORLD_SIZE_CHANGE:-0}" != "1" ]]; then
   echo "nproc=$NPROC does not match configured expected_world_size=$EXPECTED" >&2; exit 2
 fi
+if [[ -z "$MASTER_PORT" && -n "${SLURM_JOB_ID:-}" ]]; then MASTER_PORT=$((20000 + SLURM_JOB_ID % 20000)); fi
 if [[ -z "$MASTER_PORT" ]]; then MASTER_PORT=$(python - <<'PY'
 import socket
 s=socket.socket(); s.bind(('',0)); print(s.getsockname()[1]); s.close()

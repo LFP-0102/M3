@@ -178,10 +178,20 @@ class OrderARWithLobPrefix(nn.Module):
         )
 
 
+def _enable_gradient_checkpointing(model: nn.Module) -> None:
+    backbone = model.llama if hasattr(model, "llama") else model
+    backbone.gradient_checkpointing_enable()
+    backbone.config.use_cache = False
+
+
 def build_order_ar_model_with_lob(config: OrderARConfig) -> nn.Module:
     if bool(config.use_lob_prefix):
-        return OrderARWithLobPrefix(config)
-    return build_order_ar_model(config)
+        model = OrderARWithLobPrefix(config)
+    else:
+        model = build_order_ar_model(config)
+    if bool(config.gradient_checkpointing):
+        _enable_gradient_checkpointing(model)
+    return model
 
 
 def validate_input_ids(input_ids: torch.Tensor, *, vocab_size: int) -> None:

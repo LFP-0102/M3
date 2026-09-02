@@ -53,7 +53,7 @@ class Tokenizer2Config:
     max_seq_len: int = 4096
 
     latent_dim: int = 128
-    codebook_size: int = 8192
+    codebook_size: int = 32768
     vq_decay: float = 0.99
     vq_kmeans_init: bool = True
     vq_kmeans_iters: int = 10
@@ -182,7 +182,7 @@ class Tokenizer2Config:
             dropout=float(payload.get("dropout", 0.1)),
             max_seq_len=int(payload.get("max_seq_len", 4096)),
             latent_dim=int(payload.get("latent_dim", 128)),
-            codebook_size=int(payload.get("codebook_size", 8192)),
+            codebook_size=int(payload.get("codebook_size", 32768)),
             vq_decay=float(payload.get("vq_decay", 0.99)),
             vq_kmeans_init=bool(payload.get("vq_kmeans_init", True)),
             vq_kmeans_iters=int(payload.get("vq_kmeans_iters", 10)),

@@ -1,0 +1,39 @@
+{
+  "output_root": "repro/outputs/small_repro",
+  "prepare": {
+    "source_root": "data/raw",
+    "days": ["20240102", "20240103"],
+    "codes": ["000001.SZ", "000002.SZ", "000333.SZ"],
+    "max_events_per_shard": 20000,
+    "sessions": "both",
+    "gap_policy": "reset",
+    "price_scale": 10000.0
+  },
+  "splits": {
+    "train": ["20240102"],
+    "val": ["20240103"],
+    "test": ["20240103"]
+  },
+  "train": {
+    "tokenizer_checkpoint": "model/tokenizer/base/best.pt",
+    "released_ar_checkpoint": "model/base/best.pt",
+    "model_size": "tiny",
+    "window_size": 1024,
+    "stride": 256,
+    "batch_size": 8,
+    "tokenizer_steps": 1500,
+    "tokenizer_batch_size": 8,
+    "tokenizer_epochs": 54,
+    "ar_steps": 150,
+    "ar_epochs": 12,
+    "lr": 0.0003,
+    "seed": 2026
+  },
+  "evaluate": {
+    "num_windows": 8,
+    "prompt_tokens": 256,
+    "gen_tokens": 512,
+    "temperature": 1.0,
+    "seed": 2026
+  }
+}

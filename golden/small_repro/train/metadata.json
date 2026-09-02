@@ -1,0 +1,21 @@
+{
+  "mode": "released_baseline",
+  "tokenizer_checkpoint": "C:\\Users\\刘赋平\\Desktop\\M3\\model\\tokenizer\\base\\best.pt",
+  "ar_checkpoint": "C:\\Users\\刘赋平\\Desktop\\M3\\model\\base\\best.pt",
+  "train_shards": [
+    "repro\\outputs\\small_repro\\shards\\20240102\\000001.SZ\\events.npz",
+    "repro\\outputs\\small_repro\\shards\\20240102\\000002.SZ\\events.npz",
+    "repro\\outputs\\small_repro\\shards\\20240102\\000333.SZ\\events.npz"
+  ],
+  "val_shards": [
+    "repro\\outputs\\small_repro\\shards\\20240103\\000001.SZ\\events.npz",
+    "repro\\outputs\\small_repro\\shards\\20240103\\000002.SZ\\events.npz",
+    "repro\\outputs\\small_repro\\shards\\20240103\\000333.SZ\\events.npz"
+  ],
+  "tokenizer_steps": 0,
+  "ar_steps": 0,
+  "model_size": "base",
+  "window_size": 1024,
+  "stride": 256,
+  "seed": 2026
+}

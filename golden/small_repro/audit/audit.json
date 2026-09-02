@@ -1,0 +1,383 @@
+{
+  "manifest": "repro\\outputs\\small_repro\\shards\\manifest.json",
+  "event_mode": "proxy_events",
+  "shards": [
+    {
+      "path": "repro\\outputs\\small_repro\\shards\\20240102\\000001.SZ\\events.npz",
+      "event_mode": "proxy_events",
+      "events": 20000,
+      "shapes": {
+        "events": [
+          20000,
+          5
+        ],
+        "lob": [
+          20000,
+          2,
+          10,
+          2
+        ],
+        "initial_state": [
+          20000,
+          6
+        ]
+      },
+      "finite": {
+        "events": true,
+        "lob": true,
+        "initial_state": true,
+        "times": true
+      },
+      "time": {
+        "min": 0.0,
+        "p50": 0.029999999329447746,
+        "p95": 0.30000001192092896,
+        "p99": 0.5299999713897705,
+        "max": 1.3300000429153442
+      },
+      "lob": {
+        "valid_shape": true,
+        "positive_best_ask_rate": 1.0,
+        "positive_best_bid_rate": 1.0,
+        "positive_price_rate": 1.0
+      },
+      "events_summary": {
+        "add_fraction": 0.8315,
+        "cancel_fraction": 0.1685,
+        "buy_fraction_among_adds": 0.5315694808959961
+      },
+      "flags": {
+        "constant_mid": false,
+        "non_finite": false,
+        "empty": false,
+        "short_for_window": false
+      },
+      "semantic_notes": "Prepared SZSE-derived stream; cancellations are linked from trade code C and must be revalidated for other vendors/exchanges.",
+      "timestamps": {
+        "count": 20000,
+        "monotonic": true,
+        "gap_max_seconds": 1.3300000000017462
+      },
+      "feature_clip": {
+        "path": "repro\\outputs\\small_repro\\train\\feature_clip.npz",
+        "outside_count": 1711,
+        "outside_rate": 0.028516666666666666
+      }
+    },
+    {
+      "path": "repro\\outputs\\small_repro\\shards\\20240102\\000002.SZ\\events.npz",
+      "event_mode": "proxy_events",
+      "events": 20000,
+      "shapes": {
+        "events": [
+          20000,
+          5
+        ],
+        "lob": [
+          20000,
+          2,
+          10,
+          2
+        ],
+        "initial_state": [
+          20000,
+          6
+        ]
+      },
+      "finite": {
+        "events": true,
+        "lob": true,
+        "initial_state": true,
+        "times": true
+      },
+      "time": {
+        "min": 0.0,
+        "p50": 0.029999999329447746,
+        "p95": 0.36000001430511475,
+        "p99": 0.6800000071525574,
+        "max": 2.2200000286102295
+      },
+      "lob": {
+        "valid_shape": true,
+        "positive_best_ask_rate": 1.0,
+        "positive_best_bid_rate": 1.0,
+        "positive_price_rate": 1.0
+      },
+      "events_summary": {
+        "add_fraction": 0.86995,
+        "cancel_fraction": 0.13005,
+        "buy_fraction_among_adds": 0.5925053358078003
+      },
+      "flags": {
+        "constant_mid": false,
+        "non_finite": false,
+        "empty": false,
+        "short_for_window": false
+      },
+      "semantic_notes": "Prepared SZSE-derived stream; cancellations are linked from trade code C and must be revalidated for other vendors/exchanges.",
+      "timestamps": {
+        "count": 20000,
+        "monotonic": true,
+        "gap_max_seconds": 2.220000000001164
+      },
+      "feature_clip": {
+        "path": "repro\\outputs\\small_repro\\train\\feature_clip.npz",
+        "outside_count": 409,
+        "outside_rate": 0.006816666666666667
+      }
+    },
+    {
+      "path": "repro\\outputs\\small_repro\\shards\\20240102\\000333.SZ\\events.npz",
+      "event_mode": "proxy_events",
+      "events": 20000,
+      "shapes": {
+        "events": [
+          20000,
+          5
+        ],
+        "lob": [
+          20000,
+          2,
+          10,
+          2
+        ],
+        "initial_state": [
+          20000,
+          6
+        ]
+      },
+      "finite": {
+        "events": true,
+        "lob": true,
+        "initial_state": true,
+        "times": true
+      },
+      "time": {
+        "min": 0.0,
+        "p50": 0.029999999329447746,
+        "p95": 0.41999998688697815,
+        "p99": 0.7601000070571899,
+        "max": 1.75
+      },
+      "lob": {
+        "valid_shape": true,
+        "positive_best_ask_rate": 1.0,
+        "positive_best_bid_rate": 1.0,
+        "positive_price_rate": 1.0
+      },
+      "events_summary": {
+        "add_fraction": 0.8263,
+        "cancel_fraction": 0.1737,
+        "buy_fraction_among_adds": 0.47488805651664734
+      },
+      "flags": {
+        "constant_mid": false,
+        "non_finite": false,
+        "empty": false,
+        "short_for_window": false
+      },
+      "semantic_notes": "Prepared SZSE-derived stream; cancellations are linked from trade code C and must be revalidated for other vendors/exchanges.",
+      "timestamps": {
+        "count": 20000,
+        "monotonic": true,
+        "gap_max_seconds": 1.75
+      },
+      "feature_clip": {
+        "path": "repro\\outputs\\small_repro\\train\\feature_clip.npz",
+        "outside_count": 68,
+        "outside_rate": 0.0011333333333333334
+      }
+    },
+    {
+      "path": "repro\\outputs\\small_repro\\shards\\20240103\\000001.SZ\\events.npz",
+      "event_mode": "proxy_events",
+      "events": 20000,
+      "shapes": {
+        "events": [
+          20000,
+          5
+        ],
+        "lob": [
+          20000,
+          2,
+          10,
+          2
+        ],
+        "initial_state": [
+          20000,
+          6
+        ]
+      },
+      "finite": {
+        "events": true,
+        "lob": true,
+        "initial_state": true,
+        "times": true
+      },
+      "time": {
+        "min": 0.0,
+        "p50": 0.029999999329447746,
+        "p95": 0.2800000011920929,
+        "p99": 0.47999998927116394,
+        "max": 1.409999966621399
+      },
+      "lob": {
+        "valid_shape": true,
+        "positive_best_ask_rate": 1.0,
+        "positive_best_bid_rate": 1.0,
+        "positive_price_rate": 1.0
+      },
+      "events_summary": {
+        "add_fraction": 0.83335,
+        "cancel_fraction": 0.16665,
+        "buy_fraction_among_adds": 0.6148676872253418
+      },
+      "flags": {
+        "constant_mid": false,
+        "non_finite": false,
+        "empty": false,
+        "short_for_window": false
+      },
+      "semantic_notes": "Prepared SZSE-derived stream; cancellations are linked from trade code C and must be revalidated for other vendors/exchanges.",
+      "timestamps": {
+        "count": 20000,
+        "monotonic": true,
+        "gap_max_seconds": 1.4099999999962165
+      },
+      "feature_clip": {
+        "path": "repro\\outputs\\small_repro\\train\\feature_clip.npz",
+        "outside_count": 1316,
+        "outside_rate": 0.021933333333333332
+      }
+    },
+    {
+      "path": "repro\\outputs\\small_repro\\shards\\20240103\\000002.SZ\\events.npz",
+      "event_mode": "proxy_events",
+      "events": 20000,
+      "shapes": {
+        "events": [
+          20000,
+          5
+        ],
+        "lob": [
+          20000,
+          2,
+          10,
+          2
+        ],
+        "initial_state": [
+          20000,
+          6
+        ]
+      },
+      "finite": {
+        "events": true,
+        "lob": true,
+        "initial_state": true,
+        "times": true
+      },
+      "time": {
+        "min": 0.0,
+        "p50": 0.029999999329447746,
+        "p95": 0.3400000035762787,
+        "p99": 0.5899999737739563,
+        "max": 1.6299999952316284
+      },
+      "lob": {
+        "valid_shape": true,
+        "positive_best_ask_rate": 1.0,
+        "positive_best_bid_rate": 1.0,
+        "positive_price_rate": 1.0
+      },
+      "events_summary": {
+        "add_fraction": 0.85385,
+        "cancel_fraction": 0.14615,
+        "buy_fraction_among_adds": 0.5031328797340393
+      },
+      "flags": {
+        "constant_mid": false,
+        "non_finite": false,
+        "empty": false,
+        "short_for_window": false
+      },
+      "semantic_notes": "Prepared SZSE-derived stream; cancellations are linked from trade code C and must be revalidated for other vendors/exchanges.",
+      "timestamps": {
+        "count": 20000,
+        "monotonic": true,
+        "gap_max_seconds": 1.6299999999973807
+      },
+      "feature_clip": {
+        "path": "repro\\outputs\\small_repro\\train\\feature_clip.npz",
+        "outside_count": 354,
+        "outside_rate": 0.0059
+      }
+    },
+    {
+      "path": "repro\\outputs\\small_repro\\shards\\20240103\\000333.SZ\\events.npz",
+      "event_mode": "proxy_events",
+      "events": 20000,
+      "shapes": {
+        "events": [
+          20000,
+          5
+        ],
+        "lob": [
+          20000,
+          2,
+          10,
+          2
+        ],
+        "initial_state": [
+          20000,
+          6
+        ]
+      },
+      "finite": {
+        "events": true,
+        "lob": true,
+        "initial_state": true,
+        "times": true
+      },
+      "time": {
+        "min": 0.0,
+        "p50": 0.029999999329447746,
+        "p95": 0.3499999940395355,
+        "p99": 0.6499999761581421,
+        "max": 2.0
+      },
+      "lob": {
+        "valid_shape": true,
+        "positive_best_ask_rate": 1.0,
+        "positive_best_bid_rate": 1.0,
+        "positive_price_rate": 1.0
+      },
+      "events_summary": {
+        "add_fraction": 0.82835,
+        "cancel_fraction": 0.17165,
+        "buy_fraction_among_adds": 0.42693305015563965
+      },
+      "flags": {
+        "constant_mid": false,
+        "non_finite": false,
+        "empty": false,
+        "short_for_window": false
+      },
+      "semantic_notes": "Prepared SZSE-derived stream; cancellations are linked from trade code C and must be revalidated for other vendors/exchanges.",
+      "timestamps": {
+        "count": 20000,
+        "monotonic": true,
+        "gap_max_seconds": 2.0
+      },
+      "feature_clip": {
+        "path": "repro\\outputs\\small_repro\\train\\feature_clip.npz",
+        "outside_count": 39,
+        "outside_rate": 0.00065
+      }
+    }
+  ],
+  "summary": {
+    "shards": 6,
+    "ok": 6,
+    "degraded": 0
+  }
+}

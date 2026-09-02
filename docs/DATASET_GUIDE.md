@@ -71,6 +71,9 @@ BUY=0/SELL=1 的常量，`replay_paper_events` 在引擎边界做转换（见
 `prepare` 的 skip-existing 只检查目标 `events.npz` 是否存在，不校验源 CSV；源缺失时
 标记 `missing_source` 而不是静默跳过。
 
+直接调用底层 `prepare_dataset("wind_csv", ...)` 时不会自动继承 CLI/pipeline 的全部严格
+交付校验；企业交付应统一使用 `m3-prepare` 或 `m3-run`，并在训练前执行 `m3-validate`。
+
 ## 数据校验（m3-validate）
 
 对 `shards` 每个分片运行注册表 check（`m3_platform.data_validation.registry`，装饰器

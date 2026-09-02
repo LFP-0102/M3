@@ -1,0 +1,247 @@
+{
+  "paper_encoding": {
+    "format": "paper_m3_v1",
+    "features": [
+      "relative_open_price",
+      "log_volume",
+      "delta_time_seconds",
+      "action",
+      "side"
+    ],
+    "action": {
+      "1": "add",
+      "0": "cancel"
+    },
+    "side": {
+      "1": "bid",
+      "0": "ask"
+    },
+    "price_anchor": "daily open price (yuan)",
+    "lob_side_order": [
+      "ask",
+      "bid"
+    ],
+    "units": {
+      "price": "yuan",
+      "volume": "shares",
+      "delta_time": "seconds"
+    }
+  },
+  "event_mode": "proxy_events",
+  "semantic_notes": "SZSE proxy stream: adds from 逐笔委托 types 0/1; cancels from 逐笔成交 code C linked by exchange order sequence.",
+  "source_root": "C:\\Users\\刘赋平\\Desktop\\M3\\data\\raw",
+  "days": [
+    "20240102",
+    "20240103"
+  ],
+  "codes": [
+    "000001.SZ",
+    "000002.SZ",
+    "000333.SZ"
+  ],
+  "sessions": "both",
+  "gap_policy": "reset",
+  "price_scale": 10000.0,
+  "raw_source_read_only": true,
+  "cancel_linkage": "逐笔成交 成交代码'C' -> 逐笔委托 交易所委托号 (see repro/wind_io.py)",
+  "shards": [
+    {
+      "day": "20240102",
+      "code": "000001.SZ",
+      "status": "ok",
+      "events": 20000,
+      "open_price": 9.39,
+      "audit": {
+        "order_rows": 90789,
+        "adds_kept": 16630,
+        "adds_skipped_type": 1,
+        "adds_skipped_price_volume": 34,
+        "cancel_rows": 3370,
+        "cancels_kept": 3370,
+        "cancels_unmatched": 0,
+        "cancels_zero_volume": 0,
+        "dropped_out_of_session": 5914,
+        "delta_time_seconds": {
+          "p50": 0.029999999329447746,
+          "p95": 0.30000001192092896,
+          "p99": 0.5299999713897705,
+          "max": 1.3300000429153442
+        },
+        "relative_open_price": {
+          "p0.5": -0.10010649263858795,
+          "p99.5": 0.10010649263858795,
+          "min": -0.10010649263858795,
+          "max": 0.10010649263858795
+        },
+        "add_fraction": 0.8315,
+        "buy_fraction_among_adds": 0.5315694808959961
+      },
+      "output": "repro\\outputs\\small_repro\\shards\\20240102\\000001.SZ\\events.npz"
+    },
+    {
+      "day": "20240102",
+      "code": "000002.SZ",
+      "status": "ok",
+      "events": 20000,
+      "open_price": 10.44,
+      "audit": {
+        "order_rows": 90475,
+        "adds_kept": 17399,
+        "adds_skipped_type": 3,
+        "adds_skipped_price_volume": 37,
+        "cancel_rows": 2601,
+        "cancels_kept": 2601,
+        "cancels_unmatched": 0,
+        "cancels_zero_volume": 0,
+        "dropped_out_of_session": 3023,
+        "delta_time_seconds": {
+          "p50": 0.029999999329447746,
+          "p95": 0.36000001430511475,
+          "p99": 0.6800000071525574,
+          "max": 2.2200000286102295
+        },
+        "relative_open_price": {
+          "p0.5": -0.09770114719867706,
+          "p99.5": 0.10249042510986328,
+          "min": -0.09865900129079819,
+          "max": 0.10249042510986328
+        },
+        "add_fraction": 0.86995,
+        "buy_fraction_among_adds": 0.5925053358078003
+      },
+      "output": "repro\\outputs\\small_repro\\shards\\20240102\\000002.SZ\\events.npz"
+    },
+    {
+      "day": "20240102",
+      "code": "000333.SZ",
+      "status": "ok",
+      "events": 20000,
+      "open_price": 54.63,
+      "audit": {
+        "order_rows": 71858,
+        "adds_kept": 16526,
+        "adds_skipped_type": 4,
+        "adds_skipped_price_volume": 45,
+        "cancel_rows": 3475,
+        "cancels_kept": 3474,
+        "cancels_unmatched": 1,
+        "cancels_zero_volume": 0,
+        "dropped_out_of_session": 1727,
+        "delta_time_seconds": {
+          "p50": 0.029999999329447746,
+          "p95": 0.41999998688697815,
+          "p99": 0.7601000070571899,
+          "max": 1.75
+        },
+        "relative_open_price": {
+          "p0.5": -0.036614496260881424,
+          "p99.5": 0.0800018236041069,
+          "min": -0.9816950559616089,
+          "max": 0.0999450832605362
+        },
+        "add_fraction": 0.8263,
+        "buy_fraction_among_adds": 0.47488805651664734
+      },
+      "output": "repro\\outputs\\small_repro\\shards\\20240102\\000333.SZ\\events.npz"
+    },
+    {
+      "day": "20240103",
+      "code": "000001.SZ",
+      "status": "ok",
+      "events": 20000,
+      "open_price": 9.19,
+      "audit": {
+        "order_rows": 70675,
+        "adds_kept": 16667,
+        "adds_skipped_type": 2,
+        "adds_skipped_price_volume": 3,
+        "cancel_rows": 3333,
+        "cancels_kept": 3333,
+        "cancels_unmatched": 0,
+        "cancels_zero_volume": 0,
+        "dropped_out_of_session": 5726,
+        "delta_time_seconds": {
+          "p50": 0.029999999329447746,
+          "p95": 0.2800000011920929,
+          "p99": 0.47999998927116394,
+          "max": 1.409999966621399
+        },
+        "relative_open_price": {
+          "p0.5": -0.09793253242969513,
+          "p99.5": 0.10228509455919266,
+          "min": -0.09793253242969513,
+          "max": 0.10228509455919266
+        },
+        "add_fraction": 0.83335,
+        "buy_fraction_among_adds": 0.6148676872253418
+      },
+      "output": "repro\\outputs\\small_repro\\shards\\20240103\\000001.SZ\\events.npz"
+    },
+    {
+      "day": "20240103",
+      "code": "000002.SZ",
+      "status": "ok",
+      "events": 20000,
+      "open_price": 10.15,
+      "audit": {
+        "order_rows": 86010,
+        "adds_kept": 17077,
+        "adds_skipped_type": 4,
+        "adds_skipped_price_volume": 4,
+        "cancel_rows": 2923,
+        "cancels_kept": 2923,
+        "cancels_unmatched": 0,
+        "cancels_zero_volume": 0,
+        "dropped_out_of_session": 3601,
+        "delta_time_seconds": {
+          "p50": 0.029999999329447746,
+          "p95": 0.3400000035762787,
+          "p99": 0.5899999737739563,
+          "max": 1.6299999952316284
+        },
+        "relative_open_price": {
+          "p0.5": -0.0995073914527893,
+          "p99.5": 0.10049261152744293,
+          "min": -0.0995073914527893,
+          "max": 0.10049261152744293
+        },
+        "add_fraction": 0.85385,
+        "buy_fraction_among_adds": 0.5031328797340393
+      },
+      "output": "repro\\outputs\\small_repro\\shards\\20240103\\000002.SZ\\events.npz"
+    },
+    {
+      "day": "20240103",
+      "code": "000333.SZ",
+      "status": "ok",
+      "events": 20000,
+      "open_price": 54.59,
+      "audit": {
+        "order_rows": 77791,
+        "adds_kept": 16567,
+        "adds_skipped_type": 2,
+        "adds_skipped_price_volume": 7,
+        "cancel_rows": 3433,
+        "cancels_kept": 3433,
+        "cancels_unmatched": 0,
+        "cancels_zero_volume": 0,
+        "dropped_out_of_session": 1510,
+        "delta_time_seconds": {
+          "p50": 0.029999999329447746,
+          "p95": 0.3499999940395355,
+          "p99": 0.6499999761581421,
+          "max": 2.0
+        },
+        "relative_open_price": {
+          "p0.5": -0.03187397122383118,
+          "p99.5": 0.07620809972286224,
+          "min": -0.9816816449165344,
+          "max": 0.09946876764297485
+        },
+        "add_fraction": 0.82835,
+        "buy_fraction_among_adds": 0.42693305015563965
+      },
+      "output": "repro\\outputs\\small_repro\\shards\\20240103\\000333.SZ\\events.npz"
+    }
+  ]
+}

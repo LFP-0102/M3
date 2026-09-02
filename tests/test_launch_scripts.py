@@ -43,5 +43,8 @@ def test_slurm_wrapper_forwards_resources(tmp_path):
     assert result.returncode == 0, result.stderr
     args = (tmp_path / "args").read_text().splitlines()
     assert "--gres=gpu:4" in args and "--partition=gpu" in args
-    assert "--ntasks-per-node=4" in args
+    # The sbatch template runs `srun --ntasks-per-node=1` and torchrun spawns
+    # all local ranks inside that single task, so requesting more tasks per
+    # node than nodes would over-allocate GPUs.
+    assert "--ntasks-per-node=1" in args
     assert "--config" in args and "--foo" in args

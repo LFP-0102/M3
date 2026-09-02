@@ -213,17 +213,31 @@ def train_autoregressive(
     accum_counter = 0
     last_saved_step = -1
 
+    def _collective_cursor() -> dict[str, tp.Any] | None:
+        """Gather every rank's cursor before a rank-zero checkpoint write."""
+        if not (use_distributed and dist.is_available() and dist.is_initialized()):
+            return data_cursor
+        gathered: list[dict[str, tp.Any] | None] = [None for _ in range(world_size)]
+        dist.all_gather_object(gathered, data_cursor)
+        return {i: value for i, value in enumerate(gathered)}
+
+    def _sync_save_decision(local_improved: bool) -> bool:
+        """Make checkpoint branch decisions identical on every rank."""
+        if not (use_distributed and dist.is_available() and dist.is_initialized()):
+            return local_improved
+        backend = dist.get_backend()
+        decision_device = target if backend == "nccl" else torch.device("cpu")
+        decision = torch.tensor([1 if local_improved else 0], device=decision_device, dtype=torch.int64)
+        dist.broadcast(decision, src=0)
+        return bool(decision.item())
+
     def _maybe_save_latest(step: int, metrics: dict[str, float], *, force: bool = False) -> None:
         nonlocal last_saved_step
         if checkpoint_path is None or step == last_saved_step:
             return
         if not force and save_every is not None and step % int(save_every) != 0:
             return
-        cursor_for_save = data_cursor
-        if use_distributed and dist.is_available() and dist.is_initialized():
-            gathered: list[dict[str, tp.Any] | None] = [None for _ in range(world_size)]
-            dist.all_gather_object(gathered, data_cursor)
-            cursor_for_save = {i: value for i, value in enumerate(gathered)}
+        cursor_for_save = _collective_cursor()
         # Keep cadence state aligned across ranks; otherwise rank zero could
         # skip the next gather while another rank still enters it.
         last_saved_step = step
@@ -292,12 +306,12 @@ def train_autoregressive(
                 val_metrics = _evaluate_autoregressive(model, config, validation_dataloader, target)
                 metrics = {**metrics, **{f"val_{k}": v for k, v in val_metrics.items()}}
                 if best_checkpoint_path is not None:
-                    if val_metrics["loss"] < best_val_loss:
-                        if rank == 0:
-                            best_val_loss = val_metrics["loss"]
+                    improved = _sync_save_decision(val_metrics["loss"] < best_val_loss)
+                    if improved:
+                        best_val_loss = val_metrics["loss"]
                         checkpoint_metadata = dict(metadata)
                         checkpoint_metadata["current_month"] = current_month or checkpoint_metadata.get("current_month")
-                        cursor_for_save = {rank: data_cursor} if use_distributed else data_cursor
+                        cursor_for_save = _collective_cursor()
                         _save_ar_checkpoint(
                             model, best_checkpoint_path, optimizer, steps, metrics, scheduler=scheduler,
                             data_cursor=cursor_for_save, epoch=epoch_index, metadata=checkpoint_metadata,
@@ -315,7 +329,7 @@ def train_autoregressive(
     if history:
         _maybe_save_latest(steps, history[-1], force=True)
     if monthly_checkpoint_path is not None:
-        cursor_for_save = {rank: data_cursor} if use_distributed else data_cursor
+        cursor_for_save = _collective_cursor()
         _save_ar_checkpoint(
             model, monthly_checkpoint_path, optimizer, steps, history[-1] if history else {},
             scheduler=scheduler, data_cursor=cursor_for_save, epoch=epoch_index, metadata=metadata,

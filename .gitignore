@@ -18,3 +18,29 @@ __pycache__/
 
 # Local build artifacts and dependencies
 tmp/
+
+# External datasets and generated run artifacts
+data/raw/
+data/processed/
+data/tokenized/
+data/train_out/
+_smoke_out/
+_wheel_test/
+.tmp_wheel/
+_release_wheel/
+
+# Temporary document/slide inspection artifacts
+all_text.txt
+formula_candidates.txt
+shape10.xml
+temp_clipboard_montage.jpg
+diag*.png
+careful_fix_four_pages.py
+convert_formulas.py
+fix_omml_structure.py
+inspect_ppt.py
+dump_shape.py
+reverse_from_original.py
+
+# Internal agent planning ledger (not part of the release)
+.superpowers/
