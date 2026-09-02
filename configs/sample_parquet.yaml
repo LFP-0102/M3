@@ -1,0 +1,44 @@
+# Portable full-data template. Every data/checkpoint path is supplied by the
+# operator; no repository-local dataset is required.
+output_root: ${M3_OUTPUT_ROOT}/m3-sample
+
+data:
+  dataset_root: ${M3_DATA_ROOT}
+  manifest: ${M3_DATA_ROOT}/manifest.json
+  source_format: parquet
+  event_mode: strict_events
+
+splits:
+  strategy: time
+  train: ["20240101"]
+  val: ["20240102"]
+  test: ["20240103"]
+
+distributed:
+  backend: auto
+  expected_world_size: 1
+  allow_world_size_change: false
+  output_policy: rank0
+
+prepare:
+  source_format: parquet
+  dataset_root: ${M3_DATA_ROOT}
+  source_root: ${M3_DATA_ROOT}
+  days: ["20240101", "20240102", "20240103"]
+
+train:
+  model_size: tiny
+  window_size: 128
+  stride: 64
+  batch_size: 2
+  tokenizer_steps: 0
+  ar_steps: 2
+  ar_epochs: 1
+  seed: 2026
+
+evaluate:
+  num_windows: 2
+  prompt_tokens: 16
+  gen_tokens: 16
+  temperature: 1.0
+  seed: 2026

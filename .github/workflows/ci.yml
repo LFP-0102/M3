@@ -1,0 +1,72 @@
+name: m3-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  fresh-install:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Build wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel
+      - name: Install wheel and runtime dependencies
+        run: |
+          python -m pip install dist/m3_platform-*.whl pytest
+      - name: CLI import/help smoke
+        run: |
+          m3-run --help
+          m3-prepare --help
+          m3-tokenize --help
+          m3-train --help
+          m3-evaluate --help
+          m3-validate --help
+          m3-report --help
+      - name: Sample Parquet prepare and validate
+        env:
+          M3_DATA_ROOT: ${{ runner.temp }}/m3-sample-input
+          M3_OUTPUT_ROOT: ${{ runner.temp }}/m3-sample-output
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          import numpy as np
+          import pyarrow as pa
+          import pyarrow.parquet as pq
+          root = Path(__import__('os').environ['M3_DATA_ROOT'])
+          part = root / 'events' / 'day=20240101' / 'code=000001.SZ' / 'part-000.parquet'
+          part.parent.mkdir(parents=True, exist_ok=True)
+          n = 2
+          table = pa.table({
+              'relative_open_price': pa.array(np.zeros(n, dtype='float32')),
+              'log_volume': pa.array(np.ones(n, dtype='float32')),
+              'delta_time_seconds': pa.array(np.ones(n, dtype='float32')),
+              'action': pa.array(np.ones(n, dtype='float32')),
+              'side': pa.array(np.zeros(n, dtype='float32')),
+              'times': pa.array(np.arange(n, dtype='int64')),
+              'lob': pa.array([list(np.zeros(40, dtype='float32')) for _ in range(n)]),
+              'initial_state': pa.array([list(np.zeros(6, dtype='float32')) for _ in range(n)]),
+          })
+          pq.write_table(table, part)
+          (root / 'manifest.json').write_text(json.dumps({
+              'schema_version': 'm3.parquet.v1', 'event_mode': 'strict_events',
+              'partitions': [], 'source': {'format': 'parquet'}
+          }))
+          PY
+          m3-prepare --config configs/sample_parquet.yaml \
+            --source-format parquet --dataset-root "$M3_DATA_ROOT" \
+            --days 20240101 --codes 000001.SZ \
+            --output-root "$M3_OUTPUT_ROOT/m3-sample" --force
+          m3-validate --config configs/sample_parquet.yaml \
+            --output-root "$M3_OUTPUT_ROOT/m3-sample"
+      - name: CPU tests
+        run: python -m pytest tests -q

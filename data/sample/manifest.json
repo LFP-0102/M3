@@ -1,0 +1,14 @@
+{
+  "schema_version": "m3.parquet.v1",
+  "event_mode": "strict_events",
+  "paper_encoding": {
+    "action": {"add": 1, "cancel": 0},
+    "side": {"buy": 1, "sell": 0},
+    "lob_side_order": ["ask", "bid"]
+  },
+  "partitions": [],
+  "source": {
+    "format": "parquet",
+    "note": "Template only; replace partitions with customer-provided files."
+  }
+}

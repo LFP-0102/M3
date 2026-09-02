@@ -1,0 +1,65 @@
+# M3 — Market Microstructure Generative Foundation Model 企业级工程化包
+# 参照 XJTU-ODPlatform 的打包/入口惯例,但按本项目实际裁剪。
+# 核心纪律: model/vq_order_model(作者 released 包)逐字节不动,
+# 由 hatchling force-include 装成顶级 vq_order_model 包。
+
+[build-system]
+requires = ["hatchling>=1.30.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "m3-platform"
+dynamic = ["version"]
+description = "M3 (Zhang et al. 2026): A State-Event Generative Foundation Model for Market Microstructure Dynamics — enterprise reproduction platform"
+keywords = ["market-microstructure", "order-flow", "generative", "VQ-VAE", "autoregressive"]
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "numpy",
+    "torch>=2.0.0",
+    "transformers",
+    "tqdm",
+    "einops",
+    "vector-quantize-pytorch",
+    "pydantic>=2.0",
+    "PyYAML",
+    "colorlog>=6.0",
+    # Canonical full-data format; production installs must not silently fall
+    # back to the legacy NPZ reader.
+    "pyarrow>=14.0",
+]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14.0"]
+
+[project.scripts]
+m3-run = "m3_platform.cli.run:main"
+m3-prepare = "m3_platform.cli.prepare:main"
+m3-tokenize = "m3_platform.cli.tokenize:main"
+m3-train = "m3_platform.cli.train:main"
+m3-evaluate = "m3_platform.cli.evaluate:main"
+m3-validate = "m3_platform.cli.validate:main"
+m3-gen-config = "m3_platform.cli.gen_config:main"
+m3-report = "m3_platform.cli.report:main"
+
+[tool.hatch.version]
+path = "src/m3_platform/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/m3_platform"]
+
+[tool.hatch.build.force-include]
+"model/vq_order_model" = "vq_order_model"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "model/tests"]
+pythonpath = ["src", "model"]
+addopts = ["-v", "--tb=short"]
