@@ -48,7 +48,7 @@ m3-run --config configs/small_repro.json --stage prepare train evaluate audit re
 常用子命令（完整清单见 `docs/CLI_COMMANDS.md`）：
 
 ```text
-m3-prepare   数据准备（Wind CSV -> 分片）
+m3-prepare   数据准备（Wind CSV / Parquet / CSV / Excel / JSONL -> canonical 分片）
 m3-tokenize  离线 tokenize（流式训练前置）
 m3-train     训练（流式 / 内存 / released baseline 三模式）
 m3-evaluate  生成 + 评估 rollout
