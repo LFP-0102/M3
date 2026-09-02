@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import tempfile
 from pathlib import Path
 from typing import Sequence
 
@@ -59,28 +60,44 @@ class ParquetConverter:
         if mode not in {"strict_events", "proxy_events"}:
             raise PreparationError("Parquet manifest must declare event_mode as strict_events or proxy_events")
 
-        output_root.mkdir(parents=True, exist_ok=True)
+        output_root.parent.mkdir(parents=True, exist_ok=True)
+        staging_root = Path(tempfile.mkdtemp(prefix=f".{output_root.name}.", dir=str(output_root.parent)))
         records: list[PartitionRecord] = []
-        for src in selected:
-            rel = (Path("events") / src.relative_to(src_events)).as_posix()
-            dst = output_root / rel
-            if dst.exists() and not overwrite:
-                raise FileExistsError(f"output partition exists (use --force): {dst}")
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
-            # Read validates schema, fixed list lengths and aligned row counts.
-            list(ParquetDatasetReader(output_root).iter_shards([rel]))
-            records.append(PartitionRecord(path=rel, size=dst.stat().st_size, sha256=None))
-        content_hash = compute_dataset_content_hash(output_root, records)
-        manifest = DatasetManifest(
-            schema_version="m3.parquet.v1",
-            event_mode=mode,
-            paper_encoding=source_manifest.get("paper_encoding", {}),
-            partitions=records,
-            source={"format": "parquet", "source_root": str(source_root)},
-        )
-        payload = manifest.model_dump(mode="json", exclude_none=True)
-        payload["manifest_hash"] = manifest.manifest_hash()
-        payload["dataset_content_hash"] = content_hash
-        (output_root / "manifest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        errors: list[str] = []
+        try:
+            for src in selected:
+                rel = (Path("events") / src.relative_to(src_events)).as_posix()
+                dst = staging_root / rel
+                try:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src, dst)
+                    list(ParquetDatasetReader(staging_root).iter_shards([rel]))
+                    records.append(PartitionRecord(path=rel, size=dst.stat().st_size, sha256=None))
+                except Exception as exc:
+                    errors.append(f"{rel}: {exc}")
+            if errors:
+                raise PreparationError("invalid parquet partitions: " + "; ".join(errors))
+            content_hash = compute_dataset_content_hash(staging_root, records)
+            manifest = DatasetManifest(
+                schema_version="m3.parquet.v1",
+                event_mode=mode,
+                paper_encoding=source_manifest.get("paper_encoding", {}),
+                partitions=records,
+                source={"format": "parquet", "source_root": str(source_root)},
+            )
+            payload = manifest.model_dump(mode="json", exclude_none=True)
+            payload["manifest_hash"] = manifest.manifest_hash()
+            payload["dataset_content_hash"] = content_hash
+            (staging_root / "manifest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            if output_root.exists():
+                if not overwrite:
+                    raise PreparationError(f"output exists (use --force): {output_root}")
+                shutil.rmtree(output_root)
+            staging_root.replace(output_root)
+        except PreparationError:
+            shutil.rmtree(staging_root, ignore_errors=True)
+            raise
+        except Exception as exc:
+            shutil.rmtree(staging_root, ignore_errors=True)
+            raise PreparationError(str(exc)) from exc
         return manifest

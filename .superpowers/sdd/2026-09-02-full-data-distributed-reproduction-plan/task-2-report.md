@@ -45,3 +45,11 @@ Additional verification:
 - `M3Pipeline.run_prepare` wraps Wind CSV and Parquet adapter failures in `PreparationError`; CLI continues returning nonzero through `cli_entry`.
 - Aggregated missing-partition messages include every requested day/code pair.
 - Regression suite: `tests/test_preparation_error.py` plus preparation tests — `5 passed`.
+
+## Parquet atomicity and dispatch follow-up
+
+- Parquet conversion now stages all copied/validated shards and manifest in a temporary sibling directory, replacing the destination only after complete success.
+- Existing outputs remain untouched on validation errors or when overwrite is disabled; all destination/validation failures are exposed as `PreparationError`.
+- Invalid Parquet partitions are aggregated into one error message.
+- `prepare_dataset` accepts `constituents` and avoids emitting an empty `--codes` argument.
+- Verification: preparation/error/dispatch tests — `6 passed`.

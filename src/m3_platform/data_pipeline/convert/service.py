@@ -15,6 +15,7 @@ def prepare_dataset(
     *,
     days: Sequence[str] | None = None,
     codes: Sequence[str] | None = None,
+    constituents: Path | None = None,
     force: bool = False,
 ) -> DatasetManifest:
     """Prepare a dataset through the selected source adapter."""
@@ -24,7 +25,13 @@ def prepare_dataset(
     if source_format == "wind_csv":
         from .wind_csv import main as wind_main
         import json
-        argv = ["--source-root", str(source_root), "--days", *(days or []), "--codes", *(codes or []), "--output", str(output_root)]
+        argv = ["--source-root", str(source_root), "--days", *(days or []), "--output", str(output_root)]
+        if codes:
+            argv += ["--codes", *codes]
+        elif constituents:
+            argv += ["--constituents", str(constituents)]
+        else:
+            raise ValueError("wind_csv preparation requires codes or constituents")
         if force:
             argv.append("--overwrite")
         wind_main(argv)
