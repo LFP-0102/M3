@@ -1,0 +1,282 @@
+"""Config-driven pipeline driver (migrated from ``repro/run_all.py``).
+
+Stage order and guards are replicated exactly: prepare -> tokenize (only when
+both tokenize and train are requested) -> train -> evaluate (skipped when
+``evaluation.json`` exists unless forced) -> audit (errors when the manifest is
+missing) -> report.  Each stage builds the same argv the legacy driver built and
+calls the service's own argparse as the single authoritative parser.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import time
+from pathlib import Path
+from typing import Optional
+
+from m3_platform.common.logging_utils import get_logger
+from m3_platform.common.paths import resolve
+from m3_platform.data_pipeline.convert.wind_csv import main as prepare_main
+from m3_platform.data_pipeline.convert.parquet import ParquetConverter
+from m3_platform.data_pipeline.split.strategies import by_days
+from m3_platform.data_pipeline.tokenize import main as tokenize_main
+from m3_platform.data_validation.service import run_audit as run_audit_service
+from m3_platform.model_eval.report import write_report
+from m3_platform.model_eval.service import main as evaluate_main
+from m3_platform.model_train.service import main as train_main
+from m3_platform.runtime_config.pipeline_config import M3Config
+
+logger = get_logger(logger_name="m3_platform.pipeline")
+
+DEFAULT_STAGES = ["prepare", "train", "evaluate", "audit", "report"]
+
+_NEW_TRAIN_FLAGS = [
+    ("grad_accum_steps", "grad-accum-steps"),
+    ("warmup_steps", "warmup-steps"),
+    ("lr_schedule", "lr-schedule"),
+    ("mixed_precision", "mixed-precision"),
+    ("save_every", "save-every"),
+    ("eval_every", "eval-every"),
+    ("shuffle_seed", "shuffle-seed"),
+    ("weight_decay", "weight-decay"),
+    ("num_gpus", "num-gpus"),
+    ("resume_path", "resume-path"),
+]
+
+
+def shard_paths(shard_root: Path, days: list[str]) -> list[str]:
+    return by_days(shard_root, days)
+
+
+class M3Pipeline:
+    def __init__(self, config: M3Config, output_root: Optional[Path] = None) -> None:
+        self.config = config
+        self.output_root = output_root if output_root is not None else resolve(config.output_root)
+
+    # -- prepare ------------------------------------------------------------
+    def run_prepare(self, force: bool) -> Path:
+        prep = self.config.prepare
+        if prep is None:
+            raise ValueError("prepare stage requested but config has no prepare section")
+        shard_root = self.output_root / "shards"
+        source_format = getattr(prep, "source_format", "wind_csv")
+        source_root = resolve(getattr(prep, "dataset_root", None) or prep.source_root)
+        if source_format == "parquet":
+            return self._run_parquet_prepare(source_root, shard_root, prep, force)
+        argv = [
+            "--source-root", str(source_root),
+            "--days", *prep.days,
+            "--output", str(shard_root),
+            "--sessions", prep.sessions,
+            "--gap-policy", prep.gap_policy,
+            "--price-scale", str(prep.price_scale),
+        ]
+        if prep.codes:
+            argv += ["--codes", *prep.codes]
+        if prep.constituents:
+            argv += ["--constituents", str(resolve(prep.constituents))]
+        if prep.max_events_per_shard:
+            argv += ["--max-events", str(prep.max_events_per_shard)]
+        if force:
+            argv.append("--overwrite")
+        argv.append("--strict-fail")
+        prepare_main(argv)
+        return shard_root
+
+    def _run_parquet_prepare(self, source_root: Path, shard_root: Path, prep, force: bool) -> Path:
+        ParquetConverter().convert(source_root, shard_root, days=prep.days, codes=prep.codes, overwrite=force)
+        return shard_root
+
+    # -- tokenize -----------------------------------------------------------
+    def run_tokenize(self, force: bool) -> Optional[Path]:
+        """Offline-tokenize prepared shards into window files for streaming training."""
+        cfg = self.config.tokenize
+        if not cfg:
+            return None
+        tokenizer = resolve(cfg.tokenizer_checkpoint)
+        if not tokenizer.exists():
+            raise FileNotFoundError(f"tokenizer checkpoint not found: {tokenizer}")
+        tokenized_root = self.output_root / "tokenized"
+        for split_name in ("train", "val"):
+            days = getattr(self.config.splits, split_name)
+            if not days:
+                continue
+            out = tokenized_root / split_name
+            argv = [
+                "--tokenizer", str(tokenizer),
+                "--shards", *shard_paths(self.output_root / "shards", days),
+                "--output", str(out),
+                "--window-size", str(cfg.window_size),
+                "--stride", str(cfg.stride),
+                "--batch-size", str(cfg.batch_size),
+                "--device", str(cfg.device),
+            ]
+            if force:
+                argv.append("--overwrite")
+            tokenize_main(argv)
+        return tokenized_root
+
+    # -- train --------------------------------------------------------------
+    def _append_new_flags(self, argv: list[str], cfg) -> None:
+        for key, flag in _NEW_TRAIN_FLAGS:
+            value = getattr(cfg, key, None)
+            if value is not None:
+                argv += [f"--{flag}", str(value)]
+        if cfg.gradient_checkpointing:
+            argv.append("--gradient-checkpointing")
+
+    def run_train(self) -> None:
+        cfg = self.config.train
+        if cfg is None:
+            raise ValueError("train stage requested but config has no train section")
+        splits = self.config.splits
+        shard_root = self.output_root / "shards"
+        train_dir = self.output_root / "train"
+
+        if cfg.tokenized_root:
+            train_dir.mkdir(parents=True, exist_ok=True)
+            train_root = resolve(cfg.tokenized_root)
+            if not train_root.exists():
+                raise FileNotFoundError(f"tokenized root not found: {train_root}; run the tokenize stage first")
+            argv = [
+                "--tokenized-root", str(train_root),
+                "--output-dir", str(train_dir),
+                "--model-size", cfg.model_size,
+                "--window-size", str(cfg.window_size),
+                "--batch-size", str(cfg.batch_size),
+                "--ar-steps", str(cfg.ar_steps),
+                "--ar-epochs", str(cfg.ar_epochs),
+                "--lr", str(cfg.lr),
+                "--seed", str(cfg.seed),
+            ]
+            if cfg.val_tokenized_root:
+                val_root = resolve(cfg.val_tokenized_root)
+                if val_root.exists():
+                    argv += ["--val-tokenized-root", str(val_root)]
+            self._append_new_flags(argv, cfg)
+            logger.info(f"[train] streaming from {train_root} ({cfg.model_size})")
+            train_main(argv)
+            return
+        if cfg.released_ar_checkpoint:
+            train_dir.mkdir(parents=True, exist_ok=True)
+            tokenizer_ref = resolve(cfg.tokenizer_checkpoint) if cfg.tokenizer_checkpoint else None
+            if tokenizer_ref and tokenizer_ref.exists():
+                import torch
+                tok_payload = torch.load(tokenizer_ref, map_location="cpu", weights_only=False)
+                clip = tok_payload.get("feature_clip")
+                if isinstance(clip, dict):
+                    import numpy as np
+                    order = list(clip.get("feature_order", []))
+                    wanted = ["relative_open_price", "log_volume", "delta_time_seconds"]
+                    indices = [order.index(name) for name in wanted]
+                    np.savez(train_dir / "feature_clip.npz", lower=np.asarray(clip["lower"], dtype=np.float32)[indices], upper=np.asarray(clip["upper"], dtype=np.float32)[indices])
+            released_ar = resolve(cfg.released_ar_checkpoint)
+            if not released_ar.exists():
+                raise FileNotFoundError(f"released AR checkpoint not found: {released_ar}")
+            shutil.copy2(released_ar, train_dir / "ar_best.pt")
+            shutil.copy2(released_ar, train_dir / "ar_latest.pt")
+            (train_dir / "metadata.json").write_text(json.dumps({
+                "mode": "released_baseline",
+                "tokenizer_checkpoint": str(tokenizer_ref) if tokenizer_ref else None,
+                "ar_checkpoint": str(released_ar),
+                "train_shards": [str(p) for p in shard_paths(self.output_root / "shards", splits.train)],
+                "val_shards": [str(p) for p in shard_paths(self.output_root / "shards", splits.val)],
+                "tokenizer_steps": 0,
+                "ar_steps": 0,
+                "model_size": "base",
+                "window_size": cfg.window_size,
+                "stride": cfg.stride,
+                "seed": cfg.seed,
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
+            (train_dir / "history.json").write_text(json.dumps({"tokenizer": [], "ar": []}, ensure_ascii=False, indent=2), encoding="utf-8")
+            logger.info(f"[train] reusing released AR checkpoint {released_ar}")
+            return
+        argv = [
+            "--train-shards", *shard_paths(shard_root, splits.train),
+            "--output-dir", str(train_dir),
+            "--model-size", cfg.model_size,
+            "--window-size", str(cfg.window_size),
+            "--stride", str(cfg.stride),
+            "--batch-size", str(cfg.batch_size),
+            "--tokenizer-steps", str(cfg.tokenizer_steps),
+            "--tokenizer-batch-size", str(cfg.tokenizer_batch_size),
+            "--tokenizer-epochs", str(cfg.tokenizer_epochs),
+            "--ar-steps", str(cfg.ar_steps),
+            "--ar-epochs", str(cfg.ar_epochs),
+            "--lr", str(cfg.lr),
+            "--seed", str(cfg.seed),
+        ]
+        if splits.val:
+            argv += ["--val-shards", *shard_paths(shard_root, splits.val)]
+        if cfg.tokenizer_checkpoint:
+            argv += ["--tokenizer-checkpoint", str(resolve(cfg.tokenizer_checkpoint))]
+        self._append_new_flags(argv, cfg)
+        train_main(argv)
+
+    # -- evaluate -----------------------------------------------------------
+    def run_evaluate(self) -> Path:
+        cfg = self.config.evaluate
+        if cfg is None:
+            raise ValueError("evaluate stage requested but config has no evaluate section")
+        splits = self.config.splits
+        shard_root = self.output_root / "shards"
+        eval_dir = self.output_root / "evaluation"
+        test_days = splits.test or splits.val
+        train = self.config.train
+        tokenizer_path = resolve(train.tokenizer_checkpoint) if train is not None and train.tokenizer_checkpoint else self.output_root / "train" / "tokenizer.pt"
+        argv = [
+            "--shards", *shard_paths(shard_root, test_days),
+            "--tokenizer", str(tokenizer_path),
+            "--ar-checkpoint", str(self.output_root / "train" / "ar_best.pt"),
+            "--output-dir", str(eval_dir),
+            "--num-windows", str(cfg.num_windows),
+            "--prompt-tokens", str(cfg.prompt_tokens),
+            "--gen-tokens", str(cfg.gen_tokens),
+            "--temperature", str(cfg.temperature),
+            "--seed", str(cfg.seed),
+        ]
+        evaluate_main(argv)
+        return eval_dir
+
+    # -- audit --------------------------------------------------------------
+    def run_audit(self) -> Path:
+        manifest_path = self.output_root / "shards" / "manifest.json"
+        if not manifest_path.exists():
+            raise FileNotFoundError(f"{manifest_path} missing; run the prepare stage first")
+        audit_dir = self.output_root / "audit"
+        run_audit_service(
+            manifest_path,
+            feature_clip=self.output_root / "train" / "feature_clip.npz",
+            audit_dir=audit_dir,
+        )
+        logger.info(f"[audit] {audit_dir / 'audit.json'}")
+        return audit_dir / "audit.json"
+
+    # -- report -------------------------------------------------------------
+    def write_report(self, elapsed_seconds: float) -> Path:
+        report_path = write_report(self.config.model_dump(), self.output_root, self.output_root / "evaluation", elapsed_seconds)
+        logger.info(f"[report] {report_path}")
+        return report_path
+
+    # -- run ----------------------------------------------------------------
+    def run(self, stages: Optional[list[str]] = None, *, force: bool = False) -> None:
+        started = time.time()
+        stage_set = set(stages if stages is not None else DEFAULT_STAGES)
+
+        if "prepare" in stage_set:
+            self.run_prepare(force=force)
+        if "tokenize" in stage_set and "train" in stage_set:
+            self.run_tokenize(force=force)
+        if "train" in stage_set:
+            self.run_train()
+        if "evaluate" in stage_set:
+            eval_dir = self.output_root / "evaluation"
+            if not (eval_dir / "evaluation.json").exists() or force:
+                self.run_evaluate()
+            else:
+                logger.info(f"[evaluate] {eval_dir / 'evaluation.json'} exists; skipping (use --force)")
+        if "audit" in stage_set:
+            self.run_audit()
+        if "report" in stage_set:
+            self.write_report(time.time() - started)
