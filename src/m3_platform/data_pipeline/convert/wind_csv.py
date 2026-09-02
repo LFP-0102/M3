@@ -334,15 +334,19 @@ def main(argv: list[str] | None = None) -> None:
                     count = int(existing["events"].shape[0])
                 manifest["shards"].append({"day": day, "code": code, "status": "skipped_existing", "events": count})
                 continue
-            result = build_events(
-                day,
-                code,
-                args.source_root,
-                price_scale=args.price_scale,
-                max_events=args.max_events,
-                sessions_key=args.sessions,
-                gap_policy=args.gap_policy,
-            )
+            try:
+                result = build_events(
+                    day,
+                    code,
+                    args.source_root,
+                    price_scale=args.price_scale,
+                    max_events=args.max_events,
+                    sessions_key=args.sessions,
+                    gap_policy=args.gap_policy,
+                )
+            except Exception as exc:
+                manifest["shards"].append({"day": day, "code": code, "status": "invalid_source", "error": str(exc)})
+                continue
             if result.get("status") != "ok":
                 manifest["shards"].append({k: v for k, v in result.items() if k not in {"events", "lob", "initial_state", "times"}})
                 continue
@@ -365,7 +369,7 @@ def main(argv: list[str] | None = None) -> None:
                     "output": str(destination),
                 }
             )
-    failures = [s for s in manifest["shards"] if s.get("status") in {"missing_source", "no_open_price", "empty", "non_finite"}]
+    failures = [s for s in manifest["shards"] if s.get("status") in {"missing_source", "no_open_price", "empty", "non_finite", "invalid_source"}]
     if args.strict_fail and failures:
         if staging_output is not None:
             shutil.rmtree(staging_output, ignore_errors=True)
@@ -373,12 +377,26 @@ def main(argv: list[str] | None = None) -> None:
     (args.output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"output": str(args.output), "shards": manifest["shards"]}, ensure_ascii=False, indent=2))
     if staging_output is not None:
-        if final_output.exists():
-            if not args.overwrite:
+        backup = None
+        try:
+            if final_output.exists():
+                if not args.overwrite:
+                    raise FileExistsError(f"output exists (use --overwrite): {final_output}")
+                backup = final_output.with_name(final_output.name + ".backup")
+                if backup.exists():
+                    shutil.rmtree(backup)
+                final_output.replace(backup)
+            staging_output.replace(final_output)
+            if backup is not None:
+                shutil.rmtree(backup, ignore_errors=True)
+        except Exception:
+            if final_output.exists() and final_output != staging_output:
+                shutil.rmtree(final_output, ignore_errors=True)
+            if backup is not None and backup.exists() and not final_output.exists():
+                backup.replace(final_output)
+            if staging_output.exists():
                 shutil.rmtree(staging_output, ignore_errors=True)
-                raise FileExistsError(f"output exists (use --overwrite): {final_output}")
-            shutil.rmtree(final_output)
-        staging_output.replace(final_output)
+            raise
 
 
 if __name__ == "__main__":

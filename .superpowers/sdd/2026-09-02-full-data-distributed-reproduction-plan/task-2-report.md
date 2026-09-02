@@ -53,3 +53,10 @@ Additional verification:
 - Invalid Parquet partitions are aggregated into one error message.
 - `prepare_dataset` accepts `constituents` and avoids emitting an empty `--codes` argument.
 - Verification: preparation/error/dispatch tests — `6 passed`.
+
+## Final Wind CSV failure-handling follow-up
+
+- Per-partition conversion/parser exceptions are captured as `invalid_source`, allowing all requested partitions to be processed and reported before raising aggregated `PreparationError`.
+- Strict overwrite uses a backup rename/swap; the previous valid output is restored if installation fails.
+- Added malformed-partition aggregation and overwrite-preservation regressions.
+- Verification: `tests/test_prepare_missing_source.py tests/test_prepare_validation.py tests/test_prepare_service.py tests/test_preparation_error.py` — `9 passed`.
