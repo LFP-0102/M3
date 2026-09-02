@@ -49,3 +49,4 @@ scripts/submit_slurm.sh --config configs/full_repro.yaml --gpus 8 --nodes 1
 
 确认报告包含配置快照、Git/Python/PyTorch/CUDA 指纹、manifest/content hash、
 `event_mode` 和 checkpoint 路径；`proxy_events` 结果不得宣称 strict reproduction。
+最终交付的 commit、wheel 文件名和 SHA256 写入 [RELEASE_NOTES.md](RELEASE_NOTES.md)。
