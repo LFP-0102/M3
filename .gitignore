@@ -12,6 +12,7 @@ M3_组会汇报_M3论文讲解/
 # Python cache and generated files
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Generated inspection output
 *.inspect.ndjson
