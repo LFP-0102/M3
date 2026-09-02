@@ -37,9 +37,8 @@ class DatasetManifest(DatasetMetadata):
         return cls.model_validate(data)
 
     def to_canonical_json(self) -> str:
-        payload = self.model_dump(mode="json", exclude_none=True)
+        payload = self.model_dump(mode="json", exclude_none=True, exclude={"manifest_hash", "dataset_content_hash"})
         return json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
     def manifest_hash(self) -> str:
         return hashlib.sha256(self.to_canonical_json().encode("utf-8")).hexdigest()
-

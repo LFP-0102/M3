@@ -31,3 +31,7 @@ def test_canonical_manifest_hash_is_order_independent():
     second = {k: second[k] for k in reversed(list(second))}
     assert DatasetManifest.from_dict(first).manifest_hash() == DatasetManifest.from_dict(second).manifest_hash()
 
+def test_hash_fields_do_not_make_manifest_hash_self_referential():
+    first = _payload(); first["manifest_hash"] = "old"
+    second = dict(first); second["manifest_hash"] = "new"
+    assert DatasetManifest.from_dict(first).manifest_hash() == DatasetManifest.from_dict(second).manifest_hash()

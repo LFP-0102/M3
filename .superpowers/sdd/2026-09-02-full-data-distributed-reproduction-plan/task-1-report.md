@@ -33,3 +33,10 @@ Legacy validation:
 - `pyarrow` is optional and was not available in the local environment, so Parquet round-trip tests were not executable here; the module raises a clear installation error when unavailable.
 - Legacy NPZ manifests remain accepted by the existing audit path; canonical manifests using `partitions` require schema/event mode/hash fields.
 - The Parquet writer currently reports the shard filename as its partition path; callers creating nested datasets should normalize the returned path relative to the dataset root.
+
+## Review fixes
+
+- Excluded manifest hash fields from canonical hashing to avoid self-reference.
+- Enforced explicit `legacy_npz` marker for shards-only manifests.
+- Rejected absolute and traversal partition paths during content hashing.
+- Added regression coverage for all three rules.

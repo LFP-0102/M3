@@ -2,6 +2,7 @@ from pathlib import Path
 
 from m3_platform.data_pipeline.contract import DatasetManifest, PartitionRecord
 from m3_platform.data_pipeline.hashing import compute_dataset_content_hash
+import pytest
 
 
 def test_content_hash_changes_with_bytes_but_not_manifest_metadata(tmp_path: Path):
@@ -20,3 +21,7 @@ def test_content_hash_changes_with_bytes_but_not_manifest_metadata(tmp_path: Pat
     changed = manifest.model_copy(update={"source": {"format": "parquet", "note": "x"}})
     assert manifest.manifest_hash() != changed.manifest_hash()
 
+@pytest.mark.parametrize("name", ["C:/outside.parquet", "../outside.parquet", "a/../../outside.parquet"])
+def test_content_hash_rejects_absolute_or_traversal_paths(tmp_path: Path, name: str):
+    with pytest.raises(ValueError):
+        compute_dataset_content_hash(tmp_path, [PartitionRecord(path=name)])

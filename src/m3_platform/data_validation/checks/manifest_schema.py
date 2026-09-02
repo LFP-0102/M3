@@ -25,7 +25,9 @@ def manifest_schema(ctx: CheckContext) -> CheckResult:
             return CheckResult(passed=False, message=f"manifest missing required fields: {', '.join(missing)}", flags={}, details={})
         if manifest.get("event_mode") not in {"strict_events", "proxy_events"}:
             return CheckResult(passed=False, message="manifest.event_mode must be strict_events or proxy_events", flags={}, details={})
-    shards = manifest.get("shards", [])
+    if "partitions" not in manifest and "legacy_npz" not in manifest:
+        return CheckResult(passed=False, message="legacy manifest must set legacy_npz=true", flags={}, details={})
+    shards = manifest.get("shards", manifest.get("partitions", []))
     if not isinstance(shards, list):
         return CheckResult(passed=False, message="manifest.shards is not a list", flags={}, details={})
     for index, record in enumerate(shards):

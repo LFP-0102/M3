@@ -20,11 +20,17 @@ def compute_dataset_content_hash(root: Path, partitions: Sequence[PartitionRecor
     rows: list[str] = []
     for record in partitions:
         rel = Path(record.path).as_posix()
+        candidate = Path(rel)
+        if candidate.is_absolute() or ".." in candidate.parts:
+            raise ValueError(f"partition path must be relative and stay within root: {record.path}")
         path = root / Path(rel)
+        try:
+            path.resolve().relative_to(root.resolve())
+        except ValueError as exc:
+            raise ValueError(f"partition path escapes dataset root: {record.path}") from exc
         if not path.is_file():
             raise FileNotFoundError(path)
         rows.append(f"{rel}\t{path.stat().st_size}\t{_file_sha256(path)}\n")
     digest = hashlib.sha256()
     digest.update("".join(sorted(rows)).encode("utf-8"))
     return digest.hexdigest()
-
