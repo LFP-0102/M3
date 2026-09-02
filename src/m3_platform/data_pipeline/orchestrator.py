@@ -28,6 +28,7 @@ from m3_platform.model_eval.service import main as evaluate_main
 from m3_platform.model_train.service import main as train_main
 from m3_platform.runtime_config.pipeline_config import M3Config
 from m3_platform.runtime_config.preflight import PreflightReport
+from m3_platform.runtime_config.data_config import expand_env_path
 
 logger = get_logger(logger_name="m3_platform.pipeline")
 
@@ -54,7 +55,8 @@ def shard_paths(shard_root: Path, days: list[str]) -> list[str]:
 class M3Pipeline:
     def __init__(self, config: M3Config, output_root: Optional[Path] = None) -> None:
         self.config = config
-        self.output_root = output_root if output_root is not None else resolve(config.output_root)
+        selected_root = output_root if output_root is not None else config.output_root
+        self.output_root = resolve(expand_env_path(str(selected_root)))
 
     def run_preflight(self) -> PreflightReport:
         report = PreflightReport.validate(self.config, self.output_root)

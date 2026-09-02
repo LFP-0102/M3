@@ -13,6 +13,7 @@ from typing import Optional
 from pydantic import Field, field_validator, model_validator
 
 from m3_platform.runtime_config.base_config import BaseConfig
+from m3_platform.runtime_config.data_config import expand_env_value
 
 MODEL_SIZES = ("tiny", "small", "base", "large", "xlarge")
 LR_SCHEDULES = ("constant", "cosine")
@@ -70,6 +71,11 @@ class TrainConfig(BaseConfig):
     resume_path: Optional[str] = Field(default=None, json_schema_extra={"yaml_comment": "resume checkpoint"})
     num_gpus: int = Field(default=1, ge=1, json_schema_extra={"yaml_comment": "GPU 数(torchrun 时自动)"})
     seed: int = Field(default=2026, ge=0, json_schema_extra={"yaml_comment": "随机种子"})
+
+    @field_validator("tokenizer_checkpoint", "released_ar_checkpoint", "tokenized_root", "val_tokenized_root", "resume_path", mode="before")
+    @classmethod
+    def _expand_paths(cls, value: str | None) -> str | None:
+        return None if value is None else expand_env_value(value)
 
     @field_validator("model_size")
     @classmethod

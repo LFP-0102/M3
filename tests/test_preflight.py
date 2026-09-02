@@ -41,9 +41,8 @@ def test_preflight_detects_split_overlap_and_event_mode(tmp_path: Path):
 
 def test_preflight_rejects_schema_and_unset_env_without_raising(tmp_path: Path, monkeypatch):
     monkeypatch.delenv("M3_DATA_ROOT", raising=False)
-    config = M3Config(data={"dataset_root": "${M3_DATA_ROOT}", "manifest": "${M3_DATA_ROOT}/manifest.json", "event_mode": "strict_events"}, splits={"strategy": "time"})
-    report = PreflightReport.validate(config, tmp_path)
-    assert any("environment" in error.lower() for error in report.errors)
+    with pytest.raises(Exception, match="environment variable is not set"):
+        M3Config(data={"dataset_root": "${M3_DATA_ROOT}", "manifest": "${M3_DATA_ROOT}/manifest.json", "event_mode": "strict_events"}, splits={"strategy": "time"})
 
 
 def test_preflight_checks_resume_world_size(tmp_path: Path, monkeypatch):

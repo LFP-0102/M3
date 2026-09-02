@@ -6,9 +6,10 @@ Fields mirror exactly what ``repro/run_all.py:run_tokenize`` reads.
 
 from __future__ import annotations
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from m3_platform.runtime_config.base_config import BaseConfig
+from m3_platform.runtime_config.data_config import expand_env_value
 
 
 class TokenizeConfig(BaseConfig):
@@ -20,3 +21,8 @@ class TokenizeConfig(BaseConfig):
     stride: int = Field(default=256, ge=1, json_schema_extra={"yaml_comment": "窗口步长"})
     batch_size: int = Field(default=64, ge=1, json_schema_extra={"yaml_comment": "编码 batch"})
     device: str = Field(default="cuda", json_schema_extra={"yaml_comment": "编码设备(cuda/cpu)"})
+
+    @field_validator("tokenizer_checkpoint", mode="before")
+    @classmethod
+    def _expand_paths(cls, value: str) -> str:
+        return expand_env_value(value)

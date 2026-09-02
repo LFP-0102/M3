@@ -20,10 +20,16 @@ def expand_env_path(value: str) -> Path:
     """
     from pathlib import Path
 
+    expanded = expand_env_value(value)
+    return Path(expanded)
+
+
+def expand_env_value(value: str) -> str:
+    """Expand a path-like string while preserving its separator spelling."""
     expanded = os.path.expanduser(os.path.expandvars(str(value)))
     if _UNRESOLVED_ENV.search(expanded):
         raise ValueError(f"environment variable is not set in path: {value!r}")
-    return Path(expanded)
+    return expanded
 
 
 class DataConfig(BaseConfig):
@@ -31,3 +37,8 @@ class DataConfig(BaseConfig):
     manifest: str = Field(default="manifest.json", description="Dataset manifest path")
     source_format: Literal["parquet", "wind_csv"] = "parquet"
     event_mode: Literal["strict_events", "proxy_events"]
+
+    @field_validator("dataset_root", "manifest", mode="before")
+    @classmethod
+    def _expand_paths(cls, value: str) -> str:
+        return expand_env_value(value)

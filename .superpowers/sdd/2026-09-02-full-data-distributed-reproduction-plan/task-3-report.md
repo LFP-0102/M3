@@ -31,3 +31,9 @@ tests/test_config_full_repro.py tests/test_preflight.py tests/test_cli.py: 19 pa
 - Environment expansion failures are captured as preflight errors; relative dataset roots resolve against the repository root.
 - Evaluate-only runs invoke preflight, including when an existing evaluation artifact would otherwise be skipped.
 - Legacy NPZ manifests retain explicit `legacy_npz` compatibility while still checking event-mode mismatches.
+
+## Environment expansion follow-up
+
+- All path-bearing configuration fields now expand `${VAR}`/`$VAR` safely before pipeline construction: output roots, dataset/manifest paths, prepare inputs, constituents, tokenizer/checkpoint/resume paths, and tokenization checkpoints.
+- Unset variables raise a clear Pydantic configuration error; no literal `${...}` directory is created.
+- `M3Pipeline` also expands an explicit CLI output-root override as a final guard.

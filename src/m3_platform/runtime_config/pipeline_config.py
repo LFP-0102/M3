@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 
 from m3_platform.runtime_config.base_config import BaseConfig
 from m3_platform.runtime_config.evaluate_config import EvaluateConfig
@@ -18,6 +18,7 @@ from m3_platform.runtime_config.prepare_config import PrepareConfig
 from m3_platform.runtime_config.splits_config import SplitsConfig
 from m3_platform.runtime_config.tokenize_config import TokenizeConfig
 from m3_platform.runtime_config.train_config import TrainConfig
+from m3_platform.runtime_config.data_config import expand_env_value
 
 
 class M3Config(BaseConfig):
@@ -33,6 +34,11 @@ class M3Config(BaseConfig):
     evaluate: Optional[EvaluateConfig] = Field(default=None, description="evaluate 阶段配置")
     data: Optional[DataConfig] = Field(default=None, description="完整数据集配置")
     distributed: DistributedConfig = Field(default_factory=DistributedConfig, description="分布式运行配置")
+
+    @field_validator("output_root", mode="before")
+    @classmethod
+    def _expand_output_root(cls, value: str) -> str:
+        return expand_env_value(value)
 
     @model_validator(mode="after")
     def _validate_full_config(self) -> "M3Config":

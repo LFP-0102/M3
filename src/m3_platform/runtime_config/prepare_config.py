@@ -7,6 +7,7 @@ from typing import List, Optional
 from pydantic import Field, field_validator
 
 from m3_platform.runtime_config.base_config import BaseConfig
+from m3_platform.runtime_config.data_config import expand_env_value
 
 SESSIONS = ("am", "pm", "both")
 GAP_POLICIES = ("reset", "raw")
@@ -76,3 +77,8 @@ class PrepareConfig(BaseConfig):
         if v not in {"wind_csv", "parquet"}:
             raise ValueError("source_format 必须是 wind_csv 或 parquet")
         return v
+
+    @field_validator("source_root", "dataset_root", "constituents", mode="before")
+    @classmethod
+    def _expand_paths(cls, value: str | None) -> str | None:
+        return None if value is None else expand_env_value(value)
