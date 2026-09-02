@@ -1,0 +1,46 @@
+# Full-data enterprise template. All data/checkpoints live outside the repository.
+output_root: ${M3_OUTPUT_ROOT}/m3-run
+
+data:
+  dataset_root: ${M3_DATA_ROOT}
+  manifest: ${M3_DATA_ROOT}/manifest.json
+  source_format: parquet
+  event_mode: strict_events
+
+splits:
+  strategy: time
+  train: ["20240101", "20240102"]
+  val: ["20240103"]
+  test: ["20240104"]
+
+distributed:
+  backend: nccl
+  expected_world_size: 8
+  allow_world_size_change: false
+  output_policy: rank0
+
+prepare:
+  source_format: parquet
+  dataset_root: ${M3_DATA_ROOT}
+  days: ["20240101", "20240102", "20240103", "20240104"]
+
+train:
+  model_size: base
+  window_size: 1024
+  stride: 256
+  batch_size: 96
+  tokenizer_steps: 0
+  ar_steps: 100000
+  ar_epochs: 1
+  lr: 0.0002
+  mixed_precision: bf16
+  gradient_checkpointing: true
+  num_gpus: 8
+  seed: 2026
+
+evaluate:
+  num_windows: 1000
+  prompt_tokens: 256
+  gen_tokens: 512
+  temperature: 1.0
+  seed: 2026

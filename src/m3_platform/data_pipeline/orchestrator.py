@@ -27,6 +27,7 @@ from m3_platform.model_eval.report import write_report
 from m3_platform.model_eval.service import main as evaluate_main
 from m3_platform.model_train.service import main as train_main
 from m3_platform.runtime_config.pipeline_config import M3Config
+from m3_platform.runtime_config.preflight import PreflightReport
 
 logger = get_logger(logger_name="m3_platform.pipeline")
 
@@ -54,6 +55,14 @@ class M3Pipeline:
     def __init__(self, config: M3Config, output_root: Optional[Path] = None) -> None:
         self.config = config
         self.output_root = output_root if output_root is not None else resolve(config.output_root)
+
+    def run_preflight(self) -> PreflightReport:
+        report = PreflightReport.validate(self.config, self.output_root)
+        if report.warnings:
+            logger.warning("[preflight] %s", "; ".join(report.warnings))
+        report.raise_for_errors()
+        logger.info("[preflight] passed")
+        return report
 
     # -- prepare ------------------------------------------------------------
     def run_prepare(self, force: bool) -> Path:
@@ -138,6 +147,7 @@ class M3Pipeline:
             argv.append("--gradient-checkpointing")
 
     def run_train(self) -> None:
+        self.run_preflight()
         cfg = self.config.train
         if cfg is None:
             raise ValueError("train stage requested but config has no train section")
@@ -227,6 +237,7 @@ class M3Pipeline:
 
     # -- evaluate -----------------------------------------------------------
     def run_evaluate(self) -> Path:
+        self.run_preflight()
         cfg = self.config.evaluate
         if cfg is None:
             raise ValueError("evaluate stage requested but config has no evaluate section")
@@ -275,6 +286,8 @@ class M3Pipeline:
         started = time.time()
         stage_set = set(stages if stages is not None else DEFAULT_STAGES)
 
+        if "preflight" in stage_set or (self.config.data is not None and ("prepare" in stage_set or "train" in stage_set)):
+            self.run_preflight()
         if "prepare" in stage_set:
             self.run_prepare(force=force)
         if "tokenize" in stage_set and "train" in stage_set:
