@@ -40,3 +40,9 @@ Legacy validation:
 - Enforced explicit `legacy_npz` marker for shards-only manifests.
 - Rejected absolute and traversal partition paths during content hashing.
 - Added regression coverage for all three rules.
+
+## Integration fixes
+
+- `audit_manifest` now handles canonical `partitions` with paths relative to the manifest directory while preserving legacy shard path behavior.
+- Golden fixture setup explicitly marks copied NPZ manifests as `legacy_npz`.
+- Relevant regression suite passes, including golden CPU equivalence.
