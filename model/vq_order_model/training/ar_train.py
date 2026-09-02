@@ -5,6 +5,8 @@ from dataclasses import replace
 from pathlib import Path
 import typing as tp
 import random
+import hashlib
+import json
 
 import torch
 from torch import nn
@@ -19,6 +21,23 @@ from vq_order_model.ar_model_w_lob.model import build_order_ar_model_with_lob, c
 
 def _unwrap(model: nn.Module) -> nn.Module:
     return model.module if hasattr(model, "module") else model
+
+
+def _merge_resume_metadata(metadata: dict[str, tp.Any], resume_payload: tp.Mapping[str, tp.Any] | None) -> dict[str, tp.Any]:
+    """Merge auditable resume markers/config metadata into the next checkpoint."""
+    merged = dict(metadata)
+    if not isinstance(resume_payload, tp.Mapping):
+        return merged
+    prior = resume_payload.get("metadata")
+    if isinstance(prior, tp.Mapping):
+        for key in ("experimental_world_size_change", "resume_world_size"):
+            if key in prior:
+                merged[key] = prior[key]
+        if "config_snapshot" in prior and "config_snapshot" not in merged:
+            merged["config_snapshot"] = prior["config_snapshot"]
+        if "config_hash" in prior and "config_hash" not in merged:
+            merged["config_hash"] = prior["config_hash"]
+    return merged
 
 
 def train_autoregressive(
@@ -77,12 +96,17 @@ def train_autoregressive(
     world_size = int(world_size)
     rank = int(rank)
     use_distributed = world_size > 1
+    target = torch.device(device)
+    config = replace(config, gradient_checkpointing=bool(gradient_checkpointing))
     metadata = dict(metadata or {})
     metadata.setdefault("world_size", world_size)
     metadata.setdefault("rank", rank)
-
-    target = torch.device(device)
-    config = replace(config, gradient_checkpointing=bool(gradient_checkpointing))
+    config_snapshot = config.to_dict()
+    metadata.setdefault("config_snapshot", config_snapshot)
+    metadata.setdefault(
+        "config_hash",
+        hashlib.sha256(json.dumps(config_snapshot, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest(),
+    )
 
     model = build_order_ar_model_with_lob(config).to(target)
     if use_distributed:
@@ -96,6 +120,7 @@ def train_autoregressive(
     if resume_path is not None:
         resume_payload = torch.load(Path(resume_path), map_location=target, weights_only=False)
         validate_resume_state(resume_payload, world_size, allow_world_size_change=allow_world_size_change)
+        metadata = _merge_resume_metadata(metadata, resume_payload)
 
     # The cosine decay horizon is the *original* total step budget. LambdaLR's
     # lambda is code, not state, so resuming with a different max_steps would

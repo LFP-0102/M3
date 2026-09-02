@@ -8,6 +8,7 @@ from m3_platform.model_train.dist import (
     save_checkpoint_atomic,
     validate_resume_state,
 )
+from model.vq_order_model.training.ar_train import _merge_resume_metadata
 
 
 def test_resume_rejects_world_size_change_by_default():
@@ -49,3 +50,12 @@ def test_capture_training_state_contains_optimizer_scheduler_amp_rng_and_cursor(
     assert "optimizer_state_dict" in state
     assert "rng_state" in state
     assert state["data_cursor"]["position"] == 3
+
+
+def test_resume_markers_and_config_metadata_are_propagated():
+    metadata = {"world_size": 1, "config_snapshot": {"lr": 1e-3}}
+    payload = {"metadata": {"experimental_world_size_change": True, "resume_world_size": 1}}
+    merged = _merge_resume_metadata(metadata, payload)
+    assert merged["experimental_world_size_change"] is True
+    assert merged["resume_world_size"] == 1
+    assert merged["config_snapshot"]["lr"] == 1e-3

@@ -40,8 +40,8 @@ with follow-up commits `2b4cef7a` (Parquet evaluation input) and `f50587e6`
 - The existing AR trainer's DDP path requires a CUDA DDP target; CPU distributed
   initialization is available for launcher smoke but full CPU DDP training is not
   enabled.
-- Evaluation still uses the legacy NPZ CLI path; Task 5/7 integration should
-  route full-data evaluation through the same reader and provenance contract.
+- Evaluation accepts canonical Parquet shards through the reader interface and
+  retains NPZ compatibility; later tasks handle broader report enrichment.
 
 ## Review follow-up
 
@@ -67,3 +67,10 @@ with follow-up commits `2b4cef7a` (Parquet evaluation input) and `f50587e6`
 - Resume validation is strict when `world_size` metadata is absent, with an
   explicit legacy escape hatch. CPU distributed initialization forces `cpu`
   whenever CUDA is unavailable.
+
+## Metadata propagation review
+
+- Resume compatibility markers (`experimental_world_size_change` and
+  `resume_world_size`) are merged into all subsequent checkpoints.
+- Every AR checkpoint now records a canonical resolved model configuration
+  snapshot and SHA-256 `config_hash` alongside optimizer/sampler/RNG state.
