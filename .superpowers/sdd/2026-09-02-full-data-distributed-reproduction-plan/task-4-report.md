@@ -42,3 +42,18 @@ with follow-up commits `2b4cef7a` (Parquet evaluation input) and `f50587e6`
   enabled.
 - Evaluation still uses the legacy NPZ CLI path; Task 5/7 integration should
   route full-data evaluation through the same reader and provenance contract.
+
+## Review follow-up
+
+- Pipeline shard discovery now supports `events/day=<day>/code=<code>/*.parquet`
+  in addition to the legacy NPZ tree, so tokenize/evaluate receive canonical
+  partitions after Parquet preparation.
+- Tokenization propagates schema/event mode and both dataset hashes from the
+  canonical manifest; checkpoint metadata omits absent provenance keys rather
+  than writing `null` placeholders.
+- Distributed checkpoint cadence gathers every rank's cursor before rank-zero
+  atomic replacement, and each rank restores its own cursor on resume.
+- Streaming shuffle seeds use SHA-256-derived path seeds, stable across process
+  restarts. CPU torchrun selects Gloo and a CPU device when CUDA is unavailable.
+- Parquet evaluation uses the reader interface per shard while retaining bounded
+  materialization of one shard at a time.

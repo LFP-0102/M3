@@ -87,6 +87,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--tokenizer", type=Path, required=True, help="Tokenzier checkpoint (released base or locally trained).")
     parser.add_argument("--shards", nargs="+", required=True, help="Globs or paths of prepared events.npz shards.")
     parser.add_argument("--output", type=Path, required=True, help="Root of the tokenized window tree.")
+    parser.add_argument("--dataset-manifest", type=Path, default=None,
+                        help="Canonical dataset manifest to propagate into tokenized metadata.")
     parser.add_argument("--window-size", type=int, default=1024)
     parser.add_argument("--stride", type=int, default=256)
     parser.add_argument("--batch-size", type=int, default=64)
@@ -109,6 +111,11 @@ def main(argv: list[str] | None = None) -> None:
         "feature_clip": bundle.feature_clip.to_dict(),
         "shards": [],
     }
+    if args.dataset_manifest is not None:
+        source_manifest = json.loads(args.dataset_manifest.read_text(encoding="utf-8"))
+        for key in ("schema_version", "event_mode", "manifest_hash", "dataset_content_hash"):
+            if source_manifest.get(key) is not None:
+                manifest[key] = source_manifest[key]
     for path in shard_paths:
         day = path.parent.parent.name
         code = path.parent.name

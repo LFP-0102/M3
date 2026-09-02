@@ -49,7 +49,23 @@ _NEW_TRAIN_FLAGS = [
 
 
 def shard_paths(shard_root: Path, days: list[str]) -> list[str]:
-    return by_days(shard_root, days)
+    # Legacy NPZ layout: <day>/<code>/events.npz. Canonical Parquet layout:
+    # events/day=<YYYYMMDD>/code=<CODE>/*.parquet.
+    try:
+        return by_days(shard_root, days)
+    except FileNotFoundError:
+        events_root = shard_root / "events"
+        if not events_root.exists():
+            raise
+        result: list[str] = []
+        for day in days:
+            day_dir = events_root / f"day={day}"
+            if not day_dir.exists():
+                raise FileNotFoundError(f"{day_dir} missing; run the prepare stage first")
+            result.extend(sorted(str(p) for p in day_dir.rglob("*.parquet")))
+        if not result:
+            raise FileNotFoundError(f"no parquet shards found for days={days}")
+        return result
 
 
 class M3Pipeline:
@@ -133,6 +149,7 @@ class M3Pipeline:
                 "--stride", str(cfg.stride),
                 "--batch-size", str(cfg.batch_size),
                 "--device", str(cfg.device),
+                "--dataset-manifest", str(self.output_root / "shards" / "manifest.json"),
             ]
             if force:
                 argv.append("--overwrite")

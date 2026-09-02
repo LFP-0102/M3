@@ -144,7 +144,7 @@ def _main_streaming(args: argparse.Namespace, rank: int, world_size: int, device
         )
     result = _train_ar(
         args, config, train_loader, val_loader, rank=rank, world_size=world_size, device=device,
-        metadata={
+        metadata={k: v for k, v in {
             "model_size": args.model_size,
             "tokenized_root": str(args.tokenized_root),
             "shuffle_seed": args.shuffle_seed,
@@ -160,7 +160,7 @@ def _main_streaming(args: argparse.Namespace, rank: int, world_size: int, device
             "dataset_content_hash": manifest.get("dataset_content_hash"),
             "schema_version": manifest.get("schema_version"),
             "event_mode": manifest.get("event_mode"),
-        },
+        }.items() if v is not None},
     )
     if rank == 0:
         (out / "history.json").write_text(

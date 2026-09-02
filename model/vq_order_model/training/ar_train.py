@@ -190,19 +190,27 @@ def train_autoregressive(
 
     def _maybe_save_latest(step: int, metrics: dict[str, float], *, force: bool = False) -> None:
         nonlocal last_saved_step
-        if rank != 0 or checkpoint_path is None or step == last_saved_step:
+        if checkpoint_path is None or step == last_saved_step:
             return
         if not force and save_every is not None and step % int(save_every) != 0:
             return
+        cursor_for_save = data_cursor
+        if use_distributed and dist.is_available() and dist.is_initialized():
+            gathered: list[dict[str, tp.Any] | None] = [None for _ in range(world_size)]
+            dist.all_gather_object(gathered, data_cursor)
+            cursor_for_save = {i: value for i, value in enumerate(gathered)}
+        # Keep cadence state aligned across ranks; otherwise rank zero could
+        # skip the next gather while another rank still enters it.
+        last_saved_step = step
+        if rank != 0:
+            return
         checkpoint_metadata = dict(metadata)
         checkpoint_metadata["current_month"] = current_month or checkpoint_metadata.get("current_month")
-        cursor_for_save = {rank: data_cursor} if use_distributed else data_cursor
         _save_ar_checkpoint(
             model, checkpoint_path, optimizer, step, metrics, scheduler=scheduler,
             data_cursor=cursor_for_save, epoch=epoch_index, metadata=checkpoint_metadata,
             schedule_total_steps=schedule_total,
         )
-        last_saved_step = step
 
     for epoch_index in range(resume_start_epoch, int(epochs)):
         if hasattr(dataloader, "set_epoch"):
@@ -358,5 +366,6 @@ def _save_ar_checkpoint(
     })
     # Keep metadata keys stable and explicit for audit/report consumers.
     for key in ("world_size", "rank", "manifest_hash", "dataset_content_hash", "schema_version", "event_mode"):
-        payload["metadata"].setdefault(key, meta.get(key))
+        if key in meta and meta[key] is not None:
+            payload["metadata"].setdefault(key, meta[key])
     save_checkpoint_atomic(Path(path), payload, rank=int(meta.get("rank", 0)))

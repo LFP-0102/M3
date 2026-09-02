@@ -8,6 +8,7 @@ explicit parameters (no behavior change).  See :mod:`m3_platform.model_train.ser
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -218,7 +219,9 @@ class StreamingWindowLoader:
     def _segment_rng(self, relpath: str, epoch: int) -> np.random.RandomState | None:
         if not self.shuffle_seed:
             return None
-        seed = (self.shuffle_seed * 1_000_003 + epoch * 1_000_007 + abs(hash(relpath))) % (2**31)
+        digest = hashlib.sha256(relpath.encode("utf-8")).digest()
+        path_seed = int.from_bytes(digest[:8], "big") % (2**31)
+        seed = (self.shuffle_seed * 1_000_003 + epoch * 1_000_007 + path_seed) % (2**31)
         return np.random.RandomState(seed)
 
     def __iter__(self):
