@@ -286,7 +286,7 @@ class M3Pipeline:
         started = time.time()
         stage_set = set(stages if stages is not None else DEFAULT_STAGES)
 
-        if "preflight" in stage_set or (self.config.data is not None and ("prepare" in stage_set or "train" in stage_set)):
+        if "preflight" in stage_set or (self.config.data is not None and ("prepare" in stage_set or "train" in stage_set or "evaluate" in stage_set)):
             self.run_preflight()
         if "prepare" in stage_set:
             self.run_prepare(force=force)

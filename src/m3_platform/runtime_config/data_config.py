@@ -31,9 +31,3 @@ class DataConfig(BaseConfig):
     manifest: str = Field(default="manifest.json", description="Dataset manifest path")
     source_format: Literal["parquet", "wind_csv"] = "parquet"
     event_mode: Literal["strict_events", "proxy_events"]
-
-    @field_validator("dataset_root", "manifest", mode="before")
-    @classmethod
-    def _expand_path(cls, value: str) -> str:
-        return str(expand_env_path(value))
-
