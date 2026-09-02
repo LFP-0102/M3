@@ -2,7 +2,7 @@
 
 ## 当前交付
 
-- Implementation commit: `d773da3e` (format adapters and delivery fixes)
+- Implementation commit: `fa2d283a` (mapped CSV/Excel/JSONL adapters and delivery fixes)
 - Package: `m3_platform-0.1.0-py3-none-any.whl`
 - 构建方式：`python -m build --wheel`
 - 本地验证 wheel SHA256：
