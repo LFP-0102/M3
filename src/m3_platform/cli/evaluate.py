@@ -27,13 +27,16 @@ def _build_parser():
     parser = argparse.ArgumentParser(description="Evaluate AR rollouts against real event streams.")
     add_config_args(parser)
     add_override_args(parser, _SPEC)
+    parser.add_argument("--dataset", "--dataset-name", dest="dataset", default=None,
+                        help="Dataset folder name under data/raw/<dataset>.")
     return parser
 
 
 @cli_entry
 def main(argv: Optional[list[str]] = None) -> int:
     args = _build_parser().parse_args(argv)
-    pipe = build_merged_pipeline(load_config(args.config), "evaluate", collect_overrides(args, _SPEC), args.output_root)
+    pipe = build_merged_pipeline(load_config(args.config), "evaluate", collect_overrides(args, _SPEC), args.output_root,
+                                 dataset_name=args.dataset)
     pipe.run_evaluate()
     return 0
 

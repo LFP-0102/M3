@@ -3,25 +3,31 @@
 `pip install -e .` 后所有 `m3-*` 命令在项目根目录直接可用。每个命令都可通过
 `--config configs/small_repro.json` 加载管线配置，并用命令行参数覆盖单个字段
 （仅当值非 None 时才覆盖）。`--config` 省略时默认使用 `configs/small_repro.json`；
-`--output-root` 覆盖输出根（相对路径基于仓库根解析）。
+`--output-root` 覆盖输出根（相对路径基于仓库根解析）。数据集不写入配置，统一用
+`--dataset <name>` 选择 `data/raw/<name>/`；`--format` 明确指定输入格式，程序不会猜格式。
 
 ## m3-run
 
 按阶段执行整条管线（默认顺序 `prepare train evaluate audit report`）。
 
 ```bash
-m3-run [--config <path>] [--output-root <path>] [--force] [--stage <stage> ...]
+m3-run [--config <path>] --dataset <name> --format <format>
+        [--days <day> ...] [--codes <code> ...]
+        [--output-root <path>] [--force] [--stage <stage> ...]
 ```
 
 完整数据运行时请显式设置外部路径：
 
 ```bash
-M3_DATA_ROOT=/srv/m3/data M3_OUTPUT_ROOT=/srv/m3/output \
-  m3-run --config configs/full_repro.yaml --stage preflight train evaluate audit report
+M3_OUTPUT_ROOT=/srv/m3/output \
+  m3-run --config configs/full_repro.yaml --dataset my_dataset --format parquet \
+  --stage preflight train evaluate audit report
 ```
 
 - `--stage prepare train evaluate audit report`：选择阶段（tokenize 仅在同时请求
   tokenize 和 train 时运行）。
+- 默认包含 `prepare`，因此必须显式传 `--dataset <name> --format <format>`；只运行已准备好的
+  后续阶段时可省略 `--format`。
 - `--force`：已有产物也重新生成（默认 evaluate 在 `evaluation.json` 存在时跳过）。
 - 分阶段执行、断点续跑同原 `run_all.py` 语义：各阶段产物落盘后即可单独重跑后续阶段。
 
@@ -30,9 +36,9 @@ M3_DATA_ROOT=/srv/m3/data M3_OUTPUT_ROOT=/srv/m3/output \
 Wind CSV → 分片（`<output>/shards/<day>/<code>/events.npz` + `manifest.json`）。
 
 ```bash
-m3-prepare [--config <path>] [--source-root <path>] [--days <day> ...]
-           [--codes <code> ...] [--constituents <path>] [--max-events <n>]
-           [--sessions both|morning|afternoon] [--gap-policy reset|gap]
+m3-prepare [--config <path>] --dataset <name> --format <format>
+           [--days <day> ...] [--codes <code> ...] [--constituents <path>] [--max-events <n>]
+           [--sessions both|am|pm] [--gap-policy reset|raw]
            [--price-scale <float>] [--output-root <path>] [--force]
 ```
 
@@ -41,7 +47,7 @@ m3-prepare [--config <path>] [--source-root <path>] [--days <day> ...]
 Parquet 输入示例：
 
 ```bash
-m3-prepare --source-format parquet --dataset-root "$M3_DATA_ROOT" \
+m3-prepare --config configs/full_repro.yaml --dataset my_dataset --format parquet \
   --output-root "$M3_OUTPUT_ROOT"
 ```
 
@@ -49,8 +55,8 @@ m3-prepare --source-format parquet --dataset-root "$M3_DATA_ROOT" \
 字段，再统一输出 canonical Parquet：
 
 ```bash
-m3-prepare --config configs/your_tabular.yaml --source-format csv \
-  --source-root /srv/input --output-root /srv/output
+m3-prepare --config configs/your_tabular.yaml --dataset tabular --format csv \
+  --output-root /srv/output
 ```
 
 Excel 需要安装 `pip install 'm3-platform[excel]'`；mapping 必须包含 day、code、times、
@@ -63,6 +69,7 @@ Excel 需要安装 `pip install 'm3-platform[excel]'`；mapping 必须包含 day
 ```bash
 m3-tokenize [--config <path>] [--tokenizer <path>] [--window-size <n>]
             [--stride <n>] [--batch-size <n>] [--device cpu|cuda]
+            [--dataset <name>]
             [--output-root <path>] [--force]
 ```
 
@@ -89,7 +96,8 @@ m3-train [--config <path>] [--model-size tiny|small|base|large|xlarge]
          [--shuffle-seed <n>] [--resume-path <path>] [--num-gpus <n>] [--seed <n>]
          [--train-days <day> ...] [--val-days <day> ...]
          [--tokenized-root <path>] [--tokenizer-checkpoint <path>]
-         [--released-ar-checkpoint <path>] [--output-root <path>]
+         [--released-ar-checkpoint <path>] [--dataset <name>]
+         [--output-root <path>]
 ```
 
 - `--train-days` / `--val-days` 覆盖 `splits.train` / `splits.val`。
@@ -104,6 +112,7 @@ m3-train [--config <path>] [--model-size tiny|small|base|large|xlarge]
 ```bash
 m3-evaluate [--config <path>] [--num-windows <n>] [--prompt-tokens <n>]
             [--gen-tokens <n>] [--temperature <float>] [--seed <n>]
+            [--dataset <name>]
             [--output-root <path>]
 ```
 

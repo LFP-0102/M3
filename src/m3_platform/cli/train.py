@@ -61,6 +61,8 @@ def _build_parser():
     parser = argparse.ArgumentParser(description="Train the VQ tokenizer and LOB-conditioned AR model.")
     add_config_args(parser)
     add_override_args(parser, _SPEC)
+    parser.add_argument("--dataset", "--dataset-name", dest="dataset", default=None,
+                        help="Dataset folder name under data/raw/<dataset>.")
     parser.add_argument("--train-days", nargs="+", default=None, help="Override splits.train (in-memory shards).")
     parser.add_argument("--val-days", nargs="+", default=None, help="Override splits.val (enables ar_best.pt).")
     return parser
@@ -79,7 +81,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         splits["val"] = list(args.val_days)
     if splits:
         merger.apply_overrides("splits", splits)
-    pipe = M3Pipeline(merger.config, output_root=args.output_root)
+    pipe = M3Pipeline(merger.config, output_root=args.output_root,
+                      dataset_name=args.dataset)
     pipe.run_train()
     return 0
 

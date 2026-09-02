@@ -13,7 +13,7 @@ M3 市场微观结构生成式基础模型的小规模复现代码，按企业�
 - `tests/`：迁移后的测试（pytest / unittest 兼容）
 - `golden/`：迁移前冻结的确定性产物，用作等值验证对照（见 `golden/README.md`）
 - `qa/`：GPU 等值验证脚本 + 演示素材
-- `docs/`：论文资料、数据说明（`DATASET_GUIDE.md`）、CLI 文档（`CLI_COMMANDS.md`）、计划和审计报告
+- `docs/`：使用手册（`USAGE_MANUAL.md`，新用户从这里开始）、论文资料、数据说明（`DATASET_GUIDE.md`）、CLI 文档（`CLI_COMMANDS.md`）、计划和审计报告
 - `scripts/train_server.sh`：服务器 torchrun 训练包装
 - `data/raw/`：由交付方提供的原始 Wind CSV（不随仓库分发）；`data/processed/`、`data/tokenized/`：生成产物
 - `notebooks/`、`presentations/`、`tmp/`：本地分析或临时目录，不属于代码交付
@@ -36,13 +36,16 @@ pip install -r requirements.lock
 在项目根目录运行：
 
 ```bash
-m3-run --config configs/small_repro.json
+m3-run --config configs/small_repro.json --dataset 20260105 --format wind_csv \
+  --days 20260105 --codes 000001.SZ
 ```
 
 按阶段执行：
 
 ```bash
-m3-run --config configs/small_repro.json --stage prepare train evaluate audit report
+m3-run --config configs/small_repro.json --dataset 20260105 --format wind_csv \
+  --days 20260105 --codes 000001.SZ \
+  --stage prepare train evaluate audit report
 ```
 
 常用子命令（完整清单见 `docs/CLI_COMMANDS.md`）：
@@ -75,13 +78,13 @@ python qa/test_evaluate_golden.py            # GPU 等值（服务器，含 eval
 
 ## 完整数据交付
 
-原始行情与 checkpoint 位于仓库外。设置 `M3_DATA_ROOT`、`M3_OUTPUT_ROOT` 后，使用
+原始行情按 `data/raw/<dataset>/` 放置，checkpoint 位于仓库外。设置 `M3_OUTPUT_ROOT` 后，使用
 `configs/full_repro.yaml`（或更小的 `configs/sample_parquet.yaml`）：
 
 ```bash
-export M3_DATA_ROOT=/srv/m3/datasets/my-run
 export M3_OUTPUT_ROOT=/srv/m3/outputs
-m3-run --config configs/full_repro.yaml --stage preflight train evaluate audit report
+m3-run --config configs/full_repro.yaml --dataset my_dataset --format parquet \
+  --stage preflight train evaluate audit report
 ```
 
 标准格式为按日/股票分区的 Parquet；manifest 必须声明 `event_mode`。

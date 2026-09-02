@@ -17,6 +17,8 @@ from typing import Optional
 
 from m3_platform.common.logging_utils import get_logger
 from m3_platform.common.paths import resolve
+from m3_platform.common.paths import DATA_DIR
+from m3_platform.common.dataset_selection import discover_days_and_codes, resolve_dataset_root
 from m3_platform.data_pipeline.convert.wind_csv import main as prepare_main
 from m3_platform.data_pipeline.convert.parquet import ParquetConverter
 from m3_platform.data_pipeline.convert.errors import PreparationError
@@ -71,7 +73,41 @@ def shard_paths(shard_root: Path, days: list[str]) -> list[str]:
 
 
 class M3Pipeline:
-    def __init__(self, config: M3Config, output_root: Optional[Path] = None) -> None:
+    def __init__(self, config: M3Config, output_root: Optional[Path] = None,
+                 *, dataset_name: str | None = None, data_root: Optional[Path] = None,
+                 days: Optional[list[str]] = None, codes: Optional[list[str]] = None,
+                 source_format: str | None = None) -> None:
+        self.dataset_name = dataset_name
+        self.dataset_root: Optional[Path] = None
+        if dataset_name:
+            selected_data_root = data_root or (DATA_DIR / "raw")
+            self.dataset_root = resolve_dataset_root(dataset_name, data_root=selected_data_root)
+            discovered_days, discovered_codes = discover_days_and_codes(self.dataset_root, dataset_name=dataset_name)
+            configured_days = list(config.prepare.days) if config.prepare is not None else []
+            if not discovered_days and not days and not configured_days and config.data is None:
+                raise ValueError(f"could not discover trading days in dataset: {self.dataset_root}")
+            if config.prepare is not None:
+                prep_updates = {"source_root": str(self.dataset_root), "dataset_root": str(self.dataset_root)}
+                if source_format is not None:
+                    prep_updates["source_format"] = source_format
+                if days is not None:
+                    prep_updates["days"] = days
+                elif not config.prepare.days:
+                    prep_updates["days"] = discovered_days
+                if codes is not None:
+                    prep_updates["codes"] = codes
+                elif config.prepare.codes is None:
+                    prep_updates["codes"] = discovered_codes or None
+                config = config.model_copy(update={"prepare": config.prepare.model_copy(update=prep_updates)})
+            if config.data is not None:
+                data_updates = {"dataset_root": str(self.dataset_root), "manifest": str(self.dataset_root / "manifest.json")}
+                if source_format is not None:
+                    data_updates["source_format"] = source_format
+                config = config.model_copy(update={"data": config.data.model_copy(update=data_updates)})
+            if config.data is None:
+                selected_days = days or discovered_days
+                split_updates = {"train": selected_days, "val": selected_days, "test": selected_days}
+                config = config.model_copy(update={"splits": config.splits.model_copy(update=split_updates)})
         self.config = config
         selected_root = output_root if output_root is not None else config.output_root
         self.output_root = resolve(expand_env_path(str(selected_root)))
@@ -110,15 +146,27 @@ class M3Pipeline:
         if prep is None:
             raise ValueError("prepare stage requested but config has no prepare section")
         shard_root = self.output_root / "shards"
-        source_format = getattr(prep, "source_format", "wind_csv")
-        source_root = resolve(getattr(prep, "dataset_root", None) or prep.source_root)
+        source_format = getattr(prep, "source_format", None)
+        if source_format is None:
+            raise ValueError("data format is required: pass --format/--source-format")
+        source_root = self.dataset_root or resolve(getattr(prep, "dataset_root", None) or prep.source_root)
+        logger.info("[prepare] started")
+        if self.dataset_name:
+            logger.info("[prepare] dataset: %s", self.dataset_name)
+        logger.info("[prepare] format: %s", source_format)
+        for day in prep.days:
+            for code in prep.codes or []:
+                logger.info("[prepare] processing %s/%s", day, code)
         if source_format == "parquet":
             try:
-                return self._run_parquet_prepare(source_root, shard_root, prep, force)
+                result = self._run_parquet_prepare(source_root, shard_root, prep, force)
             except PreparationError:
                 raise
             except Exception as exc:
                 raise PreparationError(str(exc)) from exc
+            logger.info("[prepare] completed")
+            logger.info("[prepare] output: %s", self._display_path(result))
+            return result
         if source_format in {"csv", "excel", "jsonl"}:
             from m3_platform.data_pipeline.convert.service import prepare_dataset
             try:
@@ -127,6 +175,8 @@ class M3Pipeline:
                 if isinstance(exc, PreparationError):
                     raise
                 raise PreparationError(str(exc)) from exc
+            logger.info("[prepare] completed")
+            logger.info("[prepare] output: %s", self._display_path(shard_root))
             return shard_root
         argv = [
             "--source-root", str(source_root),
@@ -151,6 +201,8 @@ class M3Pipeline:
             raise
         except Exception as exc:
             raise PreparationError(str(exc)) from exc
+        logger.info("[prepare] completed")
+        logger.info("[prepare] output: %s", self._display_path(shard_root))
         return shard_root
 
     def _run_parquet_prepare(self, source_root: Path, shard_root: Path, prep, force: bool) -> Path:

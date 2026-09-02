@@ -1,9 +1,6 @@
 # External tabular input example. Replace source_root and column names for your vendor.
 output_root: ${M3_OUTPUT_ROOT}/tabular-run
 data:
-  dataset_root: ${M3_OUTPUT_ROOT}/tabular-run/shards
-  manifest: ${M3_OUTPUT_ROOT}/tabular-run/shards/manifest.json
-  source_format: parquet
   event_mode: strict_events
 splits:
   strategy: time
@@ -11,9 +8,8 @@ splits:
   val: ["20240103"]
   test: ["20240104"]
 prepare:
-  source_format: csv
-  source_root: ${M3_DATA_ROOT}/tabular
-  days: ["20240102", "20240103", "20240104"]
+  # dataset and format are supplied on the command line:
+  # m3-prepare --dataset <name> --format csv
   mapping:
     day: trade_date
     code: symbol

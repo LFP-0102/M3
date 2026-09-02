@@ -2,9 +2,6 @@
 output_root: ${M3_OUTPUT_ROOT}/m3-run
 
 data:
-  dataset_root: ${M3_DATA_ROOT}
-  manifest: ${M3_DATA_ROOT}/manifest.json
-  source_format: parquet
   event_mode: strict_events
 
 splits:
@@ -20,9 +17,8 @@ distributed:
   output_policy: rank0
 
 prepare:
-  source_format: parquet
-  dataset_root: ${M3_DATA_ROOT}
-  days: ["20240101", "20240102", "20240103", "20240104"]
+  # dataset and format are supplied on the command line:
+  # m3-run --dataset <name> --format parquet
 
 train:
   model_size: base

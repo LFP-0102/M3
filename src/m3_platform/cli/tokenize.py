@@ -35,13 +35,16 @@ def _build_parser():
     parser = argparse.ArgumentParser(description="Offline-tokenize prepared shards into streaming windows.")
     add_config_args(parser, force=True)
     add_override_args(parser, _SPEC)
+    parser.add_argument("--dataset", "--dataset-name", dest="dataset", default=None,
+                        help="Dataset folder name under data/raw/<dataset>.")
     return parser
 
 
 @cli_entry
 def main(argv: Optional[list[str]] = None) -> int:
     args = _build_parser().parse_args(argv)
-    pipe = build_merged_pipeline(load_config(args.config), "tokenize", collect_overrides(args, _SPEC), args.output_root)
+    pipe = build_merged_pipeline(load_config(args.config), "tokenize", collect_overrides(args, _SPEC), args.output_root,
+                                 dataset_name=args.dataset)
     tokenized_root = pipe.run_tokenize(force=args.force)
     if tokenized_root is None:
         logger.info("tokenize: no tokenize section configured (or empty splits); nothing to do. Use m3-run for the full flow.")

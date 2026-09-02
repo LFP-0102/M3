@@ -118,6 +118,9 @@ def _check_checkpoints(config: M3Config, report: PreflightReport) -> None:
 def _check_manifest(config: M3Config, report: PreflightReport) -> None:
     data = config.data
     assert data is not None
+    if not data.dataset_root or not data.manifest:
+        report.errors.append("dataset selection missing: pass --dataset-name so dataset_root and manifest can be resolved")
+        return
     try:
         root = expand_env_path(data.dataset_root)
     except ValueError as exc:

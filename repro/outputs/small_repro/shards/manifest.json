@@ -1,0 +1,80 @@
+{
+  "legacy_npz": true,
+  "paper_encoding": {
+    "format": "paper_m3_v1",
+    "features": [
+      "relative_open_price",
+      "log_volume",
+      "delta_time_seconds",
+      "action",
+      "side"
+    ],
+    "action": {
+      "1": "add",
+      "0": "cancel"
+    },
+    "side": {
+      "1": "bid",
+      "0": "ask"
+    },
+    "price_anchor": "daily open price (yuan)",
+    "lob_side_order": [
+      "ask",
+      "bid"
+    ],
+    "units": {
+      "price": "yuan",
+      "volume": "shares",
+      "delta_time": "seconds"
+    }
+  },
+  "event_mode": "proxy_events",
+  "semantic_notes": "SZSE proxy stream: adds from 逐笔委托 types 0/1; cancels from 逐笔成交 code C linked by exchange order sequence.",
+  "source_root": "C:\\Users\\刘赋平\\Desktop\\M3\\data\\raw\\20260105",
+  "days": [
+    "20260105"
+  ],
+  "codes": [
+    "000001.SZ"
+  ],
+  "sessions": "both",
+  "gap_policy": "reset",
+  "price_scale": 10000.0,
+  "raw_source_read_only": true,
+  "cancel_linkage": "逐笔成交 成交代码'C' -> 逐笔委托 交易所委托号 (see repro/wind_io.py)",
+  "shards": [
+    {
+      "day": "20260105",
+      "code": "000001.SZ",
+      "status": "ok",
+      "events": 20000,
+      "open_price": 11.42,
+      "audit": {
+        "order_rows": 79814,
+        "adds_kept": 17193,
+        "adds_skipped_type": 75,
+        "adds_skipped_price_volume": 145,
+        "cancel_rows": 2810,
+        "cancels_kept": 2807,
+        "cancels_unmatched": 3,
+        "cancels_zero_volume": 0,
+        "dropped_out_of_session": 7128,
+        "delta_time_seconds": {
+          "p50": 0.03999999910593033,
+          "p95": 0.4099999964237213,
+          "p99": 0.6899999976158142,
+          "max": 1.659999966621399
+        },
+        "relative_open_price": {
+          "p0.5": -0.10070052742958069,
+          "p99.5": 0.09894920885562897,
+          "min": -0.10070052742958069,
+          "max": 0.09894920885562897
+        },
+        "add_fraction": 0.85965,
+        "buy_fraction_among_adds": 0.45861688256263733
+      },
+      "output": "C:\\Users\\刘赋平\\Desktop\\M3\\repro\\outputs\\small_repro\\shards\\20260105\\000001.SZ\\events.npz"
+    }
+  ]
+}

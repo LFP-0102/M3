@@ -1,18 +1,10 @@
 {
   "output_root": "repro/outputs/small_repro",
   "prepare": {
-    "source_root": "data/raw",
-    "days": ["20240102", "20240103"],
-    "codes": ["000001.SZ", "000002.SZ", "000333.SZ"],
     "max_events_per_shard": 20000,
     "sessions": "both",
     "gap_policy": "reset",
     "price_scale": 10000.0
-  },
-  "splits": {
-    "train": ["20240102"],
-    "val": ["20240103"],
-    "test": ["20240103"]
   },
   "train": {
     "tokenizer_checkpoint": "model/tokenizer/base/best.pt",

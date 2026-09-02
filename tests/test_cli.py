@@ -59,8 +59,7 @@ class ConfigEquivalenceTest(unittest.TestCase):
         raw = json.loads((ROOT / "configs" / "small_repro.json").read_text(encoding="utf-8"))
         cfg = load_config(ROOT / "configs" / "small_repro.json")
         self.assertEqual(cfg.output_root, raw["output_root"])
-        for section, model in (("prepare", cfg.prepare), ("splits", cfg.splits),
-                               ("train", cfg.train), ("evaluate", cfg.evaluate)):
+        for section, model in (("prepare", cfg.prepare), ("train", cfg.train), ("evaluate", cfg.evaluate)):
             self.assertIsNotNone(model)
             dumped = model.model_dump()
             for key, value in raw[section].items():
@@ -89,6 +88,8 @@ class CliSmokeTest(unittest.TestCase):
         proc = self._run("m3_platform.cli.run", "--help")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("--stage", proc.stdout)
+        self.assertIn("--dataset", proc.stdout)
+        self.assertIn("--format", proc.stdout)
 
     def test_validate_help(self):
         proc = self._run("m3_platform.cli.validate", "--help")

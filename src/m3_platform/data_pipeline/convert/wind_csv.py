@@ -68,6 +68,15 @@ SESSIONS = {
     "both": ((93_000_000, 113_000_000), (130_000_000, 150_000_000)),
 }
 
+
+def resolve_source_folder(source_root: Path, day: str, code: str) -> Path:
+    """Resolve legacy ``day/day/code`` and dataset ``day/code`` layouts."""
+    candidates = [source_root / day / day / code, source_root / day / code, source_root / code]
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return candidates[0]
+
 MORNING_OPEN = 93_000_000
 
 
@@ -95,7 +104,7 @@ def build_events(
     """Compose the add/cancel stream for one (day, code) and return arrays + audit."""
 
     sessions = SESSIONS[sessions_key]
-    folder = source_root / day / day / code
+    folder = resolve_source_folder(source_root, day, code)
     order_path = folder / "逐笔委托.csv"
     trade_path = folder / "逐笔成交.csv"
     quote_path = folder / "行情.csv"
@@ -323,7 +332,7 @@ def main(argv: list[str] | None = None) -> None:
     for day in args.days:
         for code in codes:
             destination = args.output / day / code / "events.npz"
-            source_folder = args.source_root / day / day / code
+            source_folder = resolve_source_folder(args.source_root, day, code)
             required_sources = [source_folder / "逐笔委托.csv", source_folder / "行情.csv"]
             missing_sources = [str(path) for path in required_sources if not path.exists()]
             if missing_sources:
@@ -366,7 +375,7 @@ def main(argv: list[str] | None = None) -> None:
                     "events": int(result["events"].shape[0]),
                     "open_price": result["open_price"],
                     "audit": result["audit"],
-                    "output": str(destination),
+                    "output": str(final_output / day / code / "events.npz") if staging_output is not None else str(destination),
                 }
             )
     failures = [s for s in manifest["shards"] if s.get("status") in {"missing_source", "no_open_price", "empty", "non_finite", "invalid_source"}]
@@ -375,7 +384,6 @@ def main(argv: list[str] | None = None) -> None:
             shutil.rmtree(staging_output, ignore_errors=True)
         raise PreparationError("preparation failed for required partitions: " + ", ".join(f"{s.get('day')}/{s.get('code')} ({s.get('status')})" for s in failures))
     (args.output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({"output": str(args.output), "shards": manifest["shards"]}, ensure_ascii=False, indent=2))
     if staging_output is not None:
         backup = None
         try:
@@ -390,13 +398,18 @@ def main(argv: list[str] | None = None) -> None:
             if backup is not None:
                 shutil.rmtree(backup, ignore_errors=True)
         except Exception:
-            if final_output.exists() and final_output != staging_output:
+            # Preserve an existing output when overwrite was refused before
+            # the atomic swap.  Only remove ``final_output`` during rollback
+            # if it replaced a backup and may contain a partial new result.
+            if backup is not None and final_output.exists():
                 shutil.rmtree(final_output, ignore_errors=True)
             if backup is not None and backup.exists() and not final_output.exists():
                 backup.replace(final_output)
             if staging_output.exists():
                 shutil.rmtree(staging_output, ignore_errors=True)
             raise
+    reported_output = final_output if staging_output is not None else args.output
+    print(json.dumps({"output": str(reported_output), "shards": manifest["shards"]}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

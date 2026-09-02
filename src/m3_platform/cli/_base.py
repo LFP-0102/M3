@@ -60,8 +60,11 @@ def load_config(config_path: Optional[Path]) -> M3Config:
     return M3Config(**raw)
 
 
-def make_pipeline(config: M3Config, output_root: Optional[Path]) -> M3Pipeline:
-    return M3Pipeline(config, output_root=output_root)
+def make_pipeline(config: M3Config, output_root: Optional[Path], *, dataset_name: str | None = None,
+                  data_root: Optional[Path] = None, days: Optional[list[str]] = None,
+                  codes: Optional[list[str]] = None, source_format: str | None = None) -> M3Pipeline:
+    return M3Pipeline(config, output_root=output_root, dataset_name=dataset_name,
+                      data_root=data_root, days=days, codes=codes, source_format=source_format)
 
 
 def cli_entry(fn: Callable) -> Callable:
@@ -79,7 +82,9 @@ def cli_entry(fn: Callable) -> Callable:
 
 
 def build_merged_pipeline(config: M3Config, section: str, overrides: Dict[str, Any],
-                          output_root: Optional[Path]) -> M3Pipeline:
+                          output_root: Optional[Path], *, dataset_name: str | None = None,
+                          data_root: Optional[Path] = None, days: Optional[list[str]] = None,
+                          codes: Optional[list[str]] = None, source_format: str | None = None) -> M3Pipeline:
     """Apply per-section CLI overrides and return a pipeline.
 
     ``Merger`` rebuilds the config via ``model_copy``, so the returned merger is
@@ -87,4 +92,5 @@ def build_merged_pipeline(config: M3Config, section: str, overrides: Dict[str, A
     """
     merger = Merger(config)
     merger.apply_overrides(section, overrides)
-    return M3Pipeline(merger.config, output_root=output_root)
+    return M3Pipeline(merger.config, output_root=output_root, dataset_name=dataset_name,
+                      data_root=data_root, days=days, codes=codes, source_format=source_format)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import re
-from typing import Literal
+from typing import Literal, Optional
 
 from pydantic import Field, field_validator
 
@@ -33,9 +33,9 @@ def expand_env_value(value: str) -> str:
 
 
 class DataConfig(BaseConfig):
-    dataset_root: str = Field(..., description="Canonical Parquet dataset root")
-    manifest: str = Field(default="manifest.json", description="Dataset manifest path")
-    source_format: Literal["parquet", "wind_csv"] = "parquet"
+    dataset_root: Optional[str] = Field(default=None, description="Injected at runtime from --dataset-name")
+    manifest: Optional[str] = Field(default=None, description="Injected at runtime from --dataset-name")
+    source_format: Optional[Literal["parquet", "wind_csv", "csv", "excel", "jsonl"]] = None
     event_mode: Literal["strict_events", "proxy_events"]
 
     @field_validator("dataset_root", "manifest", mode="before")

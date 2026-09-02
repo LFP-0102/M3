@@ -46,7 +46,13 @@ BUY=0/SELL=1 的常量，`replay_paper_events` 在引擎边界做转换（见
 
 ## 原始 Wind CSV（只读）
 
-`prepare.source_root` 下按 `<day>/<day>/<code>/` 存放：
+`data/raw/<dataset>/` 下按以下任一布局存放（推荐单日数据集直接使用 `<code>/`）：
+
+```text
+data/raw/<dataset>/<day>/<day>/<code>/
+data/raw/<dataset>/<day>/<code>/
+data/raw/<dataset>/<code>/
+```
 
 - `逐笔委托.csv`：加单来源（委托类型 `'0'`/`'1'`，价格/数量为正才保留）
 - `逐笔成交.csv`：撤单来源（成交代码 `'C'`，经 `逐笔委托.交易所委托号` 回链原单）
@@ -66,8 +72,6 @@ canonical Parquet，不改变 manifest、双 hash、`event_mode` 或时间切分
 
 ```yaml
 prepare:
-  source_format: csv   # excel 或 jsonl
-  source_root: /srv/input
   mapping:
     day: trade_date
     code: symbol
@@ -94,7 +98,9 @@ Excel 读取需要 `m3-platform[excel]`（openpyxl）；三种适配器均需要
 | `max_events_per_shard` | 每 (day, code) 事件上限，`None` 保留全天 |
 | `days` / `codes` | 日期与股票代码列表；`codes` 与 `constituents` 二选一 |
 
-`prepare` 的 skip-existing 只检查目标 `events.npz` 是否存在，不校验源 CSV；源缺失时
+`m3-prepare --dataset <name> --format <format>` 中的 `--format` 必须显式指定，不会根据
+扩展名或目录内容猜测；旧版 `--source-format` 仅作为兼容别名。`prepare` 的 skip-existing
+只检查目标 `events.npz` 是否存在，不校验源 CSV；源缺失时
 标记 `missing_source` 而不是静默跳过。
 
 直接调用底层 `prepare_dataset("wind_csv", ...)` 时不会自动继承 CLI/pipeline 的全部严格
@@ -116,7 +122,7 @@ Excel 读取需要 `m3-platform[excel]`（openpyxl）；三种适配器均需要
 
 ## proxy_events 与扩展前提
 
-当前 `configs/small_repro.json` 的两日数据是 **`proxy_events`**：加单+撤单代理流
+当前 `configs/small_repro.json` 通过 Wind CSV 生成的是 **`proxy_events`**：加单+撤单代理流
 （撤单来自逐笔成交 code C 回链），`add_fraction ≈ 0.83-0.87`。它是小规模 pipeline
 复现，**不代表论文规模的 strict reproduction**。
 

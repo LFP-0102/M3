@@ -14,17 +14,13 @@ GAP_POLICIES = ("reset", "raw")
 
 
 class PrepareConfig(BaseConfig):
-    source_format: str = Field(default="wind_csv", description="输入格式: wind_csv/parquet/csv/excel/jsonl")
+    source_format: Optional[str] = Field(default=None, description="输入格式(运行时由 --format 指定)")
     mapping: Optional[dict[str, Any]] = Field(default=None, description="通用表格列映射")
-    dataset_root: Optional[str] = Field(default=None, description="Parquet 数据集根目录(默认使用 source_root)")
-    source_root: str = Field(
-        default="data/raw",
-        description="原始数据根目录(按 <day>/<day>/<code>/ 组织)",
-        json_schema_extra={"yaml_comment": "原始 Wind CSV 根目录"},
-    )
+    dataset_root: Optional[str] = Field(default=None, description="运行时由 --dataset-name 注入")
+    source_root: Optional[str] = Field(default=None, description="运行时由 --dataset-name 注入")
     days: List[str] = Field(
         default_factory=list,
-        description="交易日列表, 如 20240102",
+        description="交易日筛选；未提供时由数据集目录自动发现",
         json_schema_extra={"yaml_comment": "交易日(YYYYMMDD)列表"},
     )
     codes: Optional[List[str]] = Field(
@@ -74,7 +70,9 @@ class PrepareConfig(BaseConfig):
 
     @field_validator("source_format")
     @classmethod
-    def _validate_source_format(cls, v: str) -> str:
+    def _validate_source_format(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
         if v not in {"wind_csv", "parquet", "csv", "excel", "jsonl"}:
             raise ValueError("source_format 必须是 wind_csv/parquet/csv/excel/jsonl")
         return v
