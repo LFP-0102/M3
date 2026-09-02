@@ -16,3 +16,7 @@ class SplitsConfig(BaseConfig):
     train: List[str] = Field(default_factory=list, json_schema_extra={"yaml_comment": "训练日列表"})
     val: List[str] = Field(default_factory=list, json_schema_extra={"yaml_comment": "验证日列表"})
     test: List[str] = Field(default_factory=list, json_schema_extra={"yaml_comment": "测试日列表"})
+
+
+# Public singular alias used by the full-data configuration contract.
+SplitConfig = SplitsConfig
