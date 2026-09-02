@@ -82,12 +82,16 @@ def capture_training_state(
     """Capture model/optimizer/scheduler/AMP, cursor and RNG state for resume."""
     unwrapped = model.module if hasattr(model, "module") else model
     meta = dict(metadata or {})
+    cursor = dict(data_cursor or sampler_cursor or {})
+    amp_state = None if scaler is None else scaler.state_dict()
     state: dict[str, Any] = {
         "model_state_dict": unwrapped.state_dict(),
         "optimizer_state_dict": None if optimizer is None else optimizer.state_dict(),
         "scheduler_state_dict": None if scheduler is None else scheduler.state_dict(),
-        "amp_state_dict": None if scaler is None else scaler.state_dict(),
-        "data_cursor": dict(data_cursor or sampler_cursor or {}),
+        "amp_state_dict": amp_state,
+        "amp_state": amp_state,
+        "data_cursor": cursor,
+        "sampler_state": cursor,
         "metadata": meta,
         "rng_state": {
             "torch": torch.get_rng_state(),
