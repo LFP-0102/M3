@@ -19,6 +19,7 @@ from m3_platform.common.logging_utils import get_logger
 from m3_platform.common.paths import resolve
 from m3_platform.data_pipeline.convert.wind_csv import main as prepare_main
 from m3_platform.data_pipeline.convert.parquet import ParquetConverter
+from m3_platform.data_pipeline.convert.errors import PreparationError
 from m3_platform.data_pipeline.split.strategies import by_days
 from m3_platform.data_pipeline.tokenize import main as tokenize_main
 from m3_platform.data_validation.service import run_audit as run_audit_service
@@ -63,7 +64,12 @@ class M3Pipeline:
         source_format = getattr(prep, "source_format", "wind_csv")
         source_root = resolve(getattr(prep, "dataset_root", None) or prep.source_root)
         if source_format == "parquet":
-            return self._run_parquet_prepare(source_root, shard_root, prep, force)
+            try:
+                return self._run_parquet_prepare(source_root, shard_root, prep, force)
+            except PreparationError:
+                raise
+            except Exception as exc:
+                raise PreparationError(str(exc)) from exc
         argv = [
             "--source-root", str(source_root),
             "--days", *prep.days,
@@ -81,7 +87,12 @@ class M3Pipeline:
         if force:
             argv.append("--overwrite")
         argv.append("--strict-fail")
-        prepare_main(argv)
+        try:
+            prepare_main(argv)
+        except PreparationError:
+            raise
+        except Exception as exc:
+            raise PreparationError(str(exc)) from exc
         return shard_root
 
     def _run_parquet_prepare(self, source_root: Path, shard_root: Path, prep, force: bool) -> Path:

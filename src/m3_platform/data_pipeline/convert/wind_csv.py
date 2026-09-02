@@ -38,6 +38,7 @@ from pathlib import Path
 import numpy as np
 from m3_platform.data_pipeline.contract import PartitionRecord
 from m3_platform.data_pipeline.hashing import compute_dataset_content_hash
+from m3_platform.data_pipeline.convert.errors import PreparationError
 
 from m3_platform.data_pipeline.convert.registry import converter
 from m3_platform.data_pipeline.wind_io import (
@@ -300,6 +301,7 @@ def main(argv: list[str] | None = None) -> None:
     final_output = args.output
     staging_output = None
     if args.strict_fail:
+        final_output.parent.mkdir(parents=True, exist_ok=True)
         staging_output = Path(tempfile.mkdtemp(prefix=f".{final_output.name}.", dir=str(final_output.parent)))
         args.output = staging_output
     args.output.mkdir(parents=True, exist_ok=True)
@@ -367,7 +369,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.strict_fail and failures:
         if staging_output is not None:
             shutil.rmtree(staging_output, ignore_errors=True)
-        raise RuntimeError("preparation failed for required partitions: " + ", ".join(f"{s.get('day')}/{s.get('code')} ({s.get('status')})" for s in failures))
+        raise PreparationError("preparation failed for required partitions: " + ", ".join(f"{s.get('day')}/{s.get('code')} ({s.get('status')})" for s in failures))
     (args.output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"output": str(args.output), "shards": manifest["shards"]}, ensure_ascii=False, indent=2))
     if staging_output is not None:

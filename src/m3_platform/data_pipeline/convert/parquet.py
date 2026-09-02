@@ -9,6 +9,7 @@ from typing import Sequence
 from m3_platform.data_pipeline.contract import DatasetManifest, PartitionRecord
 from m3_platform.data_pipeline.hashing import compute_dataset_content_hash
 from m3_platform.data_pipeline.parquet_io import ParquetDatasetReader
+from .errors import PreparationError
 
 
 class ParquetConverter:
@@ -46,9 +47,9 @@ class ParquetConverter:
                 present.add((day, code))
             missing = sorted(requested - present)
             if missing:
-                raise ValueError("missing required parquet partitions: " + ", ".join(f"{d}/{c}" for d, c in missing))
+                raise PreparationError("missing required parquet partitions: " + ", ".join(f"{d}/{c}" for d, c in missing))
         if not selected:
-            raise ValueError(f"no parquet partitions found under {src_events}")
+            raise PreparationError(f"no parquet partitions found under {src_events}")
 
         source_manifest = {}
         manifest_path = source_root / "manifest.json"
@@ -56,7 +57,7 @@ class ParquetConverter:
             source_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         mode = event_mode or source_manifest.get("event_mode")
         if mode not in {"strict_events", "proxy_events"}:
-            raise ValueError("Parquet manifest must declare event_mode as strict_events or proxy_events")
+            raise PreparationError("Parquet manifest must declare event_mode as strict_events or proxy_events")
 
         output_root.mkdir(parents=True, exist_ok=True)
         records: list[PartitionRecord] = []
@@ -83,4 +84,3 @@ class ParquetConverter:
         payload["dataset_content_hash"] = content_hash
         (output_root / "manifest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         return manifest
-
