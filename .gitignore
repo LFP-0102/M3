@@ -28,6 +28,7 @@ _smoke_out/
 _wheel_test/
 .tmp_wheel/
 _release_wheel/
+_release_wheel2/
 
 # Temporary document/slide inspection artifacts
 all_text.txt
