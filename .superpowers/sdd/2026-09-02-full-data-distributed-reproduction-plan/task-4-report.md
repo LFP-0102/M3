@@ -2,7 +2,9 @@
 
 ## Status
 
-Implemented and committed as `ed352253` (`feat: stream parquet data and enforce distributed resume`).
+Implemented and committed as `ed352253` (`feat: stream parquet data and enforce distributed resume`),
+with follow-up commits `2b4cef7a` (Parquet evaluation input) and `f50587e6`
+(sampler/AMP checkpoint aliases); report commit is `179ac395`.
 
 ## Delivered
 
