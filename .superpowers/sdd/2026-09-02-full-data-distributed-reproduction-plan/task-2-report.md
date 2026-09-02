@@ -1,0 +1,29 @@
+# Task 2 实施报告
+
+## Status
+
+已完成：新增 Parquet 输入准备适配器，扩展 `m3-prepare` 的 `--source-format`/`--dataset-root` 参数，并让 Wind CSV 缺失或无效必需分区以非零状态失败且不写成功 manifest。保留既有小规模 Wind CSV/NPZ 行为。
+
+## Commit
+
+- `3af884a4 feat: support parquet preparation and fail-fast inputs`
+
+## Tests
+
+- `\.venv\Scripts\python.exe -m pytest tests/test_prepare_parquet.py tests/test_prepare_missing_source.py -q`
+  - 结果：`2 passed, 1 skipped`（Parquet 测试因当前环境缺少 `pyarrow` 自动跳过）。
+- `\.venv\Scripts\python.exe -m pytest tests/test_prepare_validation.py tests/test_cli.py -q`
+  - 结果：`14 passed`。
+
+## 主要实现
+
+- `ParquetConverter` 支持 canonical `events/day=.../code=.../*.parquet` 分区的筛选、复制、读取校验及 manifest 双 hash 写入。
+- `PrepareConfig` 增加 `source_format`（`wind_csv`/`parquet`）和 `dataset_root`。
+- `M3Pipeline.run_prepare` 按输入格式分发；Wind CSV 通过 `--strict-fail` 聚合缺失/无效分区并失败。
+- Wind manifest 增加 schema/version、partition 列表、`manifest_hash` 与 `dataset_content_hash`（可生成分区时）。
+
+## Concerns
+
+1. 当前虚拟环境未安装 `pyarrow`，Parquet 集成测试只验证了收集与跳过逻辑；服务器/CI 需安装 Parquet 可选依赖后重跑。
+2. Wind CSV 严格失败路径会删除本次输出目录以保证不留下“成功 manifest”；请勿把输出目录与其他制品混用。
+3. `prepare_dataset(..., source_format="wind_csv")` 保留由 pipeline CLI 调用的旧适配入口，通用函数暂只直接实现 Parquet 分支。
