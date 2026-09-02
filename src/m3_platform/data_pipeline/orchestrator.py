@@ -29,6 +29,8 @@ from m3_platform.model_train.service import main as train_main
 from m3_platform.runtime_config.pipeline_config import M3Config
 from m3_platform.runtime_config.preflight import PreflightReport
 from m3_platform.runtime_config.data_config import expand_env_path
+from m3_platform.common.run_context import RunContext
+from m3_platform.data_pipeline.contract import DatasetManifest
 
 logger = get_logger(logger_name="m3_platform.pipeline")
 
@@ -73,6 +75,26 @@ class M3Pipeline:
         self.config = config
         selected_root = output_root if output_root is not None else config.output_root
         self.output_root = resolve(expand_env_path(str(selected_root)))
+        self.provenance = None
+
+    @staticmethod
+    def _display_path(path: Path) -> str:
+        """Keep legacy artifacts portable when output_root was relative."""
+        try:
+            return str(path.relative_to(Path.cwd()))
+        except ValueError:
+            return str(path)
+
+    def _capture_provenance(self) -> None:
+        manifest_path = self.output_root / "shards" / "manifest.json"
+        if not manifest_path.exists():
+            return
+        try:
+            manifest = DatasetManifest.from_dict(json.loads(manifest_path.read_text(encoding="utf-8")))
+            self.provenance = RunContext.capture(self.config, manifest, self.output_root)
+            self.provenance.write(self.output_root)
+        except Exception as exc:
+            logger.warning("[provenance] capture failed: %s", exc)
 
     def run_preflight(self) -> PreflightReport:
         report = PreflightReport.validate(self.config, self.output_root)
@@ -167,6 +189,7 @@ class M3Pipeline:
 
     def run_train(self) -> None:
         self.run_preflight()
+        self._capture_provenance()
         cfg = self.config.train
         if cfg is None:
             raise ValueError("train stage requested but config has no train section")
@@ -220,8 +243,8 @@ class M3Pipeline:
                 "mode": "released_baseline",
                 "tokenizer_checkpoint": str(tokenizer_ref) if tokenizer_ref else None,
                 "ar_checkpoint": str(released_ar),
-                "train_shards": [str(p) for p in shard_paths(self.output_root / "shards", splits.train)],
-                "val_shards": [str(p) for p in shard_paths(self.output_root / "shards", splits.val)],
+                "train_shards": [self._display_path(Path(p)) for p in shard_paths(self.output_root / "shards", splits.train)],
+                "val_shards": [self._display_path(Path(p)) for p in shard_paths(self.output_root / "shards", splits.val)],
                 "tokenizer_steps": 0,
                 "ar_steps": 0,
                 "model_size": "base",
@@ -286,17 +309,34 @@ class M3Pipeline:
         if not manifest_path.exists():
             raise FileNotFoundError(f"{manifest_path} missing; run the prepare stage first")
         audit_dir = self.output_root / "audit"
+        if self.provenance is None:
+            self._capture_provenance()
+        manifest_payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+        audit_provenance = None if manifest_payload.get("legacy_npz") else self.provenance
+        audit_manifest_path = manifest_path
+        try:
+            audit_manifest_path = manifest_path.relative_to(Path.cwd())
+        except ValueError:
+            pass
+        feature_clip_path = self.output_root / "train" / "feature_clip.npz"
+        try:
+            feature_clip_path = feature_clip_path.relative_to(Path.cwd())
+        except ValueError:
+            pass
         run_audit_service(
-            manifest_path,
-            feature_clip=self.output_root / "train" / "feature_clip.npz",
+            audit_manifest_path,
+            feature_clip=feature_clip_path,
             audit_dir=audit_dir,
+            provenance=audit_provenance,
         )
         logger.info(f"[audit] {audit_dir / 'audit.json'}")
         return audit_dir / "audit.json"
 
     # -- report -------------------------------------------------------------
     def write_report(self, elapsed_seconds: float) -> Path:
-        report_path = write_report(self.config.model_dump(), self.output_root, self.output_root / "evaluation", elapsed_seconds)
+        if self.provenance is None:
+            self._capture_provenance()
+        report_path = write_report(self.config.model_dump(), self.output_root, self.output_root / "evaluation", elapsed_seconds, provenance=self.provenance)
         logger.info(f"[report] {report_path}")
         return report_path
 
