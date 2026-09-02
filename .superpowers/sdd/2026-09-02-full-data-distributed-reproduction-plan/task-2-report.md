@@ -38,3 +38,10 @@ Additional verification:
 
 - `\.venv\Scripts\python.exe -m pytest tests/test_prepare_missing_source.py tests/test_prepare_validation.py tests/test_prepare_service.py -q` — `4 passed`.
 - `\.venv\Scripts\python.exe -m pytest tests/test_prepare_parquet.py tests/test_prepare_missing_source.py tests/test_prepare_service.py tests/test_prepare_validation.py tests/test_cli.py -q` — `17 passed, 1 skipped` (`pyarrow` unavailable).
+
+## PreparationError contract fix
+
+- Added stable `m3_platform.data_pipeline.convert.errors.PreparationError`.
+- `M3Pipeline.run_prepare` wraps Wind CSV and Parquet adapter failures in `PreparationError`; CLI continues returning nonzero through `cli_entry`.
+- Aggregated missing-partition messages include every requested day/code pair.
+- Regression suite: `tests/test_preparation_error.py` plus preparation tests — `5 passed`.
