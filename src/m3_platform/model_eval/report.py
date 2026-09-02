@@ -32,6 +32,8 @@ def write_report(config: dict, output_root: Path, eval_dir: Path, elapsed_second
         lines.append("\n## 可复现性指纹\n")
         lines.append(f"- event_mode：`{mode}`；manifest_hash：`{data.get('manifest_hash', manifest.get('manifest_hash', 'unknown'))}`；dataset_content_hash：`{data.get('dataset_content_hash', manifest.get('dataset_content_hash', 'unknown'))}`")
         lines.append(f"- git revision：`{data.get('git_revision', 'unknown')}`；Python：`{data.get('python_version', 'unknown')}`；PyTorch：`{data.get('pytorch_version', 'unknown')}`；CUDA：`{data.get('cuda_version', 'unknown')}`；world-size：`{data.get('world_size', 'unknown')}`；seed：`{data.get('seed', 'unknown')}`\n")
+        if data.get("run_context_path"):
+            lines.append(f"- 运行上下文：`{data['run_context_path']}`\n")
     lines.append("\n## 分片审计\n")
     lines.append("| 分片 | 事件数 | 开盘价 | 加单占比 | 加单中买占比 | Δτ p95 (s) | Δτ max (s) | 撤单匹配失败 |")
     lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")

@@ -15,7 +15,6 @@ import json
 import os
 import platform
 import subprocess
-import sys
 import tempfile
 from typing import Any
 
@@ -91,6 +90,8 @@ class RunContext:
             raise ValueError("RunContext 未设置 output_root")
         root.mkdir(parents=True, exist_ok=True)
         target = root / "run_context.json"
+        if self.provenance:
+            self.provenance["run_context_path"] = str(target)
         payload = self.provenance or {"created_at": self.created_at, "stage": self.stage}
         fd, tmp_name = tempfile.mkstemp(prefix=".run_context.", suffix=".tmp", dir=str(root))
         try:

@@ -29,7 +29,7 @@ def run_audit(
     result = audit_manifest(manifest_path, feature_clip=feature_clip)
     if provenance is not None:
         data = getattr(provenance, "provenance", provenance)
-        for key in ("event_mode", "manifest_hash", "dataset_content_hash", "git_revision", "world_size", "seed"):
+        for key in ("event_mode", "manifest_hash", "dataset_content_hash", "git_revision", "world_size", "seed", "run_context_path"):
             if data.get(key) is not None:
                 result[key] = data[key]
     if audit_dir is not None:
