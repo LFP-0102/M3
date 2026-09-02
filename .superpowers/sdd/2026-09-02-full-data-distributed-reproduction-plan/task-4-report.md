@@ -57,3 +57,13 @@ with follow-up commits `2b4cef7a` (Parquet evaluation input) and `f50587e6`
   restarts. CPU torchrun selects Gloo and a CPU device when CUDA is unavailable.
 - Parquet evaluation uses the reader interface per shard while retaining bounded
   materialization of one shard at a time.
+
+## Final review fixes
+
+- Tokenization now parses `day=`/`code=` Hive path components and preserves a
+  legacy NPZ fallback; a regression test covers the canonical output tree.
+- Latest, best, and monthly checkpoint branches all enter the same collective
+  atomic-save path on every rank; rank zero alone performs the file replacement.
+- Resume validation is strict when `world_size` metadata is absent, with an
+  explicit legacy escape hatch. CPU distributed initialization forces `cpu`
+  whenever CUDA is unavailable.

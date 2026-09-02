@@ -31,6 +31,7 @@ def validate_resume_state(
     payload: Mapping[str, Any],
     current_world_size: int,
     allow_world_size_change: bool = False,
+    allow_legacy_missing_world_size: bool = False,
 ) -> None:
     """Validate checkpoint/runtime compatibility before loading a resume state.
 
@@ -42,7 +43,10 @@ def validate_resume_state(
     metadata = metadata if isinstance(metadata, dict) else {}
     saved = metadata.get("world_size", payload.get("world_size", metadata.get("num_gpus", payload.get("num_gpus"))))
     if saved is None:
-        return
+        if allow_legacy_missing_world_size:
+            warnings.warn("checkpoint has no world_size metadata; treating as legacy", RuntimeWarning, stacklevel=2)
+            return
+        raise ValueError("checkpoint world_size metadata is missing; set allow_legacy_missing_world_size=True for legacy checkpoints")
     try:
         saved_world_size = int(saved)
         current = int(current_world_size)
@@ -149,7 +153,7 @@ def _init_distributed(args: argparse.Namespace) -> tuple[int, int, str]:
             if backend == "nccl":
                 torch.cuda.set_device(local_rank)
                 return rank, world_size, f"cuda:{local_rank}"
-            return rank, world_size, str(args.device)
+            return rank, world_size, "cpu" if not torch.cuda.is_available() else str(args.device)
         return rank, world_size, args.device
     if int(args.num_gpus) > 1:
         raise SystemExit(

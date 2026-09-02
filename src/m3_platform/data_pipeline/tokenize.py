@@ -42,6 +42,19 @@ def expand_shards(patterns: list[str]) -> list[Path]:
     return files
 
 
+def _partition_tags(path: Path) -> tuple[str, str]:
+    """Extract day/code from canonical Hive-style path components."""
+    parts = path.parts
+    day = next((p.split("=", 1)[1] for p in parts if p.startswith("day=")), None)
+    code = next((p.split("=", 1)[1] for p in parts if p.startswith("code=")), None)
+    if day is None or code is None:
+        # Legacy NPZ tree fallback: <day>/<code>/events.npz
+        if len(parts) >= 3:
+            return parts[-3], parts[-2]
+        raise ValueError(f"cannot derive day/code from shard path: {path}")
+    return day, code
+
+
 def tokenize_shard(
     bundle,
     path: Path,
@@ -117,8 +130,7 @@ def main(argv: list[str] | None = None) -> None:
             if source_manifest.get(key) is not None:
                 manifest[key] = source_manifest[key]
     for path in shard_paths:
-        day = path.parent.parent.name
-        code = path.parent.name
+        day, code = _partition_tags(path)
         destination = args.output / day / code / "windows.pt"
         if destination.exists() and not args.overwrite:
             print(f"[tokenize] skipping existing {destination}")

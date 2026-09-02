@@ -202,8 +202,6 @@ def train_autoregressive(
         # Keep cadence state aligned across ranks; otherwise rank zero could
         # skip the next gather while another rank still enters it.
         last_saved_step = step
-        if rank != 0:
-            return
         checkpoint_metadata = dict(metadata)
         checkpoint_metadata["current_month"] = current_month or checkpoint_metadata.get("current_month")
         _save_ar_checkpoint(
@@ -268,9 +266,10 @@ def train_autoregressive(
             if validation_dataloader is not None and (eval_every is None or steps % int(eval_every) == 0):
                 val_metrics = _evaluate_autoregressive(model, config, validation_dataloader, target)
                 metrics = {**metrics, **{f"val_{k}": v for k, v in val_metrics.items()}}
-                if best_checkpoint_path is not None and rank == 0:
+                if best_checkpoint_path is not None:
                     if val_metrics["loss"] < best_val_loss:
-                        best_val_loss = val_metrics["loss"]
+                        if rank == 0:
+                            best_val_loss = val_metrics["loss"]
                         checkpoint_metadata = dict(metadata)
                         checkpoint_metadata["current_month"] = current_month or checkpoint_metadata.get("current_month")
                         cursor_for_save = {rank: data_cursor} if use_distributed else data_cursor
@@ -290,7 +289,7 @@ def train_autoregressive(
 
     if history:
         _maybe_save_latest(steps, history[-1], force=True)
-    if monthly_checkpoint_path is not None and rank == 0:
+    if monthly_checkpoint_path is not None:
         cursor_for_save = {rank: data_cursor} if use_distributed else data_cursor
         _save_ar_checkpoint(
             model, monthly_checkpoint_path, optimizer, steps, history[-1] if history else {},

@@ -15,6 +15,10 @@ def test_resume_rejects_world_size_change_by_default():
     with pytest.raises(ValueError, match="world_size"):
         validate_resume_state(payload, current_world_size=1)
 
+def test_resume_rejects_missing_world_size_metadata():
+    with pytest.raises(ValueError, match="world_size"):
+        validate_resume_state({"metadata": {}}, current_world_size=1)
+
 
 def test_resume_allows_explicit_experimental_world_size_change():
     payload = {"metadata": {"world_size": 2}}
