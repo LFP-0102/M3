@@ -29,6 +29,7 @@ _wheel_test/
 .tmp_wheel/
 _release_wheel/
 _release_wheel2/
+_release_final/
 
 # Temporary document/slide inspection artifacts
 all_text.txt
