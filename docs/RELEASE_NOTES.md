@@ -2,11 +2,11 @@
 
 ## 当前交付
 
-- Git commit: record the final release commit hash alongside this file (the hash changes when release metadata is amended).
+- Implementation commit: `d773da3e` (format adapters and delivery fixes)
 - Package: `m3_platform-0.1.0-py3-none-any.whl`
 - 构建方式：`python -m build --wheel`
 - 本地验证 wheel SHA256：
-  `470F0EA757A75D8C5632196906ACF8AEE0E40CEFFB1C4A62214ACDE5C4414A5B`
+  `80B0426E2DF253482D45BB4C2F3560BDCC3D03C6DC2FD4AD43CF440804525C5A`
 
 发布时应在最终构建环境重新计算 SHA256；wheel 文件名应与 Git commit 一并登记。
 
