@@ -45,6 +45,17 @@ m3-prepare --source-format parquet --dataset-root "$M3_DATA_ROOT" \
   --output-root "$M3_OUTPUT_ROOT"
 ```
 
+通用表格输入（CSV、Excel、JSONL）通过配置中的 `prepare.mapping` 映射外部列到标准
+字段，再统一输出 canonical Parquet：
+
+```bash
+m3-prepare --config configs/your_tabular.yaml --source-format csv \
+  --source-root /srv/input --output-root /srv/output
+```
+
+Excel 需要安装 `pip install 'm3-platform[excel]'`；mapping 必须包含 day、code、times、
+5 个事件字段、40 个 `lob` 字段和 6 个 `initial_state` 字段。
+
 ## m3-tokenize
 
 离线把分片 tokenize 成窗口文件（流式训练前置）。

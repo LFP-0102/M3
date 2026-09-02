@@ -1,0 +1,27 @@
+# External tabular input example. Replace source_root and column names for your vendor.
+output_root: ${M3_OUTPUT_ROOT}/tabular-run
+data:
+  dataset_root: ${M3_OUTPUT_ROOT}/tabular-run/shards
+  manifest: ${M3_OUTPUT_ROOT}/tabular-run/shards/manifest.json
+  source_format: parquet
+  event_mode: strict_events
+splits:
+  strategy: time
+  train: ["20240102"]
+  val: ["20240103"]
+  test: ["20240104"]
+prepare:
+  source_format: csv
+  source_root: ${M3_DATA_ROOT}/tabular
+  days: ["20240102", "20240103", "20240104"]
+  mapping:
+    day: trade_date
+    code: symbol
+    times: timestamp
+    relative_open_price: relative_open_price
+    log_volume: log_volume
+    delta_time_seconds: delta_time_seconds
+    action: action
+    side: side
+    lob: [lob_0, lob_1, lob_2, lob_3, lob_4, lob_5, lob_6, lob_7, lob_8, lob_9, lob_10, lob_11, lob_12, lob_13, lob_14, lob_15, lob_16, lob_17, lob_18, lob_19, lob_20, lob_21, lob_22, lob_23, lob_24, lob_25, lob_26, lob_27, lob_28, lob_29, lob_30, lob_31, lob_32, lob_33, lob_34, lob_35, lob_36, lob_37, lob_38, lob_39]
+    initial_state: [mid, best_bid, best_ask, time_since_open, open_price, return_from_open]
