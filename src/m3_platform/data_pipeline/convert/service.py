@@ -9,7 +9,7 @@ from m3_platform.data_pipeline.contract import DatasetManifest
 
 
 def prepare_dataset(
-    source_format: Literal["wind_csv", "parquet"],
+    source_format: str,
     source_root: Path,
     output_root: Path,
     *,
@@ -17,6 +17,7 @@ def prepare_dataset(
     codes: Sequence[str] | None = None,
     constituents: Path | None = None,
     force: bool = False,
+    mapping: dict | None = None,
 ) -> DatasetManifest:
     """Prepare a dataset through the selected source adapter."""
     if source_format == "parquet":
@@ -38,6 +39,11 @@ def prepare_dataset(
         payload = json.loads((Path(output_root) / "manifest.json").read_text(encoding="utf-8"))
         payload.setdefault("event_mode", "proxy_events")
         return DatasetManifest.from_dict(payload)
+    if source_format in {"csv", "excel", "jsonl"}:
+        from .tabular import TabularConverter
+        if mapping is None:
+            raise ValueError(f"{source_format} preparation requires a column mapping")
+        return TabularConverter().convert(source_root, output_root, mapping=mapping, days=days, codes=codes, overwrite=force)
     raise ValueError(f"unsupported source format: {source_format}")
 
 

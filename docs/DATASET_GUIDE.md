@@ -58,6 +58,32 @@ BUY=0/SELL=1 的常量，`replay_paper_events` 在引擎边界做转换（见
 - 撤单必须回链到同日的有效委托，否则计入 `cancels_unmatched`
 - 撤单价格取原委托价格、数量取成交记录数量
 
+## 通用 CSV / Excel / JSONL 导入
+
+企业交付提供 `csv`、`excel`、`jsonl` 三种适配器。它们只负责把外部表格映射为
+canonical Parquet，不改变 manifest、双 hash、`event_mode` 或时间切分契约。配置中使用
+`prepare.mapping` 声明源列名；`lob` 必须映射 40 个列，`initial_state` 必须映射 6 个列：
+
+```yaml
+prepare:
+  source_format: csv   # excel 或 jsonl
+  source_root: /srv/input
+  mapping:
+    day: trade_date
+    code: symbol
+    times: timestamp
+    relative_open_price: relative_open_price
+    log_volume: log_volume
+    delta_time_seconds: delta_time_seconds
+    action: action
+    side: side
+    lob: [lob_0, lob_1, "...", lob_39]
+    initial_state: [mid, best_bid, best_ask, time_since_open, open_price, return_from_open]
+```
+
+Excel 读取需要 `m3-platform[excel]`（openpyxl）；三种适配器均需要 pyarrow 写出 Parquet。
+缺失源、映射不完整或数值非法时会返回 `PreparationError`，不会覆盖已有输出。
+
 ## 关键参数语义
 
 | 参数 | 含义 |

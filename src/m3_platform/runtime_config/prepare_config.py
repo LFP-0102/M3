@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from pydantic import Field, field_validator
 
@@ -14,7 +14,8 @@ GAP_POLICIES = ("reset", "raw")
 
 
 class PrepareConfig(BaseConfig):
-    source_format: str = Field(default="wind_csv", description="输入格式: wind_csv 或 parquet")
+    source_format: str = Field(default="wind_csv", description="输入格式: wind_csv/parquet/csv/excel/jsonl")
+    mapping: Optional[dict[str, Any]] = Field(default=None, description="通用表格列映射")
     dataset_root: Optional[str] = Field(default=None, description="Parquet 数据集根目录(默认使用 source_root)")
     source_root: str = Field(
         default="data/raw",
@@ -74,8 +75,8 @@ class PrepareConfig(BaseConfig):
     @field_validator("source_format")
     @classmethod
     def _validate_source_format(cls, v: str) -> str:
-        if v not in {"wind_csv", "parquet"}:
-            raise ValueError("source_format 必须是 wind_csv 或 parquet")
+        if v not in {"wind_csv", "parquet", "csv", "excel", "jsonl"}:
+            raise ValueError("source_format 必须是 wind_csv/parquet/csv/excel/jsonl")
         return v
 
     @field_validator("source_root", "dataset_root", "constituents", mode="before")

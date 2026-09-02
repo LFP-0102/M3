@@ -17,7 +17,7 @@ from m3_platform.runtime_config.prepare_config import GAP_POLICIES, SESSIONS
 _SPEC: List[tuple[str, str, dict[str, Any]]] = [
     ("source_root", "source-root", {"type": str, "help": "Raw data root (relative = repo root)."}),
     ("dataset_root", "dataset-root", {"type": str, "help": "Canonical Parquet dataset root."}),
-    ("source_format", "source-format", {"choices": ("wind_csv", "parquet"), "help": "Input format."}),
+    ("source_format", "source-format", {"choices": ("wind_csv", "parquet", "csv", "excel", "jsonl"), "help": "Input format."}),
     ("days", "days", {"type": str, "nargs": "+", "help": "Trading days (YYYYMMDD)."}),
     ("codes", "codes", {"type": str, "nargs": "+", "help": "Stock codes, e.g. 000001.SZ."}),
     ("constituents", "constituents", {"type": str, "help": "Constituent CSV (has a 'code' column)."}),

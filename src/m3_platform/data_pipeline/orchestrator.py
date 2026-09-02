@@ -119,6 +119,15 @@ class M3Pipeline:
                 raise
             except Exception as exc:
                 raise PreparationError(str(exc)) from exc
+        if source_format in {"csv", "excel", "jsonl"}:
+            from m3_platform.data_pipeline.convert.service import prepare_dataset
+            try:
+                prepare_dataset(source_format, source_root, shard_root, days=prep.days, codes=prep.codes, mapping=prep.mapping, force=force)
+            except Exception as exc:
+                if isinstance(exc, PreparationError):
+                    raise
+                raise PreparationError(str(exc)) from exc
+            return shard_root
         argv = [
             "--source-root", str(source_root),
             "--days", *prep.days,

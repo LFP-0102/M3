@@ -39,6 +39,7 @@ dependencies = [
 
 [project.optional-dependencies]
 parquet = ["pyarrow>=14.0"]
+excel = ["pyarrow>=14.0", "pandas>=2.0", "openpyxl>=3.1"]
 
 [project.scripts]
 m3-run = "m3_platform.cli.run:main"

@@ -1,19 +1,19 @@
-"""Tests for the legacy root-level prepare_two_day_dataset script (untouched
-legacy; kept alongside the migrated tests)."""
+"""Tests for the legacy prepare_two_day_dataset script (untouched legacy;
+moved to tools/, kept alongside the migrated tests)."""
 
 import csv
 from pathlib import Path
 
 
 def test_normalize_baostock_code():
-    from prepare_two_day_dataset import normalize_code
+    from tools.prepare_two_day_dataset import normalize_code
 
     assert normalize_code("sh.600000") == "600000.SH"
     assert normalize_code("sz.000001") == "000001.SZ"
 
 
 def test_build_lob_from_quote_row_uses_ten_levels():
-    from prepare_two_day_dataset import build_lob_from_quote_row
+    from tools.prepare_two_day_dataset import build_lob_from_quote_row
 
     row = [0] * 67
     row[15] = 10000
@@ -29,7 +29,7 @@ def test_build_lob_from_quote_row_uses_ten_levels():
 
 
 def test_write_manifest_does_not_touch_source(tmp_path):
-    from prepare_two_day_dataset import write_manifest
+    from tools.prepare_two_day_dataset import write_manifest
 
     source = tmp_path / "source"
     source.mkdir()
